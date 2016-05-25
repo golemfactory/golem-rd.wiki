@@ -1,0 +1,16 @@
+[Introduction to container secuirty whitepaper](https://d3oypxn00j2a10.cloudfront.net/assets/img/Docker%20Security/WP_Intro_to_container_security_03.20.2015.pdf)
+
+> Containers provide an additional layer of protection by **isolating** between the applications and the host, and
+ between the applications themselves without using incremental resources of the underlying infrastructure and by reducing the surface area of the host itself.
+
+> Best practice recommendations for Linux systems administration include the application of **the principle of least privilege.** (...) The Docker container model supports and enforces these restrictions by running applications in their own root filesystem, allows the use of separate user accounts, and goes a step further to provide  application sandboxing using Linux **namespaces** and **cgroups** to mandate resource constraints. 
+
+> The default bounding set of capabilities inside a Docker container is **less than half the total capabilities** assigned to a Linux process (...).  This reduces the possibility of escalation to a fully privileged root user through application-level vulnerabilities.
+
+> Containers have **no default device access** and have to be explicitly granted device access. These restrictions protect a container host kernel and its hardware, whether physical or virtual, from the running applications.
+
+> Docker containers use **copy-on-write file systems**, which allow use of the same file system image as a base layer for multiple containers.
+
+> The majority of these mandatory files, such as /sys and other files under /proc, come **mounted as read-only**
+
+> The simple deployment of Docker increases the overall system security levels by default, through isolation, confinement, and by implicitly implementing a number of best-practices, that would otherwise require explicit configuration in every OS used within the organization. 
