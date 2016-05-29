@@ -29,6 +29,7 @@ Welcome to the Golem R+D wiki!
     - [[Ethereum mining]]
 
 ### Useful technologies:
+* [[BigchainDB]]
 * [[BitWrk]]
 * [[DAO]]
 * [[Docker]]
