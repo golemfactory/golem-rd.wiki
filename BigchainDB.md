@@ -12,4 +12,6 @@ Security:
 * [[Sybil attack|Glossary#Sybil-attack]] - high barrier of entry based on trust and reputation. 
 
 It's a super-peer P2P network. There is a DNS-federation of nodes with voting permissions. Other nodes can cread and propse transactions. Voting operates at a layer abover DB's built in consensus. Quorum is a majority of votes, votes are done a posteriori. 
+Each block has a list of votes and each vote has a pointer to the id of a previous block. 
+
 
