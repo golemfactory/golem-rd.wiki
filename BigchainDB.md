@@ -1,4 +1,4 @@
-BigchainDB is a scalable blockchain database. Creators want to achieve 1 milion writes per seconds and petabytes of capacity.
+BigchainDB is a scalable blockchain database. Creators want to achieve 1 milion writes per seconds and petabytes of capacity. It is build on top of the enterprise-grade distirubuted DB with added blockchain characteristic. 
 
 [Website](https://www.bigchaindb.com/)
 
@@ -10,3 +10,6 @@ Security:
 * [[Benign faults|Glossary#bening-failures]] - nodes communicate through a dabase with usesw a fault-tolerant consensus protocol. 
 * [[Byzantine faults|Glossary#Byzantine-fault-tolerance]] - mechanism for voting upon transaction and block validation. 
 * [[Sybil attack|Glossary#Sybil-attack]] - high barrier of entry based on trust and reputation. 
+
+It's a super-peer P2P network. There is a DNS-federation of nodes with voting permissions. Other nodes can cread and propse transactions. Voting operates at a layer abover DB's built in consensus. Quorum is a majority of votes, votes are done a posteriori. 
+
