@@ -15,3 +15,5 @@ It's a super-peer P2P network. There is a DNS-federation of nodes with voting pe
 Each block has a list of votes and each vote has a pointer to the id of a previous block. 
 There are two databases. Backlog database and block chain database connected by BigchainDB Consensus Algorithm (BCA). BCA run only on super-peers. Each database is running its own Paxos-like consensus algorithm. In backlog database transaction are kept in unorder set. In blockchain database they are grouped in ordered blocks which then are evaluated as valid, in-valid or undecided.
 
+Current implementation is based on RethinkDB, a JSON (NoSQL) database with flexible query language. 
+
