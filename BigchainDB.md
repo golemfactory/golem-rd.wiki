@@ -8,5 +8,5 @@ Characteristic: decentralized control, immutability, creation and movement of di
 
 Security:
 * [[Benign faults|Glossary#bening-failures]] - nodes communicate through a dabase with usesw a fault-tolerant consensus protocol. 
-* Byzantine faults
-* Sybil attack
+* [[Byzantine faults|Glossary#Byzantine-fault-tolerance]] - mechanism for voting upon transaction and block validation. 
+* [[Sybil attack|Glossary#Sybil-attack]] - high barrier of entry based on trust and reputation. 
