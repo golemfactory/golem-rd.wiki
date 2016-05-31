@@ -1,5 +1,7 @@
 Welcome to the Golem R+D wiki!
 
+* [[Glossary]]
+
 ### System elements
 
 * [[High Level Design]]
