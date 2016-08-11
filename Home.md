@@ -35,6 +35,7 @@ Welcome to the Golem R+D wiki!
 * [[BitWrk]]
 * [[DAO]]
 * [[Docker]]
+* [[Elastic Project]]
 * [[Ethereum]]
 * [[Grid]]
 * [[IPFS]]
