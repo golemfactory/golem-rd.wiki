@@ -34,3 +34,6 @@ For disk usage:
 ` docker -d --storage-opt dm.basesize=5G`
 
 Default docker size is 10GB.
+
+# Gosu and privilages
+In golem images 1.1 this tool was used: https://github.com/tianon/gosu to run application as proper user with right privilages. 
