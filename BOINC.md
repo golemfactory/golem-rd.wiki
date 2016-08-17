@@ -20,3 +20,18 @@ Z [Boincintro](http://boinc.berkeley.edu/trac/wiki/BoincIntro)
 * subtask_state = result
 * comptaskdef = workunit
 * task = applicaiton
+* collector = assimilator
+
+## Security issues mentioned in BOINC [security](http://boinc.berkeley.edu/trac/wiki/SecurityIssues)
+
+* Result falsification. Attackers return incorrect results.
+* Credit falsification. Attackers return results claiming more CPU time than was actually used.
+* Malicious executable distribution. Attackers break into a BOINC server and, by modifying the database and files, attempt to distribute their own executable (e.g. a virus program) disguised as a BOINC application.
+* Overrun of data server. Attackers repeatedly send large files to BOINC data servers, filling up their disks and rendering them unusable.
+* Theft of participant account information by server attack. Attackers break into a BOINC server and steal email addresses and other account information.
+* Theft of participant account information by network attack. Attackers exploit the BOINC network protocols to steal account information.
+* Theft of project files. Attackers steal input and/or output files.
+* Intentional abuse of participant hosts by projects. A project intentionally releases an application that abuses participant hosts, e.g. by stealing sensitive information stored in files.
+* Accidental abuse of participant hosts by projects. A project releases an application that unintentionally abuses participant hosts, e.g. deleting files or causing crashes.
+
+
