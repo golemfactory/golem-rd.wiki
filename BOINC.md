@@ -4,7 +4,7 @@ BOINC is a software for volunteering computing. Golem can be described in simpli
 Z [Boincintro](http://boinc.berkeley.edu/trac/wiki/BoincIntro)
 > If you have an existing application, figure on about three man-months to create the project: one month of an experienced sys admin, one month of a programmer, and one month of a web developer (these are very rough estimates). Once the project is running, budget a 50% FTE (mostly system admin) to maintain it. In terms of hardware, you'll need a mid-range server computer (e.g. Dell Poweredge) plenty of memory and disk. Budget about ,000 for this. You'll also need a fast connection to the commercial Internet (T1 or faster).
 
-(Cost comparison)[http://boinc.berkeley.edu/trac/wiki/WhyUseBoinc]
+[Cost comparison](http://boinc.berkeley.edu/trac/wiki/WhyUseBoinc)
 > Suppose you need a lot of computing power - say, 100 TeraFLOPS for 1 year. Here are some ways you can get it:
 
 > Use Amazon's Elastic Computing Cloud: 75 Million
@@ -13,6 +13,13 @@ Z [Boincintro](http://boinc.berkeley.edu/trac/wiki/BoincIntro)
 > This includes power and air-conditioning infrastructure, network hardware, computing hardware, storage, electricity, and sysadmin personnel.
 > Use BOINC: 25,000
 > Based on the average throughput and budget of the 6 largest volunteer computing projects.
+
+How to [estimate](http://boinc.berkeley.edu/trac/wiki/JobEst) number of floating point operations
+> The computational size parameters (rsc_fpops_est, rsc_fpops_bound) are expressed in terms of number of floating-point operations. For example, suppose a job takes 1 hour to complete on a machine with a Whetstone benchmark of 1 GFLOPS; then the "size" of J is 3.6e12 FLOPs.
+
+> To get an initial estimate of job size, run several typical jobs on your own computer, see how long they take, and multiply by the Whetstone score of the computer (to find this, run BOINC on the computer and look at the event log).
+
+
 
 ## BOINC vocabulary vs. Golem vocabulary
 
