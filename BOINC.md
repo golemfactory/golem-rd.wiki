@@ -16,5 +16,7 @@ Z [Boincintro](http://boinc.berkeley.edu/trac/wiki/BoincIntro)
 
 ## BOINC vocabulary vs. Golem vocabulary
 
-* subtask = workunit, job
+* subtask = job
+* subtask_state = result
+* comptaskdef = workunit
 * task = applicaiton
