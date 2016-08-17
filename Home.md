@@ -41,5 +41,8 @@ Welcome to the Golem R+D wiki!
 * [[IPFS]]
 * [[IOTA]]
 
+### Notes:
+* [[Python 3]]
+
 ### Archive:
 * [[Old roadmaps]]
