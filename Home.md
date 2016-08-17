@@ -33,6 +33,7 @@ Welcome to the Golem R+D wiki!
 ### Useful technologies:
 * [[BigchainDB]]
 * [[BitWrk]]
+* [[BOINC]]
 * [[DAO]]
 * [[Docker]]
 * [[Elastic Project]]
