@@ -41,4 +41,6 @@ How to [estimate](http://boinc.berkeley.edu/trac/wiki/JobEst) number of floating
 * Intentional abuse of participant hosts by projects. A project intentionally releases an application that abuses participant hosts, e.g. by stealing sensitive information stored in files.
 * Accidental abuse of participant hosts by projects. A project releases an application that unintentionally abuses participant hosts, e.g. deleting files or causing crashes.
 
+## Verification
 
+There's number of redundancy and numer of results that must be same to have consensus. After consensus additional results are still verified, but they can change consensus. 
