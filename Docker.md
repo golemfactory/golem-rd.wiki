@@ -35,5 +35,10 @@ For disk usage:
 
 Default docker size is 10GB.
 
-# Gosu and privilages
+# Security
+
+## Gosu and privilages
 In golem images 1.1 this tool was used: https://github.com/tianon/gosu to run application as proper user with right privilages. 
+
+## AppArmor
+AppArmor is Linux kernel security module that restrict program capabilites per program. It's used by Docker containers to increase security. 
