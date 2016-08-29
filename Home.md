@@ -39,6 +39,7 @@ Welcome to the Golem R+D wiki!
 * [[Elastic Project]]
 * [[Ethereum]]
 * [[Grid]]
+* [[IEX.EC]]
 * [[IPFS]]
 * [[IOTA]]
 * [[Project Rain]]
