@@ -2,16 +2,16 @@ BOINC is a software for volunteering computing. Golem can be described in simpli
 
 ## Interesting information
 Z [Boincintro](http://boinc.berkeley.edu/trac/wiki/BoincIntro)
-> If you have an existing application, figure on about three man-months to create the project: one month of an experienced sys admin, one month of a programmer, and one month of a web developer (these are very rough estimates). Once the project is running, budget a 50% FTE (mostly system admin) to maintain it. In terms of hardware, you'll need a mid-range server computer (e.g. Dell Poweredge) plenty of memory and disk. Budget about $5,000 for this. You'll also need a fast connection to the commercial Internet (T1 or faster).
+> If you have an existing application, figure on about **three man-months** to create the project: one month of an experienced sys admin, one month of a programmer, and one month of a web developer (these are very rough estimates). Once the project is running, budget a 50% FTE (mostly system admin) to maintain it. In terms of hardware, you'll need a mid-range server computer (e.g. Dell Poweredge) plenty of memory and disk. Budget about **$5,000** for this. You'll also need a fast connection to the commercial Internet (T1 or faster).
 
 [Cost comparison](http://boinc.berkeley.edu/trac/wiki/WhyUseBoinc)
-> Suppose you need a lot of computing power - say, 100 TeraFLOPS for 1 year. Here are some ways you can get it:
+> Suppose you need a lot of computing power - say, **100 TeraFLOPS for 1 year**. Here are some ways you can get it:
 
-> Use Amazon's Elastic Computing Cloud: 75 Million
+> Use Amazon's Elastic Computing Cloud: **75 Million**
 > Based on .10 per node/hour.
 > Build a cluster: 2.4 Million
 > This includes power and air-conditioning infrastructure, network hardware, computing hardware, storage, electricity, and sysadmin personnel.
-> Use BOINC: 25,000
+> Use BOINC: **25,000**
 > Based on the average throughput and budget of the 6 largest volunteer computing projects.
 
 How to [estimate](http://boinc.berkeley.edu/trac/wiki/JobEst) number of floating point operations
@@ -21,6 +21,18 @@ How to [estimate](http://boinc.berkeley.edu/trac/wiki/JobEst) number of floating
 
 [BOINC Wrapper](http://boinc.berkeley.edu/trac/wiki/WrapperApp)
 > An existing application (or sequence of applications) can be run under BOINC using a wrapper program supplied by BOINC. The wrapper runs the applications as subprocesses, and handles all communication with the BOINC client (e.g., to report CPU time and fraction done).
+
+[Native BOINC applications](http://boinc.berkeley.edu/trac/wiki/AppIntro)
+
+> With some minor source code modifications, you can run an application directly without need for the wrapper. The changes are:
+
+> Add calls to BOINC initialization and finalization routines.
+
+> Precede each fopen() call with a BOINC function that maps logical to physical names.
+
+> Link it with the BOINC runtime library.
+
+> The BOINC runtime library is implemented in C++ and is easiest to use from C/C++ programs. However, it also has a FORTRAN binding, and it is possible to run Java and Lisp programs under BOINC as well.
 
 ## BOINC vocabulary vs. Golem vocabulary
 
