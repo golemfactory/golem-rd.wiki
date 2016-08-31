@@ -40,6 +40,11 @@ There is also special wrapper for applications that run in virtual machines and 
 
 [PyBOINC](http://boinc.berkeley.edu/trac/wiki/PythonApps)
 > PyBOINC is a wrapper and a set of predefined libraries that lets you package a Python program as a BOINC application.
+Threre 
+
+> The PyBOINC interpreter also includes a custom module for interfacing with the BOINC client API under the namespace "boinc". Most common BOINC API functions have been implemented
+
+For running python scripts as work units user can also use [PyMW](http://boinc.berkeley.edu/trac/wiki/PyMw) framework. 
 
 ## BOINC vocabulary vs. Golem vocabulary
 
