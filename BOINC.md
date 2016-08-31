@@ -44,3 +44,7 @@ How to [estimate](http://boinc.berkeley.edu/trac/wiki/JobEst) number of floating
 ## Verification
 
 There's number of redundancy and numer of results that must be same to have consensus. After consensus additional results are still verified, but they can change consensus. 
+
+## Homogeneous redundancy 
+BOINC has feature called homogeneous redudancy. It was created to deal with the fact that applications produce different outcomes for a given workunit depending on the machine architecture, operating system, compiler and compiler flags. HR divides hosts into 'numerical equivalence classes'. Replicas of given subtask are send only to the hosts from the class. 
+There are 3 HR types: no HR, divide by OS and CPU architecture (Intel, PPC, ARM), or divide by OS and CPU classification (Celeron, Pentium,), etc. 
