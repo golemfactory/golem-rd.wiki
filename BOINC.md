@@ -46,6 +46,10 @@ Threre
 
 For running python scripts as work units user can also use [PyMW](http://boinc.berkeley.edu/trac/wiki/PyMw) framework. 
 
+# Jobs submitting
+
+Job = executable + files. Jobs for application are submitted to BOINC server. They may be submitted locally, by web pages or remotely. There are some specific XML templates that describe jobs and output files. 
+
 ## BOINC vocabulary vs. Golem vocabulary
 
 * subtask = job
