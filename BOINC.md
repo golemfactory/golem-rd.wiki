@@ -19,8 +19,12 @@ How to [estimate](http://boinc.berkeley.edu/trac/wiki/JobEst) number of floating
 
 > To get an initial estimate of job size, run several typical jobs on your own computer, see how long they take, and multiply by the Whetstone score of the computer (to find this, run BOINC on the computer and look at the event log).
 
+## Creating applications
+
 [BOINC Wrapper](http://boinc.berkeley.edu/trac/wiki/WrapperApp)
 > An existing application (or sequence of applications) can be run under BOINC using a wrapper program supplied by BOINC. The wrapper runs the applications as subprocesses, and handles all communication with the BOINC client (e.g., to report CPU time and fraction done).
+
+There is also special wrapper for applications that run in virtual machines and for [Rappture](https://nanohub.org/infrastructure/rappture/) applications.
 
 [Native BOINC applications](http://boinc.berkeley.edu/trac/wiki/AppIntro)
 
