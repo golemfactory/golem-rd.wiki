@@ -19,7 +19,8 @@ How to [estimate](http://boinc.berkeley.edu/trac/wiki/JobEst) number of floating
 
 > To get an initial estimate of job size, run several typical jobs on your own computer, see how long they take, and multiply by the Whetstone score of the computer (to find this, run BOINC on the computer and look at the event log).
 
-
+[BOINC Wrapper](http://boinc.berkeley.edu/trac/wiki/WrapperApp)
+> An existing application (or sequence of applications) can be run under BOINC using a wrapper program supplied by BOINC. The wrapper runs the applications as subprocesses, and handles all communication with the BOINC client (e.g., to report CPU time and fraction done).
 
 ## BOINC vocabulary vs. Golem vocabulary
 
@@ -54,3 +55,4 @@ There are 3 HR types: no HR, divide by OS and CPU architecture (Intel, PPC, ARM)
 Communication takes place via RPC messages. 
 ### Client with application
 The BOINC client tells the application when to suspend, resume and quit. The application tells the client its current CPU time, and when it has checkpoint. 
+Application created by using BOINC wrapper communicates with him using files. There is an xml file that describe current application and communication files that it uses. There's a file for stdin, stdout, stderr, checkpoint and fraction_done. 
