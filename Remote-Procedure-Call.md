@@ -17,7 +17,7 @@ Authentication is required for **remote access**.
 
 1. **Password authentication**
 
-    Requires authentication attempt throttling in order to prevent brute force / dictionary password attacks if used for remote access. 
+    Requires authentication attempt throttling in order to prevent brute force / dictionary password attacks. 
 
     Unsuitable for one-shot command line interfaces (e.g. a program call like `golemcli start <task_id> --pass 123`), since it may be saved in shell's history. This issue might be resolved by creating a configuration file, containing a password in plain or encrypted form.
 
