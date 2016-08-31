@@ -38,6 +38,9 @@ There is also special wrapper for applications that run in virtual machines and 
 
 > The BOINC runtime library is implemented in C++ and is easiest to use from C/C++ programs. However, it also has a FORTRAN binding, and it is possible to run Java and Lisp programs under BOINC as well.
 
+[PyBOINC](http://boinc.berkeley.edu/trac/wiki/PythonApps)
+> PyBOINC is a wrapper and a set of predefined libraries that lets you package a Python program as a BOINC application.
+
 ## BOINC vocabulary vs. Golem vocabulary
 
 * subtask = job
