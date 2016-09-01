@@ -15,6 +15,7 @@ Welcome to the Golem R+D wiki!
 * [[Verification]]
 * [[Environment]]
 * [[VM]]
+* [[RPC|Remote-Procedure-Call]]
 
 ### Security:
 * [[General|Security]]
