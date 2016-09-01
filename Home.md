@@ -30,6 +30,8 @@ Welcome to the Golem R+D wiki!
     - [[RASPA]]
 * Blockchain
     - [[Ethereum mining]]
+* Machine learning
+    - [[PaddlePaddle]]
 
 ### Useful technologies:
 * [[BigchainDB]]
