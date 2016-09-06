@@ -17,6 +17,13 @@ To check IP addresses type
 docker network inspect bridge
 ```
 
+# General concept
+
+A container is a root file system, standard unit in which an application resides. Each container has its own processes, memory, devices and network stack. Containers are managed by Docker engine. 
+Containers leverage shared resources and do not require a hypervisor or full OS. 
+A Docker image is a snaphsot of an application and is a basis of a container. The Docker engine instantiates a new process based on the image and adds a read/write layer to the top of the image to create a container. 
+
+
 # Resource management
 Docker is using cgroups (kernel feature that limits and isolates resource  usage) to group processes running in container. 
 
