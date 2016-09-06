@@ -47,6 +47,7 @@ Welcome to the Golem R+D wiki!
 * [[IPFS]]
 * [[IOTA]]
 * [[Project Rain]]
+* [[Quarnot]]
 
 ### Notes:
 * [[Python 3]]
