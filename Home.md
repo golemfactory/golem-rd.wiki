@@ -1,5 +1,6 @@
 Welcome to the Golem R+D wiki!
 
+* [[Useful notes]]
 * [[Glossary]]
 
 ### System elements
