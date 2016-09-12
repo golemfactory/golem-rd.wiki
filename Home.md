@@ -52,6 +52,7 @@ Welcome to the Golem R+D wiki!
 
 ### Notes:
 * [[Python 3]]
+* [[Zero Knowledge]]
 
 ### Archive:
 * [[Old roadmaps]]
