@@ -21,6 +21,7 @@ Possible attack vectors against Golem nodes run by provider:
   * open source task defs  
   * code review as a part of task def's presence on App Registry  
 * Vector: attack on software running inside docker container by specially prepared job (buffer overflow etc); Countermeasures:  
+  * [Hardening and AppArmor profiles](https://security.stackexchange.com/questions/107850/docker-as-a-sandbox-for-untrusted-code/108013#108013) for software running inside container
   * task definitions should use up-to-date versions of software  
   * watching CVE announcements for critical holes in software used in task definitions  
  
