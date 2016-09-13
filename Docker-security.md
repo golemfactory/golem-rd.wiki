@@ -14,3 +14,13 @@
 > The majority of these mandatory files, such as /sys and other files under /proc, come **mounted as read-only**
 
 > The simple deployment of Docker increases the overall system security levels by default, through isolation, confinement, and by implicitly implementing a number of best-practices, that would otherwise require explicit configuration in every OS used within the organization. 
+
+Possible attack vectors against Golem nodes run by provider:
+* Vector: task definition that tries to jailbreak docker sandbox; Countermeasures:
+** immutable task definitions (publishing hash of the task def on blockchain)
+** open source task defs
+** code review as a part of task def's presence on App Registry
+* Vector: attack on software running inside docker container by specially prepared job (buffer overflow etc); Countermeasures: 
+** task definitions should use up-to-date versions of software
+** watching CVE announcements for critical holes in software used in task definitions
+ 
