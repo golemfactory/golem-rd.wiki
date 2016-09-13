@@ -38,6 +38,7 @@ Welcome to the Golem R+D wiki!
 * [[BigchainDB]]
 * [[BitWrk]]
 * [[BOINC]]
+* [[CrowdProcess]]
 * [[DAO]]
 * [[Docker]]
 * [[Elastic Project]]
