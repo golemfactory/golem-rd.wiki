@@ -20,7 +20,7 @@ It might look like this (this writeup is based on judges blogpost, not on truebi
 3b) there is a conflict [requestor does not pay to provider X for whatever reason]  
 4) cheated provider or cheated requestor begins verification stage by placing a bond  
 5a) if other side does not answer the challenge it is considered to be a loser; EOT  
-5b) other side answers the challenge  
+5b) other side answers the challenge, also provides a bond  
 6) both sides play iterative game on Ethereum (binary search) which allows to determine who is cheating  
 For details see Sources below.  
 
