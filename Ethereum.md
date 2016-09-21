@@ -44,6 +44,8 @@ Thunder network has HTLC implemented but no idea how to solve routing problem.
 
 Chris Pacia: _If more than 50% of transactions fail to find a route, the lightning network will actually result in more on-chain bitcoin transactions than just paying people directly._
 
+**UPDATE** Very limited implementation of Flare routing results in 80% success rate in large scale test on AWS.
+
 **Sources (general):**
 * [Payments channel Jeff Coleman blog post](http://www.jeffcoleman.ca/state-channels)
 * [Payments channel resources](https://github.com/utxo/wheels/wiki)
@@ -64,6 +66,7 @@ Chris Pacia: _If more than 50% of transactions fail to find a route, the lightni
 * [Thunder network implementation](https://matsjj.github.io/) - _My current estimate for OP_CLTV and OP_CSV activation is around Q3 2016. (...) there are many unresolved problems like routing that are open for discussion_
 * [Protocol for lightning development](https://github.com/ElementsProject/lightning) - 
 * [Lightning network skepticism by Chris Pacia](https://chrispacia.wordpress.com/2015/12/23/lightning-network-skepticism/?)
+* [Large scale Flare test on AWS](https://lists.linuxfoundation.org/pipermail/lightning-dev/2016-September/000614.html)
 
 **Sources (Ethereum):**
 * [HydraChain](https://github.com/HydraChain/hydrachain)
