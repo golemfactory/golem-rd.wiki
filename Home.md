@@ -43,6 +43,7 @@ Welcome to the Golem R+D wiki!
 * [[Docker]]
 * [[Elastic Project]]
 * [[Ethereum]]
+* [[TrueBit]]
 * [[Grid]]
 * [[Gridmarkets]]
 * [[IEX.EC]]
