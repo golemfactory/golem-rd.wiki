@@ -1,0 +1,10 @@
+# Embark
+DApp development and deployment framework. 
+
+https://github.com/iurimatias/embark-framework
+
+## Deployment
+
+### Distributed file systems
+
+There is no evidence of a universal distributed FS access interface. Embark, in it's current state, provides a basic level of integration with [IPFS](https://github.com/iurimatias/embark-framework/blob/3512de6ba27b77832a7d4f10da4afb629d1f0b9e/lib/ipfs.js) only.
