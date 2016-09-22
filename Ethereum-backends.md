@@ -17,7 +17,7 @@ Migration from geth is rather easy.
 1. add code to check parity version  
 2. use `parity --chain spec.json` instead of `geth init genesis.json`
 
-Note that chain spec format is different.
+Note that [chain spec](https://github.com/ethcore/parity/wiki/Private%20Chains) format is [different](https://github.com/ethereum/wiki/wiki/Ethereum-Chain-Spec-Format).
 
 ##Light clients
 Bright future?
