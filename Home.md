@@ -42,6 +42,7 @@ Welcome to the Golem R+D wiki!
 * [[DAO]]
 * [[Docker]]
 * [[Elastic Project]]
+* [[Embark]]
 * [[Ethereum]]
 * [[TrueBit]]
 * [[Grid]]
