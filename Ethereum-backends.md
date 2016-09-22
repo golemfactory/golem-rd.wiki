@@ -1,7 +1,7 @@
-== Geth ==
+##Geth
 Currently used.
 
-== Parity ==
+##Parity
 Fully featured Ethereum full node, written in Rust. **Migration to Parity is viable TODAY**.
 
 Pros:  
@@ -16,5 +16,5 @@ Migration from geth is rather easy.
 2. use `parity --chain spec.json` instead of `geth init genesis.json`
 Note that chain spec format is different.
 
-== Light clients ==
+##Light clients
 Bright future?
