@@ -35,6 +35,7 @@ Welcome to the Golem R+D wiki!
     - [[PaddlePaddle]]
 
 ### Useful technologies:
+* [[21.co]]
 * [[BigchainDB]]
 * [[BitWrk]]
 * [[BOINC]]
