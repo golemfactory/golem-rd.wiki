@@ -35,7 +35,6 @@ Welcome to the Golem R+D wiki!
     - [[PaddlePaddle]]
 
 ### Useful technologies:
-* [[21.co]]
 * [[BigchainDB]]
 * [[BitWrk]]
 * [[BOINC]]
@@ -48,11 +47,15 @@ Welcome to the Golem R+D wiki!
 * [[TrueBit]]
 * [[Grid]]
 * [[Gridmarkets]]
-* [[IEX.EC]]
 * [[IPFS]]
 * [[IOTA]]
 * [[Project Rain]]
 * [[Qarnot]]
+
+### Interesting projects
+* [[IEX.EC]]
+* [[21.co]]
+* [[synereo]]
 
 ### Notes:
 * [[Python 3]]
