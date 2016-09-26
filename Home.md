@@ -50,6 +50,7 @@ Welcome to the Golem R+D wiki!
 * [[IPFS]]
 * [[IOTA]]
 * [[Project Rain]]
+* [[Raiden]]
 * [[Qarnot]]
 
 ### Interesting projects
