@@ -7,7 +7,7 @@ Raiden allows for very cheap microtransactions. If Raiden goes live and exchange
 * Q: `bootstrapping of a payment channel to provider requires someone to put money into this channel, generating money-time cost`  
   A: This cost should be should be considered by requester as a part of price when choosing providers. Provider can decrease a cost of making business with him by making sure that he can be reached via Raiden easily.  
 * Q: `how often we would have to close Raiden channels?`  
-  A: you need to open a channel when you are starting to use Golem; you are closing a channel **only** if your counterparty goes offline (IMHO we may even choose not to close them unless counterparty is offline for extended period of time)  
+  A: you need to open a channel when you are starting to use Golem; you are closing a channel **only** if your counterparty goes offline (IMHO we may even choose not to close them unless counterparty is offline for extended period of time). If you want to pay out your GNT you just send it via Raiden to exchange  
 * Q: `I want to send some GNT, but my payment channel to Raiden is depleted`  
   A: according to @czepluch you can add more coin to Raiden payment channel at any time and this functionality is already implemented  
 
