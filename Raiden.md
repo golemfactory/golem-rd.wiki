@@ -1,3 +1,16 @@
+##Raiden + Golem
+Raiden allows for very cheap microtransactions. If Raiden goes live and exchanges start to support it, we can use it to transfer GNT very cheaply.
+
+###Q&A
+* Q: `providers are sinks, requesters are sources - flow of money is unidirectional and channels will become depleted`  
+  A: if requester got his GNT via Raiden (e.g. from shapeshift), provider would want to cash out GNT to ETH/BTC/USD at some point to pay his bills. His GNT can be transferred via Raiden to some exchange (shapeshift or other), reversing the flow  
+* Q: `bootstrapping of a payment channel to provider requires someone to put money into this channel, generating money-time cost`  
+  A: This cost should be should be considered by requester as a part of price when choosing providers. Provider can decrease a cost of making business with him by making sure that he can be reached via Raiden easily.  
+* Q: `how often we would have to close Raiden channels?`  
+  A: you need to open a channel when you are starting to use Golem; you are closing a channel **only** if your counterparty goes offline (IMHO we may even choose not to close them unless counterparty is offline for extended period of time)  
+* Q: `I want to send some GNT, but my payment channel to Raiden is depleted`  
+  A: according to @czepluch you can add more coin to Raiden payment channel at any time and this functionality is already implemented  
+
 ## Some LN links
 * Original [LN whitepaper](https://lightning.network/lightning-network-paper.pdf).  
 * [Original talk](https://www.youtube.com/watch?v=8zVzw912wPo) by authors. Explanation of basic HLTC and economical analysis for network.  
