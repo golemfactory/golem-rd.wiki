@@ -11,6 +11,10 @@ Raiden allows for very cheap microtransactions. If Raiden goes live and exchange
 * Q: `I want to send some GNT, but my payment channel to Raiden is depleted`  
   A: according to @czepluch you can add more coin to Raiden payment channel at any time and this functionality is already implemented  
 
+## Raiden links
+* https://github.com/yoursnetwork/yours-channels/blob/master/docs/gentle-lightning.md  
+* http://www.blunderingcode.com/a-lightning-network-in-two-pages-of-solidity/  
+
 ## Some LN links
 * Original [LN whitepaper](https://lightning.network/lightning-network-paper.pdf).  
 * [Original talk](https://www.youtube.com/watch?v=8zVzw912wPo) by authors. Explanation of basic HLTC and economical analysis for network.  
