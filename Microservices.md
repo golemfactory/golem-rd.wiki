@@ -9,7 +9,7 @@ where
 
 `cmd0` may be a simple function producing output like `cat` or getting streaming from computer camera
 
-`cmd1` := microservice with registered identity
+`cmd1` := microservice with registered identity; more precisely Docker with internet connection routed by Babl service. 
 
 `cmd2` := another microservice with registered identity
 
