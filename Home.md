@@ -33,6 +33,7 @@ Welcome to the Golem R+D wiki!
     - [[Ethereum mining]]
 * Machine learning
     - [[PaddlePaddle]]
+* [[Microservices]]
 
 ### Useful technologies:
 * [[BigchainDB]]
