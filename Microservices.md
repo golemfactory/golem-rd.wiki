@@ -8,7 +8,9 @@ Babl prepared an API that allows user to connect microservices using pipes, so u
 where 
 
 `cmd0` may be a simple function producing output like `cat` or getting streaming from computer camera
+
 `cmd1` := microservice with registered identity
+
 `cmd2` := another microservice with registered identity
 
 
