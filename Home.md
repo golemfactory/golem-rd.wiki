@@ -36,27 +36,28 @@ Welcome to the Golem R+D wiki!
 * [[Microservices]]
 
 ### Useful technologies:
+* [[Docker]]
+* [[Ethereum]]
+* [[TrueBit]]
+* [[Grid]]
+* [[IPFS]]
+* [[JSDL]]
+* [[Raiden]]
+
+### Interesting projects
+* [[21.co]]
 * [[BigchainDB]]
 * [[BitWrk]]
 * [[BOINC]]
 * [[CrowdProcess]]
 * [[DAO]]
-* [[Docker]]
 * [[Elastic Project]]
 * [[Embark]]
-* [[Ethereum]]
-* [[TrueBit]]
-* [[Grid]]
 * [[Gridmarkets]]
-* [[IPFS]]
+* [[IEX.EC]]
 * [[IOTA]]
 * [[Project Rain]]
-* [[Raiden]]
 * [[Qarnot]]
-
-### Interesting projects
-* [[IEX.EC]]
-* [[21.co]]
 * [[synereo]]
 
 ### Notes:
