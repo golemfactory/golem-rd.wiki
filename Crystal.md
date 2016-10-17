@@ -18,5 +18,12 @@ Eigentrust++ adds to EigenTrust concept of "feedback similarity" also keeps trac
 
 **Affinity score** - score that represents average score of core values of given community
 
+For skills there are four types of tokens:
+1. Creativity tokens - you can create the content; generate new submission to the contest. 
+2. Clarity tokens - you can ctritique the content; explain the pros and cons of different submissions.;
+3. Accuracy tokens - you can rate the content; evaulate how well the submissions meet the verables that go into the utility function specified by client;
+4. There is also crystal clear token (for buyiing tokens in a inital sale or for referring active users). They can be transformed into tokens 1-3 in any community, subject to that individual's expected token score for that type of token (but they have to be earn in contests). They are also used to start communities. 
 
+Users may sell token 1-3, but then they are transformed into crystal tokens. 
 
+Communities are similiar if people that have more of a token in community a also have more of a token in community b. It's calculated with Pearson Correlation. 
