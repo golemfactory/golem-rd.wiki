@@ -50,6 +50,7 @@ Welcome to the Golem R+D wiki!
 * [[BitWrk]]
 * [[BOINC]]
 * [[CrowdProcess]]
+* [[Crystal]]
 * [[DAO]]
 * [[Elastic Project]]
 * [[Embark]]
