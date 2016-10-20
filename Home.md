@@ -45,6 +45,8 @@ Welcome to the Golem R+D wiki!
 * [[Raiden]]
 
 ### Interesting projects
+Golem [[competition]] comparison
+
 * [[21.co]]
 * [[BigchainDB]]
 * [[BitWrk]]
