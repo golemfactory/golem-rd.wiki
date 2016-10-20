@@ -34,6 +34,8 @@ Welcome to the Golem R+D wiki!
 * Machine learning
     - [[PaddlePaddle]]
 * [[Microservices]]
+* [[Finance]]
+
 
 ### Useful technologies:
 * [[Docker]]
