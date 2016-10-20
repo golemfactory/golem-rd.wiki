@@ -6,5 +6,6 @@ Taking into account lack of information we may assume that the project is still 
 
 ## Maidsafe
 
-## Zennet
+## Tau-chain
+Tau-chain website recently disappear from the network. 
  
