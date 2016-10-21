@@ -8,7 +8,8 @@ Description from Matt Goldenberg (one of the developers)
 
 [Bitcointalk thread](https://bitcointalk.org/index.php?topic=1609118.0)
 
-[Whitepaper](https://drive.google.com/file/d/0B8jXV0W-_NcWdWxaTnhheG5vUkk/view?usp=sharing)
+[Whitepaper](https://drive.google.com/file/d/0B8jXV0W-_NcWdWxaTnhheG5vUkk/view?usp=sharing) - saved version
+[Whitepaper on One Drive](https://onedrive.live.com/view.aspx?resid=51A281FEEAA3C35!88037&ithint=file%2cdocx&app=Word&authkey=!AP68mhQ8MOXdhj0) - latest version
 
 **Reputarchy** - a mechanism that allows to create a credible reputation metrics that masure an individual's values and skills. 
 
