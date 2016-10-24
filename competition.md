@@ -4,6 +4,8 @@ Taking into account lack of information we may assume that the project is still 
 
 ## Gridcoin
 
+Gridcoin is a cryptocurrency that rewards node performing computation in BOINC. It's not possible to pay for Gridcoin computation right now (but the team is working on it). 
+
 ## Maidsafe
 
 ## Tau-chain
