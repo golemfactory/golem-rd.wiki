@@ -8,6 +8,4 @@ Gridcoin is a cryptocurrency that rewards node performing computation in BOINC. 
 
 ## Maidsafe
 
-## Tau-chain
-Tau-chain website recently disappear from the network. 
- 
+## Tau-chain and Agoras. 
