@@ -64,6 +64,7 @@ Golem [[competition]] comparison
 * [[Project Rain]]
 * [[Qarnot]]
 * [[synereo]]
+* [[Tau-chain]]
 
 ### Notes:
 * [[Python 3]]
