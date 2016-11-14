@@ -2,6 +2,9 @@
 
 ["Photorealistic rendering in MentalRay"](http://www.forum3d.pl/f3dwork.php?md=sa&id=22&pg=32)
 
+# Time prediction 
+It's very difficult (practically impossible) to predict rendering time of the scene. 
+
 # Colors
 
 * **RGB8** - RGB where each color is represented with 8-bits, ie has value from 0 to 255. 
