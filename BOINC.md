@@ -92,3 +92,6 @@ Communication takes place via RPC messages.
 ### Client with application
 The BOINC client tells the application when to suspend, resume and quit. The application tells the client its current CPU time, and when it has checkpoint. 
 Application created by using BOINC wrapper communicates with him using files. There is an xml file that describe current application and communication files that it uses. There's a file for stdin, stdout, stderr, checkpoint and fraction_done. 
+
+## Possible integration with Golem
+See [#20](https://github.com/imapp-pl/golem_rd/issues/20)
