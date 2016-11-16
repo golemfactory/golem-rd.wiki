@@ -54,6 +54,7 @@ Golem [[competition]] comparison
 * [[BigchainDB]]
 * [[BitWrk]]
 * [[BOINC]]
+* [[CloudOver]]
 * [[CrowdProcess]]
 * [[Crystal]]
 * [[DAO]]
