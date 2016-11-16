@@ -17,7 +17,6 @@ Welcome to the Golem R+D wiki!
 * [[Environment]]
 * [[VM]]
 * [[RPC|Remote-Procedure-Call]]
-* [[CLI]]
 * [[GUI]]
 
 ### Security:
