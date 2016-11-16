@@ -1,0 +1,1 @@
+![Simple mindmap of different NAT traversal techniques](https://github.com/imapp-pl/golem_rd/wiki/pics/nat_traversal_techniques.jpg)
