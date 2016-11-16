@@ -1,5 +1,7 @@
 # Golem High Level Design
 
+
+![](https://cloud.githubusercontent.com/assets/483392/20361883/7c41a3ee-ac39-11e6-96f7-8d1c9d233860.png)
 ### Golem Node
 
 A daemon/service that sustains connection to Golem Network. It accepts task execution requests from trusted parties and offers tasks execution coming from the Network. It is controlled through RPC (e.g. Golem CLI, Golem GUI). One instance per machine is enough for multiple users.
