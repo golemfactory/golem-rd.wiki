@@ -16,6 +16,9 @@ Idnetified attacks:
     * Don't run files sent as resources or results as binaries without sandboxing
 * **P2P network data contamination**
 * **Sybil attack** see [[P2P security]]
+* **Getting access to other users private keys** - potential solutions:
+   * Private key is only save localy, never send to the network. 
+   * Is save in encrypted form. 
 
 
 From our [FAQ](https://github.com/imapp-pl/golem/wiki/FAQ): 
