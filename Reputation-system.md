@@ -13,6 +13,8 @@ We should also take into account the fact that values from the requestor-trust m
 
 Also - keeping full vector may require to much disk space. Should we limit the number of nodes that we want to keep information about (and slow down convergence and decrease accuracy) or use different data structure - Bloom filters, etc. 
 
+Some typical solutions need an unifrom discrete time that is known to all nodes. What are we going to use? Real time intervals? Ethereum block numbers? 
+
 ## Identity 
 
 The crucial question is how we identify the nodes in the network. Ranking should be resilient to Sybil attack. 
