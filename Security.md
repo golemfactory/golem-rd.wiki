@@ -4,3 +4,31 @@ Possible attacks and safety threats:
 * Attacks on Golem Network users
 * Attacks on external resources that Golem Network uses
 * Attacks on other computers with Golem network
+
+Idnetified attacks:
+* **DoS**
+* **DDoS**
+* **Sending harmful code as a task** - potential solutions: 
+    * Really good sandboxing (minimal priorities)
+    * AppRegistry with Certification system (user check the code)
+    * Whitelists - you can only run code from trusted providers
+* **Sending harmful files as resources** - potential solutions:
+    * Don't run files sent as resources or results as binaries without sandboxing
+* **P2P network data contamination**
+* **Sybil attack** see [[P2P security]]
+
+
+From our [FAQ](https://github.com/imapp-pl/golem/wiki/FAQ): 
+
+Every new technology is exposed to attacks, especially, new and unpredicted ones. All components of Golem application will be designed to be robust to the attacks.
+
+Key security elements will be:
+
+* computation taking place in isolated environments with minimal privileges and lack of external network connectivity.
+* Well-known safety cryptography based on elliptic curves.
+* Signed and encrypted messages inside the Golem network ensuring authenticity, which protects against man-in-the-middle attacks and passive data collection.
+* Reputation system helping to detect malicious nodes and mitigate them and additionally evaluating metrics to assist in secure, efficient and correct task routing.
+* Whitelist and blacklist mechanisms allowing providers to build trust networks and run only applications prepared by trusted developers.
+* Together, the application registry and transaction framework mitigates Sybil and whitewashing attacks by providing an incentive to participate, introducing an economic and computational cost to participation, and providing a metric for reputation in order to maintain optimal connectivity.
+* The Ethereum integration and transaction framework makes possible custom payment-based security mechanisms, eg. escrows, deposits, insurance and audit proofs.
+* Security audits will be conducted for every release, performed by external contractors.
