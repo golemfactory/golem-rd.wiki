@@ -1,2 +1,5 @@
-* Sybil attack
-* Byzantine generals problem
+# Sybil attack
+Different types of Sybil attacks:
+* **Whitewash attack** - node with low reputation leaves the network and comes back with new id. It's a very imporant threat to Golem network. There always will be some losses done by cheating whitewashers, but they should be relatively small. One solution is to have a good identity scheme that will make impossible to create too many active new identities in the short time. 
+* **Spartacus attack** - in this version of Sybile attack node claims to have the same id as some other existing node. If a network id is a publik key from elliptic curves cryptography and messages are signed and encrypted, than it's rather impossible to imitate this attack. 
+* **Eclipse attack** - in this attack attacker controls a large number of nodes which allows him to seperate network into subnetworks or encompass a good node by controlling most of its neighbours. To avoid this attack firstly there should be a mechanism that allows to prevent Spartacus attack, secondly there should a proper network topology that assure that neighbourhood is quite random. Kademlia-based topology should be sufficient. 
