@@ -6,6 +6,7 @@ Checklist:
 * How quickly can we check that payments was done? 
 
 ## Repositories
+ * [Ethereum payments used in Golem](https://github.com/imapp-pl/ethereum-payments))
  * [Micropayments whitepaper](https://github.com/imapp-pl/golem-micropayments-whitepaper)
  * [Contract](https://github.com/imapp-pl/ethereum-contracts)
 
