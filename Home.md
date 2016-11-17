@@ -14,6 +14,7 @@ Welcome to the Golem R+D wiki!
 * [[Authorization]]
 * [[Transaction system]]
 * [[Reputation system]]
+* [[Payments]]
 * [[Resource distribution]]
 * [[Verification]]
 * [[Environment]]
