@@ -24,6 +24,9 @@ Welcome to the Golem R+D wiki!
 * [[Docker|Docker security]]
 * [[P2P|P2P security]]
 
+### Transaction Framework
+* [[Nanopayments]]
+
 ### Use cases:
 * [[Rendering]]
     - [[Blender]]
