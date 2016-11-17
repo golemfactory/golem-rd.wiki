@@ -13,6 +13,7 @@ Welcome to the Golem R+D wiki!
 * [[Authorization]]
 * [[Transaction system]]
 * [[Reputation system]]
+* [[Resource distribution]]
 * [[Verification]]
 * [[Environment]]
 * [[VM]]
