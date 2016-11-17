@@ -1,4 +1,4 @@
- # Basic concepts
+# Basic concepts
 * Main scenario (_ask_): requesting node doesn't set price. He may (we should choose only one): 
     - choose best computing nodes from a list of computing nodes (market scenario).
     - start an auction and choose best offers (auction scenario). 
