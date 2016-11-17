@@ -1,3 +1,8 @@
+# Motivation
+A possibility to receive a payment for the available computing power will be a significant innovation introduced by Golem application.
+Transaction system in Golem must allow a flexible and effective association of the offered amount of computing power at a particular moment (supply) with current needs for computer power requested by potential users (demand).
+Automatic payment system between the users must work without any central node, be stable, resistant to frauds and allow to make a large number of micropayments.
+
 # Basic concepts
 * Main scenario (_ask_): requesting node doesn't set price. He may (we should choose only one): 
     - choose best computing nodes from a list of computing nodes (market scenario).
