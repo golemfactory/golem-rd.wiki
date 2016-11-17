@@ -1,0 +1,1 @@
+[Repository with ethereum payments used in Golem](https://github.com/imapp-pl/ethereum-payments)
