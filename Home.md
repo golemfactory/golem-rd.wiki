@@ -66,6 +66,7 @@ Golem [[competition]] comparison
 * [[Gridmarkets]]
 * [[IEX.EC]]
 * [[IOTA]]
+* [[Maidsafe]]
 * [[Project Rain]]
 * [[Qarnot]]
 * [[synereo]]
