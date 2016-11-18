@@ -49,3 +49,9 @@ In golem images 1.1 this tool was used: https://github.com/tianon/gosu to run ap
 
 ## AppArmor
 AppArmor is Linux kernel security module that restrict program capabilites per program. It's used by Docker containers to increase security. 
+
+# Alternatives
+
+## RKT from CoreOs
+https://github.com/coreos/rkt CLI for running app containers on Linux
+
