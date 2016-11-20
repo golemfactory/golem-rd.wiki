@@ -55,3 +55,7 @@ AppArmor is Linux kernel security module that restrict program capabilites per p
 ## RKT from CoreOs
 https://github.com/coreos/rkt CLI for running app containers on Linux
 
+# Useful information
+* It's important to use exact software version in repo, otherwise containers from the same Dockerfile may be different (they may download different software version). 
+* Metadata to Dockers can be added with command `--label`
+* Be careful with `latest` tag. It just mean that that was the latest created version of Docker image, not the newest. 
