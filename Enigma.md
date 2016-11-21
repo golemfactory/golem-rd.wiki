@@ -1,0 +1,15 @@
+[Whitepaper](http://enigma.media.mit.edu/enigma_full.pdf)
+
+Decentralized Computation Platform with Guaranteed Privacy. P2P network that allows to run computation on encrypted data. 
+
+> a highly optimized version of secure multi-party computation, guaranteed by a verifiable secret-sharing scheme". 
+
+Enigma uses DHT and blockchain. Part of the verification took place on the blockchain, heavy-computations are run off-chain. Computation proof is put on the blockchain, where it can be verified. Private information are described using private contracts, enhance version of smart contracts writen in script-language created for this project. This language is Turing-complete. 
+
+DHT is modified Kademlia with data persistance and secure communication channels. Additionally, geographically close nodes are prefered. 
+
+Each query (load data, save data, check data) has its own price (like gas in Ethereum). The price should be in theory lower then in Ethereum because computation took place only on a set of nodes (not on all). 
+
+Operations may inclue additionals and multiplications.
+
+There are some escrows, so the node cannot leave the network just after getting the result. 
