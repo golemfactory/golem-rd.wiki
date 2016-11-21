@@ -1,11 +1,11 @@
-Possible attacks and safety threats:
+# Possible attacks:
 
 * Attacks on Golem Network 
 * Attacks on Golem Network users
 * Attacks on external resources that Golem Network uses
 * Attacks on other computers with Golem network
 
-Idnetified attacks:
+Identified attacks:
 * **DoS**
 * **DDoS**
 * **Sending harmful code as a task** - potential solutions: 
@@ -21,6 +21,7 @@ Idnetified attacks:
    * Is save in encrypted form. 
 
 
+# Key components
 From our [FAQ](https://github.com/imapp-pl/golem/wiki/FAQ): 
 
 Every new technology is exposed to attacks, especially, new and unpredicted ones. All components of Golem application will be designed to be robust to the attacks.
@@ -35,3 +36,10 @@ Key security elements will be:
 * Together, the application registry and transaction framework mitigates Sybil and whitewashing attacks by providing an incentive to participate, introducing an economic and computational cost to participation, and providing a metric for reputation in order to maintain optimal connectivity.
 * The Ethereum integration and transaction framework makes possible custom payment-based security mechanisms, eg. escrows, deposits, insurance and audit proofs.
 * Security audits will be conducted for every release, performed by external contractors.
+
+# Cryptoeconomy basics
+* Nobody can control more than 25% of computational power (directly or with payoffs).
+* Nobody can have more than 25% of funds in the network. 
+* Network can change dynamically with nodes connecting and disconnecting. 
+* Generation of huge amount of IP is easy and cheap. 
+* In each network there are altruistic users and malicious users, but most user are ecnomicaly rational.
