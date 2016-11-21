@@ -1,5 +1,7 @@
 Sheep it! is a free distributed render farm for Blender. Users share their spare computing power and gain "credits" for each computed task. When ordering a frame, the requester must pay credits to the workers.
 
+[Website](https://www.sheepit-renderfarm.com/)
+
 Main problems:
 * requester's files can be easily viewed by a worker, no security mechanisms are included
 * there are averagely 250 machines connected to the network, which is not enough. Also very few powerful machines are involved - it's impossible to render more demanding projects
