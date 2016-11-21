@@ -21,6 +21,7 @@ Welcome to the Golem R+D wiki!
 * [[VM]]
 * [[RPC|Remote-Procedure-Call]]
 * [[GUI]]
+* [[Blockchain - points of interaction]]
 
 ### Security:
 * [[General|Security]]
