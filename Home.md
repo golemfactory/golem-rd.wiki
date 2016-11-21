@@ -53,6 +53,7 @@ Welcome to the Golem R+D wiki!
 
 ### Interesting projects
 Golem [[competition]] comparison
+
 [[Dead projects]]
 
 * [[21.co]]
