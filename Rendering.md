@@ -25,7 +25,7 @@ It's very difficult (practically impossible) to predict rendering time of the sc
     * [Mental Ray Scene Description Language](http://docs.autodesk.com/MENTALRAY/2015/ENU/mental-ray-help/files/manual/chapter2.html)
 
 * **PBRT**
-* **V-Ray** - production quality renderer developed by Chaos Group. It is integrated with 3ds Max, Maya, Cinema 4D, Softimage, Sketchup, Blender and Rhinoceros 3D, Clara.io.
+* **V-Ray** - production quality renderer developed by Chaos Group. It is integrated with 3ds Max, Maya, Cinema 4D, Softimage, Sketchup, Blender and Rhinoceros 3D, Clara.io. [V-Ray Standalone](https://www.chaosgroup.com/vray/standalone)
 
 # Software
 
