@@ -2,6 +2,7 @@
     - [[Blender]]
     - [[GPU Rendering]]
 * Computational chemistry
+    - [[in-silico material design]]
     - [[RASPA]]
 * Blockchain
     - [[Ethereum mining]]
