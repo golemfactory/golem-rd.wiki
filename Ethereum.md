@@ -74,6 +74,11 @@ Chris Pacia: _If more than 50% of transactions fail to find a route, the lightni
 * [Gnosis state channel forum topic](http://forum.groupgnosis.com/t/how-offchain-trading-will-work/63/6)
 * [Gnosis state channel code](http://pastebin.com/fbCt9V3P)
 
-## Interesting contracts
+# Interesting contracts
 * BTC Relay (https://github.com/ethereum/btcrelay) - Ethereum contract for Bitcoin Simplified Payments
 * Ethereum Alarm Clock (http://www.ethereum-alarm-clock.com)  - wake up the contract at specific hours for payments (no 100% guarantee though)
+
+# Nat traversal 
+
+TL;DR No Nat-traversal, UPnP from miniupnp
+
