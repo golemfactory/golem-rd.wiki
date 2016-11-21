@@ -80,5 +80,7 @@ Chris Pacia: _If more than 50% of transactions fail to find a route, the lightni
 
 # Nat traversal 
 
-TL;DR No Nat-traversal, UPnP from miniupnp
+No NAT-punching, UPnP from miniupnp
+
+There is no need for direct connections, so NAT-punching is not necessary. Direct connection with specific nodes should be implemented with Whisper, but those messages can be routed. For sending messages with higher anonymity Tor-like mechanism are planned to be used. 
 
