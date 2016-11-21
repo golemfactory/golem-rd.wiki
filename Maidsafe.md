@@ -11,5 +11,11 @@ Some of their ideas:
 * PmidNode - saves the data
 * PmidManager - node that is PmidNode neighbour, check its availability, disk storage, call PUT and DELETE
 * Proof of Resource - Data manager create a random piece of data, send it to each PmidNode, with a request to append this data, hash the new data and respond with new value. 
+* There should be always 4 copies of each resource. 
 * Antiranking is computed taking into account number of lost data divided by available disk space
 * DHT library based on Kademlia-like routing tables
+* User can get tokens by sharing his hard disk (other people make GET operation on his storage) and use the token by putting files in the network (user make PUT operation). 
+* Farming - getting tokens.
+* There are additional tokens for app developers. Developer address is stored with the app, everytime someone calls GET on this application, app creator may get some tokens. 
+* Tokens have unique ID and are signed by the owner. 
+* Token transfer - transfer must be signed by the set of groups of nearest farmers (Transaction managers). 
