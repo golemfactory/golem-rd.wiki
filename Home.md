@@ -29,6 +29,8 @@ Welcome to the Golem R+D wiki!
 * [[P2P|P2P security]]
 
 ### Use cases:
+* [[Use cases]]
+
 * [[Rendering]]
     - [[Blender]]
     - [[GPU Rendering]]
