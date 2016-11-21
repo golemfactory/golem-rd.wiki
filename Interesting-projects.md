@@ -9,6 +9,7 @@
 * [[DAO]]
 * [[Elastic Project]]
 * [[Embark]]
+* [[Eris]]
 * [[Factom]]
 * [[Gridmarkets]]
 * [[IEX.EC]]
