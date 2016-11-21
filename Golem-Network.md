@@ -6,7 +6,7 @@ To connect with the network seed address and port is required. Seed data are pla
 
 Network topology should be based on Kademlia-like protocol (there is a beginning but it should be modified and optimized to be more like RLPx or Coral). This protocol should allow to find specific node in the network and find new nodes. Nodes should be identified by it's public key (see: [[Authorization|Authorization]]). 
 
-## Limits:
+## Limits and settings
  * TCP connection timeout: 5 seconds
  * One data package limit - 1 Mb
  * Endianess: binary or string - no need to change order. One potential problem - the number that proceed the data with message id or data length. For this number we should use network format (big-endian)
