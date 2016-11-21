@@ -70,10 +70,11 @@ Golem [[competition]] comparison
 * [[Maidsafe]]
 * [[Project Rain]]
 * [[Qarnot]]
+* [[Skype]]
 * [[synereo]]
 * [[Tau-chain]]
 * [[Torrents]]
-* [[Skype]]
+
 
 ### Notes:
 * [[Python 3]]
