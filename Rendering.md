@@ -16,7 +16,7 @@ It's very difficult (practically impossible) to predict rendering time of the sc
 * **EXR** - open HDR image file formax. Pixels are represented as 16-bit (half format) or 32-bit floating-point numbers. http://www.openexr.com/
 
 # Renderers
-* **LuxRender** - [LuxRender wiki](http://www.luxrender.net/wiki/Main_Page)
+* **LuxRender** - [LuxRender wiki](http://www.luxrender.net/wiki/Main_Page), [Website](http://www.luxrender.net/)
 * **Mental Ray** - production quality renderer, developed by Nvidia. It supports rendering farm distribution. It is integrated with AutoCAD, Revit, 3ds Max, Maya, Softimage, Catia, Creo, Cinema 4D, FreeForm, Domus 3d, Visoft. Standalone version is available. Data are loaded by API or scene files .mi.
 "(...) the mental ray renderer renders rectangular blocks called buckets. The order in which the buckets are rendered can vary, depending on the method you choose. By default, mental ray uses the Hilbert method, which picks the next bucket to render based on the cost of switching to the next one. Because objects can be discarded from the memory to render other objects, it’s important to avoid having to reload the same object multiple times."
     * [Mental Ray File Formats](http://knowledge.autodesk.com/support/3ds-max/learn-explore/caas/CloudHelp/cloudhelp/2015/ENU/3DSMax/files/GUID-A95F7259-3C2A-4F3B-8FBE-AD3E6E7CFEA7-htm.html)
@@ -24,7 +24,7 @@ It's very difficult (practically impossible) to predict rendering time of the sc
     * [Mental Ray Integration Manual](http://docs.autodesk.com/MENTALRAY/2015/ENU/mental-ray-help/files/integration/index.html)
     * [Mental Ray Scene Description Language](http://docs.autodesk.com/MENTALRAY/2015/ENU/mental-ray-help/files/manual/chapter2.html)
 
-* **PBRT**
+* **PBRT** - [PBRT Website](http://www.pbrt.org/)
 * **V-Ray** - production quality renderer developed by Chaos Group. It is integrated with 3ds Max, Maya, Cinema 4D, Softimage, Sketchup, Blender and Rhinoceros 3D, Clara.io. [V-Ray Standalone](https://www.chaosgroup.com/vray/standalone)
 
 # Software
