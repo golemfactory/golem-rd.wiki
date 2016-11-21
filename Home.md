@@ -52,33 +52,9 @@ Welcome to the Golem R+D wiki!
 * [[Raiden]]
 
 ### Interesting projects
-Golem [[competition]] comparison
-
-[[Dead projects]]
-
-* [[21.co]]
-* [[BigchainDB]]
-* [[Bitcoin]]
-* [[BitWrk]]
-* [[BOINC]]
-* [[CloudOver]]
-* [[CrowdProcess]]
-* [[Crystal]]
-* [[DAO]]
-* [[Elastic Project]]
-* [[Embark]]
-* [[Factom]]
-* [[Gridmarkets]]
-* [[IEX.EC]]
-* [[IOTA]]
-* [[Maidsafe]]
-* [[Project Rain]]
-* [[Qarnot]]
-* [[Skype]]
-* [[synereo]]
-* [[Tau-chain]]
-* [[Torrents]]
-
+* Golem [[competition]] comparison
+* List of [[interesting projects]]
+* List of [[dead projects]]
 
 ### Notes:
 * [[Python 3]]
