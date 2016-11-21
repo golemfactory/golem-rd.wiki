@@ -31,19 +31,6 @@ Welcome to the Golem R+D wiki!
 ### Use cases:
 * [[Use cases]]
 
-* [[Rendering]]
-    - [[Blender]]
-    - [[GPU Rendering]]
-* Computational chemistry
-    - [[RASPA]]
-* Blockchain
-    - [[Ethereum mining]]
-* Machine learning
-    - [[PaddlePaddle]]
-* [[Microservices]]
-* [[Finance]]
-
-
 ### Useful technologies:
 * [[Docker]]
 * [[Ethereum]]
