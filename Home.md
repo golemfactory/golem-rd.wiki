@@ -75,6 +75,7 @@ Golem [[competition]] comparison
 ### Notes:
 * [[Python 3]]
 * [[Zero Knowledge]]
+* [[Monitor app]]
 
 ### Archive:
 * [[Old roadmaps]]
