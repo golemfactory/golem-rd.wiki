@@ -73,6 +73,7 @@ Golem [[competition]] comparison
 * [[synereo]]
 * [[Tau-chain]]
 * [[Torrents]]
+* [[Skype]]
 
 ### Notes:
 * [[Python 3]]
