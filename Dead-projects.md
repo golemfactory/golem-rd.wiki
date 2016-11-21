@@ -1,1 +1,2 @@
 * Slicify - idea very similar to old Golem, rent computers for remuneration. Computation take place inside virtual machines. Payments are save on the server and done via PayPal after collecting huge enough amount. 
+* Zennet - http://zennet.sc/, rent computer power for remuneration, computation take place inside virtual machines running Docker images. Decentralized network, payments with cryptocurrency (that is only used in this network). Creator made an crowdfunding, then decided that he's going to change the concept completely and is going to create Tau-chain and agoras
