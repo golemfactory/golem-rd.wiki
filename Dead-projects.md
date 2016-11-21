@@ -1,0 +1,1 @@
+* Slicify - idea very similar to old Golem, rent computers for remuneration. Computation take place inside virtual machines. Payments are save on the server and done via PayPal after collecting huge enough amount. 
