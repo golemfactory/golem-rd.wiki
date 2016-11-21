@@ -71,11 +71,35 @@ Those changes should have different weight.
 
 ## Quantity vs. quality
 
+Trust levels = [-1, 1], where -1 means full distrust and 1 full trust, or [0, 1] where 0 means full distrust. 
+
+How to translate good and bad behaviours into trust?
+
+One stupid idea: `T = min(max((a * p - b * n) / max(p + n, m), 1), 0)`
+where `p` - positively computed tasks, `n` - wrongly computed tasks, `m` - max number of tasks, eg. 50 or 100, `a` - computed tasks importance parameter (eg. 1), `b` - wrongly computed tasks parameters (eg. 1.2). `a` should be greater than `b`.
+If we want to diverse types of wrongly computed tasks we may use `b1 * q1 + b2 * q2 + ...` insted of `b * q` where `q1` equals to number of computation with reported error and `q2` equals to number of computation with wrong result. Obviously `b2` should be greater than `b1`. 
+
+Better idea - time dependant trust with cooling down: `delta T = (a * p (1 - T) - b * n * T) * T - sigma * T^2`
+Where sigma is cool-down parameter. 
+
 ## Time-dependence
 
-## Selection hreshold
+We want to identify the nodes that are cheating in the network before the loses that they generate are too high.
+Too simplify we can assume that one hour of computation is equal 0.05$. We have to indentify cheating nodes before he generates losses equal to 5$.
+
+Potential problem: the payment won't be done immediately after receiving result, but may be slightly delayed. 
+
+We're still not sure if the trust should be permanent or return to neutral with time. First option looks more useful - user may generate a new account, if he wants to start again. 
+
+## Selection threshold
+Selection threshold should be set directly by user. Every node with lower level of trust will not be chosen for cooperation. 
 
 ## Peer Selection
+
+How generally decision about having interaction between nodes is made? 
+1. Market - requestor collects offers for a period of time than chooses the best set of requestors.
+2. FIFO - requestor set a maximum price, trust level, minimum performance and maximum number of providers. Every nodes that wants to compute task that fulfills the criteria will become the provider (until n-nodes are chosen). 
+3. Something in between - requestor collect offers and in every, relatively short time window chooses the best provider. 
 
 # Responses
 
