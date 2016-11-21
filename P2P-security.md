@@ -4,7 +4,7 @@ Different types of Sybil attacks:
 
    [Free-Riding and Whitewashing in Peer-to-Peer Systems](https://www.dtc.umn.edu/weis2004/feldman.pdf)
    > There are two ways to counter whitewashing attacks. The first is to require the use of free but irreplaceable pseudonyms, e.g., through the assignment of strong identities by a central trusted authority. In the absence of such mechanisms, it may be necessary to impose a penalty on all newcomers, including both legitimate newcomers and whitewasher
-* **Spartacus attack** - in this version of Sybile attack node claims to have the same id as some other existing node. If a network id is a publik key from elliptic curves cryptography and messages are signed and encrypted, than it's rather impossible to imitate this attack. 
+* **Spartacus attack** - in this version of Sybile attack node claims to have the same id as some other existing node. If a network id is a public key from elliptic curves cryptography and messages are signed and encrypted, than it's rather impossible to imitate this attack. 
 * **Eclipse attack** - in this attack attacker controls a large number of nodes which allows him to seperate network into subnetworks or encompass a good node by controlling most of its neighbours. To avoid this attack firstly there should be a mechanism that allows to prevent Spartacus attack, secondly there should a proper network topology that assure that 
 neighbourhood is quite random. Kademlia-based topology should be sufficient. 
 
