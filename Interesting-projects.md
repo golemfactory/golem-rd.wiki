@@ -15,6 +15,7 @@
 * [[IOTA]]
 * [[Maidsafe]]
 * [[Monax]]
+* [[MQL5 Cloud Network]]
 * [[Project Rain]]
 * [[Qarnot]]
 * [[Skype]]
