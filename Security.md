@@ -19,6 +19,7 @@ Identified attacks:
 * **Getting access to other users private keys** - potential solutions:
    * Private key is only save localy, never send to the network. 
    * Is save in encrypted form. 
+* **Google attack** - coordinated attack on the network by a large corporation or entity controlling vast amounts of computing power / storage space. 
 
 
 # Key components
