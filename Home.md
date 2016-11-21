@@ -67,6 +67,7 @@ Golem [[competition]] comparison
 * [[DAO]]
 * [[Elastic Project]]
 * [[Embark]]
+* [[Factom]]
 * [[Gridmarkets]]
 * [[IEX.EC]]
 * [[IOTA]]
