@@ -19,6 +19,7 @@
 * [[MQL5 Cloud Network]]
 * [[Project Rain]]
 * [[Qarnot]]
+* [[SheepIt]]
 * [[Skype]]
 * [[Storj]]
 * [[synereo]]
