@@ -11,7 +11,7 @@ Welcome to the Golem R+D wiki!
     - [[Formalization of Task|Towards-a-Formalization-of-Tasks,-Offers,-etc.]]
 * [[Task Definition Framework]]
 * [[Golem Network]]
-* [[Authorization]]
+* [[Authentication]]
 * [[Transaction system]]
 * [[Reputation system]]
 * [[Payments]]
