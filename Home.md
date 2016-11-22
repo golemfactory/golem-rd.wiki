@@ -23,6 +23,8 @@ Welcome to the Golem R+D wiki!
 * [[GUI]]
 * [[Blockchain - points of interaction]]
 
+
+
 ### Security:
 * [[General|Security]]
 * [[Docker|Docker security]]
