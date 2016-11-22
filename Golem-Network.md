@@ -17,7 +17,7 @@ Network topology should be based on Kademlia-like protocol (there is a beginning
 
 * `MessageHello` - introduction message sends at the beginning of each session. 
 * `MessagePing` - ping other node (to check if it's still active).
-* `MessagePong` - answer to pong.
+* `MessagePong` - answer to ping.
 * `MessageDisconnect` - ask for disconnection and give a reason.
 * `MessageRandVal` - send back signed random value that was added to hello message.
 * `MessageChallengeSolution` - send back signed solution to challenge that was added to hello message. 
