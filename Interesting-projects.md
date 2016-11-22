@@ -27,3 +27,8 @@
 * [[synereo]]
 * [[Tau-chain]]
 * [[Torrents]]
+
+# Random blockchain projects
+* [Neucoin](http://www.neucoin.org/) - crypocurrency for micropayments. Is supposed to be used by musician and video creators. Uses Proof-of-Stake, have high PoS prizes, but low transaction cost.
+* [ALEXANDRIA](http://blocktech.com/) - distributed, decentralized library
+* [Bittunes](http://www.bittunes.org/) - distributed, decentralized music market
