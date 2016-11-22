@@ -3,7 +3,7 @@ Maidsafe develop a SAFE Network, open source, decentralized data storage and com
 Some of their ideas:
 
 * rUDP - reliable UDP with shared sockets
-* self-authentication
+* self-authentication mechanism. There is common storage that anyone cann access. Nodes put inside "passport" to data (key or a set of keys) encrypted with proper key. A special string is stored under value equal to hash from login and salt. User can restore the string known login and salt. Then hash from login + salt + string is a place where encrypted passport is stored. Passport can be read knowing passowrd + salt. Everytime user log out, new random string is created. 
 * Valuts = nodes
 * MaidNode - manages private data, splits data into chunks
 * MaidManager - node that is MaidNode neighbour, manages MaidNodes, verifies PUT and DELETE
