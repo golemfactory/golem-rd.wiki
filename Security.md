@@ -20,6 +20,8 @@ Identified attacks:
    * Private key is only save localy, never send to the network. 
    * Is save in encrypted form. 
 * **Google attack** - coordinated attack on the network by a large corporation or entity controlling vast amounts of computing power / storage space. 
+* **Sending many low value tasks to choke up the network** - to prevent this attack we need a) good network topology and reputation system that may prevent not paying for tasks for a long time, b)limits on the number of saved tasks, especially number of saved tasks from one requestor. 
+
 
 
 # Key components
