@@ -49,8 +49,9 @@ Welcome to the Golem R+D wiki!
 
 ### Notes:
 * [[Python 3]]
-* [[Zero Knowledge]]
 * [[Monitor app]]
+* [[NAT Traversal]]
+* [[Zero Knowledge]]
 
 ### Archive:
 * [[Old roadmaps]]
