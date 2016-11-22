@@ -19,3 +19,25 @@ Dictionary:
 * https://pypi.python.org/pypi/Coherence/0.6.6
 * https://code.google.com/p/miranda-upnp/ 
 * https://github.com/jrydberg/natmap/tree/master
+
+# Hole punching
+
+Some stats from literature: 
+* 82% of NATs supports UDP-hole punching
+* 64% of NATs supports TCP-hole punching
+
+Other protocols: SOCKS, MID-COm, HIP, FARA, IPNL, UIP, DOA. 
+
+Python library to check NAT type: [pystun](https://github.com/jtriley/pystun)
+
+Different NAT types:
+* Full-cone NAT - address_i:port_i is mapped to address_e:port_e. You can send messages in both direction using this mapping. 
+* Address restricted NAT - internal sender can receive message on port_e only if it has previously sent message to the given address
+* Port restricted NAT 
+* Symmetric NAT
+
+## Literature
+* [Wiki](https://en.wikipedia.org/wiki/NAT_hole_punching)
+* [Wiki about NATs](https://en.wikipedia.org/wiki/Network_address_translation#Methods_of_port_translation)
+* [Peer-to-Peer Communication Across Network Address Translators](http://pdos.csail.mit.edu/papers/p2pnat.pdf)
+
