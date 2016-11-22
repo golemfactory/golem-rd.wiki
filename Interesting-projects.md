@@ -3,6 +3,7 @@
 * [[Bitcoin]]
 * [[BitWrk]]
 * [[BOINC]]
+* [[BURP]]
 * [[CloudOver]]
 * [[CrowdProcess]]
 * [[Crystal]]
