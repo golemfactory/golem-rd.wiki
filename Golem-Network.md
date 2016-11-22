@@ -6,6 +6,8 @@ To connect with the network seed address and port is required. Seed data are pla
 
 Network topology should be based on Kademlia-like protocol (there is a beginning but it should be modified and optimized to be more like RLPx or Coral). This protocol should allow to find specific node in the network and find new nodes. Nodes should be identified by it's public key (see: [[Authentication]]). 
 
+Notes about [[NAT punching]]
+
 ## Limits and settings
  * TCP connection timeout: 5 seconds
  * One data package limit - 1 Mb
@@ -260,3 +262,5 @@ Pulling file (node2 doesn't have it ):
 1. **node1** --`MessagePullResource` --> **node2**
 2. **node2** --`MessageAnswerPullResource`(no) --> **node1**
 3. **node2** collets information about new resource peers that he can share with **node1**
+
+
