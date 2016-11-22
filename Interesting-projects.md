@@ -12,6 +12,7 @@
 * [[Embark]]
 * [[Enigma]]
 * [[Factom]]
+* [[Gomez Peer Zone]]
 * [[Gridmarkets]]
 * [[IEX.EC]]
 * [[IOTA]]
