@@ -173,7 +173,7 @@ Getting resoures for the assigned task through resource network (new method):
 2. **node2** --`MessageResourceFormat`--> **node1**
 3. **node1** --`MessageAcceptResourceFormat`--> **node2**
 4. **node2** --`MessageDeltaParts`--> **node1**
-5. **node1** add **node1** to his resource peers and start pull resource operation on resource network. 
+5. **node1** add **node2** to his resource peers and start pull resource operation on resource network. 
 
 Returning results:
 
