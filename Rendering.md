@@ -47,3 +47,9 @@ It's very difficult (practically impossible) to predict rendering time of the sc
 * **Pass** - single part of rendering task, eg. shadows, reflection. All together create full scene. Sometimes it may be called "layer".[Pass Types](http://3drender.com/light/compositing/index.html)
 * **Phenomen** - in Mental Ray a group of cooperating shaders.
 * **Shader** - plugins in Mental Ray, dynamic libraries (DLL, DSO). Called separately on different stages of rendering, correspond to different scene elements, eg. material, texture, photon, light, lens, volume.
+
+
+# Renderfarms
+* [Rendernation](http://rendernation.com/) - supports Autodesk 3ds Max, Autodesk Maya, Maxon Cinema4D, Newtek Lightwave, VRay
+* [RenderRocket](http://www.renderrocket.com/) - supports 3ds Max, Maya, VRay, Cinema 4D
+* [RenderFarm](http://www.renderfarm.pl/) - supports 3ds Max, Maya, Vray, Cinema 4D, LuxRender, Blender
