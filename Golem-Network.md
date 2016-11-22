@@ -260,17 +260,3 @@ Pulling file (node2 doesn't have it ):
 1. **node1** --`MessagePullResource` --> **node2**
 2. **node2** --`MessageAnswerPullResource`(no) --> **node1**
 3. **node2** collets information about new resource peers that he can share with **node1**
-
-
-
-***
-
-### Manager network specific messages 
-
-_this is old manager implementation = this messages should not be useful and they probably don't work anymore_
-
-* `MessagePeerStatus` - send peer state snapshot to Golem manager. 
-* `MessageKillNode` - ask node to kill himself. 
-* `MessageKillAllNodes` - ask node to kill himself and all other nodes on this machine. 
-* `MessageNewTask` - ask node to add an example task to the network
-* `MessageNewNodes` - ask node to start other nodes on his machine. 
