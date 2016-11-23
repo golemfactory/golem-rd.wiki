@@ -32,9 +32,9 @@ Python library to check NAT type: [pystun](https://github.com/jtriley/pystun)
 
 Different NAT types:
 * Full-cone NAT - address_i:port_i is mapped to address_e:port_e. You can send messages in both direction using this mapping. 
-* Address restricted NAT - internal sender can receive message on port_e only if it has previously sent message to the given address
-* Port restricted NAT 
-* Symmetric NAT
+* Address restricted NAT - internal sender can receive message on port_e only if it has previously sent message to the sender address
+* Port restricted NAT - internal sender can receive message on port_e only if it has previously sent message to the sender address and port
+* Symmetric NAT - in previous cases usually port_e = port_i. In this case always random port is chosen. For NAT-puching some heuristics for trying to guess the number (based on non-perfect pseudorandomness) may be used, but they rarely work. 
 
 ## Literature
 * [Wiki](https://en.wikipedia.org/wiki/NAT_hole_punching)
