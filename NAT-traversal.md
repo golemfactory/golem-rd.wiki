@@ -46,19 +46,25 @@ Let's imagine that node A is behind NAT and B isn't. If A wants to contact B, he
 
 # ICE (Interactive Connectivity Establishment) 
 https://en.wikipedia.org/wiki/Interactive_Connectivity_Establishment
+
 https://tools.ietf.org/html/rfc5245
 
 
 # STUN (Simple Traversal of Utilities Through NAT)
 https://en.wikipedia.org/wiki/STUN
+
  https://www.ietf.org/rfc/rfc3489.txt
+
 Python implementation: https://pypi.python.org/pypi/pystun
 
 
 # TURN  (Traversal Using Relays around NAT) 
 https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT
+
 https://tools.ietf.org/html/rfc5766
+
 Python implementation: https://github.com/node/turn-client
+
 It can be used with UDP and TCP, works well with symmetric-NAT. 
 
 
