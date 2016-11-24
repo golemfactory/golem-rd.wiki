@@ -4,6 +4,13 @@ To understand task basic methods see: [[Golem Task|Golem Task]]
 
 In the future there will be developed template for task definition, providing public interface. 
 
+The task requires:
+* definition that can be easily saved and allows to create a new isntance of the task in the future
+* method for collecting and combining the results
+* method for splitting task into subtasks (subtask definitions, code, caps, timeouts, environment)
+* method for result verification (for subtask results and final task result)
+* configuration parameters (metadata)
+
 
 ***
 Right now adding new tasks to Golem is simple but connecting them with user interface and logic is quite complicated and should be simplified. 
