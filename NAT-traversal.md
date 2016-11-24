@@ -41,3 +41,41 @@ Different NAT types:
 * [Wiki about NATs](https://en.wikipedia.org/wiki/Network_address_translation#Methods_of_port_translation)
 * [Peer-to-Peer Communication Across Network Address Translators](http://pdos.csail.mit.edu/papers/p2pnat.pdf)
 
+# Connection reversal
+Let's imagine that node A is behind NAT and B isn't. If A wants to contact B, he's able to do it directly. If B wants to contact A it uses well known server S with which A has connection. 
+
+# ICE (Interactive Connectivity Establishment) 
+https://en.wikipedia.org/wiki/Interactive_Connectivity_Establishment
+https://tools.ietf.org/html/rfc5245
+
+
+# STUN (Simple Traversal of Utilities Through NAT)
+https://en.wikipedia.org/wiki/STUN
+ https://www.ietf.org/rfc/rfc3489.txt
+Python implementation: https://pypi.python.org/pypi/pystun
+
+
+# TURN  (Traversal Using Relays around NAT) 
+https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT
+https://tools.ietf.org/html/rfc5766
+Python implementation: https://github.com/node/turn-client
+It can be used with UDP and TCP, works well with symmetric-NAT. 
+
+
+# NATPMP (NAT Port Mappig Protocol) 
+https://en.wikipedia.org/wiki/NAT_Port_Mapping_Protocol
+
+Python implementation: https://github.com/yimingliu/py-natpmp
+
+Implementation description:
+ http://blog.yimingliu.com/2008/01/07/nat-pmp-client-library-for-python/
+
+Slightly outdated algorithm supported by Apple that is implemented in some routers. Not very safe, so it's often replaced with PCP today. 
+
+# PCP (Port Control Protocol)
+https://en.wikipedia.org/wiki/Port_Control_Protocol
+
+Python library : https://github.com/libpcp/pcp
+PMP successor from 2013. Uses UDP and communication between NAT and firewall. 
+
+
