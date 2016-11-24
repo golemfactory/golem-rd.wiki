@@ -137,4 +137,11 @@ Additional ideas:
 [PeerTrust paper](http://www.cc.gatech.edu/projects/disl/PeerTrust/pub/xiong03peertrust.pdf) - requires pre-trust peers (set of peers with high reputation at the beginning), global rank saved in DHT
 
 ## GossipTrust
-[Presentation](http://vc.cs.nthu.edu.tw/home/paper/codfiles/jwhuang/201012281302/GossipTrust991228.ppt)
+[Presentation](http://vc.cs.nthu.edu.tw/home/paper/codfiles/jwhuang/201012281302/GossipTrust991228.ppt) - created for networks without (DHT). There are two phases: gossiping and aggregation. After each aggregation phase nodes with highest ranks become powernodes. Unknown nodes have value 0. Global reputation vector should be initialized with `1/n` where `n`is the number of nodes in the network. Global reputation vectors are saved with Bloom filters. 
+
+## Differential Gossip 
+[Paper](http://arxiv.org/pdf/1210.4301v4.pd)
+
+Different nodes can have different opinion about another node and it's completelyl fine. 
+If node has its own stats about a node it uses only them. 
+
