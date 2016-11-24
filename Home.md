@@ -48,9 +48,10 @@ Welcome to the Golem R+D wiki!
 * List of [[dead projects]]
 
 ### Notes:
-* [[Python 3]]
+* [[Kademlia]]
 * [[Monitor app]]
 * [[NAT Traversal]]
+* [[Python 3]]
 * [[Zero Knowledge]]
 
 ### Archive:
