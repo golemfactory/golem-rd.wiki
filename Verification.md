@@ -6,10 +6,10 @@ Tasks are verified after receiving last subtask results (after task returns True
 
 # Task classification
 
-1) Easily verificable PoW-like tasks
-2) You can verify results by running some time-consuming, but order of magnitude less difficult computation. 
-3) You can verify results but it requires to repeat full computations
-4) You cannot verify computation at all
+1. Easily verificable PoW-like tasks
+2. You can verify results by running some time-consuming, but order of magnitude less difficult computation. 
+3. You can verify results but it requires to repeat full computations
+4. You cannot verify computation at all
 
 The last type of tasks are not typical Golem tasks and should be run only with nodes with highest reputation and some trusted cerificates signed. 
 
