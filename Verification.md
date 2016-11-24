@@ -1,8 +1,24 @@
-# Verification
+# Basics
 
 Currently subtasks are verified by called after subtask results is send back to the requester. It may be modified in the future, when we add different verification method in which each subtask will be computed by few computing nodes and their results will be compared. 
 
 Tasks are verified after receiving last subtask results (after task returns True with `finished_computation` method). For rendering tasks there are currently no full task verification methods implemented. 
+
+# Task classification
+
+1) Easily verificable PoW-like tasks
+2) You can verify results by running some time-consuming, but order of magnitude less difficult computation. 
+3) You can verify results but it requires to repeat full computations
+4) You cannot verify computation at all
+
+The last type of tasks are not typical Golem tasks and should be run only with nodes with highest reputation and some trusted cerificates signed. 
+
+Number 3 can be solved with redundant verification. 
+
+Number 2 can be solved by running verification method on user machine. It can be also partially combined with method 3. For example subtasks send to different nodes may partially overlap. Overlapping part will be compared. 
+
+
+# Verification in Blender
 
 User should be able to choose among different verification methods, depending on how he valueate probability of correctness of computation, time and prices. For rendering tasks there should be at least:
 
