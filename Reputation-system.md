@@ -53,6 +53,8 @@ Collected data are save in database and can be used between app session. Potenti
 Should we trust unknown nodes? Should they start with completely neutral position or with some trust / distrust? 
 Should we dynamically change the stranger trust level based on previous experience with stranger nodes? How exactly?  
 
+Additional idea: Proof-of-interaction, node can be only trusted if it took part is some transactions in the past. 
+
 # Scoring and ranking
 
 ## Good vs. bad behaviours
