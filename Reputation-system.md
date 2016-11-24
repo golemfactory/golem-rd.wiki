@@ -3,6 +3,11 @@
 
 Golem is decentralized, there's no supervising institution, so we need  a mechanism that monitors nodes behaviours in the network and broadcast information about negative and positive collaborations. Trust in P2P network was a topic of many scientific publications, but only a small part of them can be directly applied to our model. Typical solution are used in networks that have DHT and with an assumption that at the beginning there are well-known supernodes with a default high trust level. 
 
+Reputation system must be:
+* scalable
+* adapted to the dynamic changes
+* robust to attacks (especially Sybil attacks)
+ 
 ## Model
 
 Trust matrix is constructed with nodes trust levels to other nodes. All the nodes are put in rows, columns. Value in field `ij` is the trust level of node `i` to node `j`. 
@@ -112,3 +117,24 @@ Additional ideas:
 * if the node has too low reputation is disconnected from the network
 * if the node has too low reputation his messages are blocked or delayed in the network
 
+
+# Literature
+
+* [Application of Trust Mechanisms to a Kademlia-Based Peer-to-Peer Network](http://d-nb.info/1063278287/34)
+* [Krótkie wprowadzenie do algorytmów plotkujących](http://students.mimuw.edu.pl/SR/SR-MONO/Epidemic.pdf)
+* [Dirichlet PageRank and Trust-based ranking Algorithms](http://www.math.ucsd.edu/~fan/wp/pkturstwaw.pdf)
+* [Formalising Trust as Computational Concept](http://www.nr.no/~abie/Papers/TR133.pdf)
+* [Computational Trust Model and Machine Learning](http://www.bookspedia.info/details/1712/computational-trust-models-and-machine-learning)
+* [Gossip-Based Aggregation of Trust in Decentralized Reputation system](ftp://ftp.cs.huji.ac.il/users/jeff/amecc06procaccia.pdf)
+* [Adaptive Push-Then-Pull Gossip Algorithm for Scale-free Network](http://home.iitk.ac.in/~ynsingh/papers/AFPTP.pdf)
+* [Trust and Reputation in Peer-To-Peer Network](http://crypto.stanford.edu/portia/papers/marti.pdf)
+* [From Epidemics to Distributed Computing](http://infoscience.epfl.ch/record/83478/files/EugGueKerMas04IEEEComp.pdf)
+
+## EigenTrust 
+[Wikipedia](http://en.wikipedia.org/wiki/EigenTrust) - requires stable network with large number of nodes with good reputation at the beginning. New nodes start with distrust. Main assumptions: distributed computation of eigenvectors for trust matrix
+
+## Peer Trust
+[PeerTrust paper](http://www.cc.gatech.edu/projects/disl/PeerTrust/pub/xiong03peertrust.pdf) - requires pre-trust peers (set of peers with high reputation at the beginning), global rank saved in DHT
+
+## GossipTrust
+[Presentation](http://vc.cs.nthu.edu.tw/home/paper/codfiles/jwhuang/201012281302/GossipTrust991228.ppt)
