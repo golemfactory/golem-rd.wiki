@@ -143,5 +143,22 @@ Additional ideas:
 [Paper](http://arxiv.org/pdf/1210.4301v4.pd)
 
 Different nodes can have different opinion about another node and it's completelyl fine. 
+
 If node has its own stats about a node it uses only them. 
+
+For unknown nodes, node uses combination of its neighoburs opinion about this node and global rank collected so far. 
+
+## Power Trust
+http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.106.6004&rep=rep1&type=pdf
+
+## Trust Overlay Network
+http://www.tml.tkk.fi/Opinnot/T-110.7290/2006/HIIT/9_slides.pdf
+
+## P-Grid
+
+Distributed system for storing data, based on the data collected in the system it's possible to predict if node will cheat in the future. Only neighbour opinions are taken into account. 
+
+## TrustMe
+
+Nodes keeping global rank are chosen on random. Additional mechanism of public keys to save anonymitity, each time someone needs opinion about another peer, he broadcasts a question. Ranking updates are broadcasted too. 
 
