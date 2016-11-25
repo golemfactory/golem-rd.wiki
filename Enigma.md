@@ -10,6 +10,6 @@ DHT is modified Kademlia with data persistance and secure communication channels
 
 Each query (load data, save data, check data) has its own price (like gas in Ethereum). The price should be in theory lower then in Ethereum because computation took place only on a set of nodes (not on all). 
 
-Operations may inclue additionals and multiplications.
+Operations may include additions and multiplications. For Turing-completeness, control flow is added in rather expensive form. For conditional statements involving secret values, both branches are evaluated and for dynamic loops randomness is added to the execution to hide real value of n in for (int i=0; i<n; i++). This may indicate that computational overhead of MPC in Enigma variant is high.
 
 There are some escrows, so the node cannot leave the network just after getting the result. 
