@@ -1,6 +1,6 @@
 [Whitepaper](http://enigma.media.mit.edu/enigma_full.pdf)
 
-Decentralized Computation Platform with Guaranteed Privacy. P2P network that allows to run computation on encrypted data. 
+Decentralized Computation Platform with Guaranteed Privacy. P2P network that allows to run computation on encrypted data. Other important part - it guarantees correctness. They don't have to add application-specific verification step.
 
 > a highly optimized version of secure multi-party computation, guaranteed by a verifiable secret-sharing scheme". 
 
