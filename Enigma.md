@@ -14,4 +14,4 @@ Operations may include additions and multiplications. For Turing-completeness, c
 
 There are some escrows, so the node cannot leave the network just after getting the result.
 
-Enigma does not seem to be a competitor to Golem because of cost of computation. Their own tests (see Figure #4 in paper) show that it's ~5-8 times slower than single-core machine. And they don't position themselves as a market of cheap computer power, but rather as a place where one can sell their data securely (see Applications section)
+Its hard to say if Enigma is competitor to Golem. Their own tests (see Figure #4 in paper) show that it's ~5-8 times slower than insecure computation. And they don't position themselves as a market of cheap computer power, but rather as a place where one can sell their data securely (see Applications section).
