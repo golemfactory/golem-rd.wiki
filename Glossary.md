@@ -1,4 +1,4 @@
-### Bening failures
+### Benign failures
 Hardware failures that causes unresponsiveness, eg. hard drive failures, CPU overheat. 
 
 ### Byzantine fault tolerance
