@@ -1,7 +1,6 @@
 # Golem High Level Design
 
-
-![](https://cloud.githubusercontent.com/assets/483392/20361883/7c41a3ee-ac39-11e6-96f7-8d1c9d233860.png)
+![](https://cloud.githubusercontent.com/assets/483392/20756697/f2965be0-b713-11e6-8fdf-ffd1ae69f65f.png)
 
 ![Requestor workflow](https://github.com/imapp-pl/golem_rd/wiki/pics/requestor_workflow.jpg)
 
@@ -24,4 +23,6 @@ Command line interface for controlling Golem Node.
 
 Graphical User Interface for controlling Golem Node.
 
+# Old diagrams
+![](https://cloud.githubusercontent.com/assets/483392/20361883/7c41a3ee-ac39-11e6-96f7-8d1c9d233860.png)
 ![Golem architecture](http://golemproject.net/img/golemschem.png)
