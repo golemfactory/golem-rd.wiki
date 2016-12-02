@@ -2,6 +2,7 @@
 * [[BigchainDB]]
 * [[Bitcoin]]
 * [[BitWrk]]
+* [[Blockstack]]
 * [[BOINC]]
 * [[BURP]]
 * [[CloudOver]]
