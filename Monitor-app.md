@@ -11,3 +11,7 @@ Eddy's ideas:
 2. Retention numbers: what date did people download the alpha on, when/how often do they use it, and when was the last time they used it. We'd use it to do cohort analysis by grouping people by signup date & seeing how many are still using Golem (and how often) 1, 4, 8 weeks later. Then we can see the effects that our updates make on their usage and make sure we're improving it in a way that makes them use it more and keep using it longer. 
 
 3. Numbers on how much each user has spent & made + how many computations they've done & outsourced. Also attached to #2 data so we can add it into the
+
+Other ideas:
+
+ 1. it would be handy if the network stats page indicated version numbers as well
