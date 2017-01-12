@@ -1,0 +1,31 @@
+*For price negotiation (per-hour) see [[Transaction system]]*
+
+This page talks about proposed mechanism of measuring real amount of work needed to execute subtask ex-ante. It also includes a mechanism to economically stimulate fast task competition. It assumes that price per hour is already defined. 
+
+# Motivation
+*A priori* estimation of amount of work per subtask by requestor is very imprecise and introduces incentive to cheat by lowering estimate. Other problem is - it is very hard to choose subtask timeouts a-priori. 
+
+## Algorithm
+1) inputs published in hidden form (it's impossible to tell which inputs correspond to the same subtasks), i.e. as hashes  
+2) providers and requestor (computation members) generate random number X as a group; secrets are committed, but not revealed  
+3) secrets are revealed, number X is computed  
+4) input ordering is derived as a function of number X by every computation member  
+5) initial assignment (1 input per provider) is defined as a function of X  
+6) as soon as provider finishes the work, it takes next item in a queue (or some other nice way of assigning tasks *I have a feeling that this is a byzantine problem*)  
+7) when all computation is finished, next random number is decided (using pre-images OR hash of next Ethereum block OR combination), which determines which subtasks' execution time is used as measurements of time Z needed to do average subtask. Percentage of subtasks used in this sampling is small! This time Z is can be multiplied by amount of outputs computed by particular provider to determine how much he needs to be paid  
+8) Those of outputs that are delivered as last N and their execution time is larger than average * 1.2 are considered to be laggards. They are penalized (they are billed with discount - 20% or more).  
+
+## Nice properties
+1) real amount of work is measured  
+2) there is motivation to finish work fast  
+3) algorithm works great when number of inputs is equal to number of providers
+
+### Why does this work?
+a) Providers have incentive to do more inputs and to publish proofs of outputs ASAP. They avoid withholding publishing since this means no more work gets assigned. Withholding publishing means direct profit only if this particular output execution time will be used when doing sampling. There is no way to guarantee this. This can be seen as a *tragedy of commons* scenario used for advantage of requester.  
+b) Providers don't withhold publishing because they get penalized as laggards.  
+c) Provider has no way of knowing if output that he is computing will be finished in next second. Failing the input means not getting paid for work already done.  
+
+### Why doesn't this work?
+a) Process of assignment of inputs to providers that finished their work and want to do more seems to be byzantine.  
+b) Who exactly measures execution time? Signal propagation means that members of computation have different frames of reference. Requester have a reason to cheat by lowering measured time, providers have a reason to cheat by increasing measured time.  
+c) If there are more inputs in queue, providers are motivated to publish fast. If there are no more outputs, this motivation is gone. There is a chance that FAST providers will still gamble and take those inputs though, hoping to finish before other, slower nodes and be paid 100% of price.  
