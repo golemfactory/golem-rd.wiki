@@ -1,3 +1,10 @@
+# Definitions
+
+    class TestClass(unittest.TestCase):
+        """Class docstring."""
+        def test_method(self):
+            """Method doctring"""
+
 # Rules
 1. Test method should test single functionality
 1. Tests should include race conditions (thread safety)
