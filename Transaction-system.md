@@ -1,4 +1,4 @@
-*NOTE: This page talks about price (price per hour) negotiation. For ex-ante work amount measurement see [Work measurement]*
+*NOTE: This page talks about price (price per hour) negotiation. For ex-ante work amount measurement see [[Work measurement]]*
 
 # Motivation
 A possibility to receive a payment for the available computing power will be a significant innovation introduced by Golem application.
