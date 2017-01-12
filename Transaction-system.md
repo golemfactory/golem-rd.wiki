@@ -1,3 +1,5 @@
+*NOTE: This page talks about price (price per hour) negotiation. For ex-ante work amount measurement see [Work measurement]*
+
 # Motivation
 A possibility to receive a payment for the available computing power will be a significant innovation introduced by Golem application.
 Transaction system in Golem must allow a flexible and effective association of the offered amount of computing power at a particular moment (supply) with current needs for computer power requested by potential users (demand).
