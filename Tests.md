@@ -15,4 +15,4 @@
 1. We advise creating pull requests at least one per day.
 1. Pull requestor should ask for a review.
 
-<b The goal is to achieve 100% coverage! /b>
+**The goal is to achieve 100% coverage!**
