@@ -40,6 +40,7 @@ Welcome to the Golem R+D wiki!
 * [[Grid]]
 * [[IPFS]]
 * [[JSDL]]
+* [[Quorum]]
 * [[Raiden]]
 
 ### Interesting projects
