@@ -5,6 +5,7 @@
 * [[Blockstack]]
 * [[BOINC]]
 * [[BURP]]
+* [[Ceph]]
 * [[Cloin]]
 * [[CloudOver]]
 * [[CrowdProcess]]
