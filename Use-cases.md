@@ -1,6 +1,6 @@
 * [[Rendering]]
     - [[Blender]]
-    - [[Indingo renderer]]
+    - [[Indigo renderer]]
     - [[GPU Rendering]]
 * Computational chemistry
     - [[in-silico material design]]
