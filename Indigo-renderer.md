@@ -26,3 +26,5 @@ For subtask collecting and combining we can merge 'igi files. 'Igi' are the simi
 
 Task verification - same as planned for Lux (some image similiarity measures on previews and chekcing if igi files can be merged. 
 
+[Command line](https://www.indigorenderer.com/indigo-technical-reference/command-line-parameter-reference)
+
