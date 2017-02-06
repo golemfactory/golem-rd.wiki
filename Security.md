@@ -1,5 +1,20 @@
 # Problems and concerns
 
+1. Docker - is our current configuration secure enough? How can we additionally encourage use to not use docker as superuser? What can we improve 
+in Docker configuration
+    1. Docker containers + GPU requiring privileged mode
+2. How can we checked that received data (computation results) are safe? Can someone hide malicious code inside image? Can you hide it inside LuxRender .flm file (which is binary)?
+    1. What techniques of defense-in-depth are available and realistic on Windows for Golem, Blender and LuxRenderer?
+3. Storing and using users private keys - how can we manage this? We should also remember that most of our users may have different private key for other cryptocurrencies stored on the same machine/ 
+4. Checking source code that is called inside Docker. Is the approach from this PR enough (https://github.com/golemfactory/golem/pull/801 - running source
+code defined by local environment) or do we want to hardcoded rendernig scripts in docker?
+5. General application architecture and its weak spots. 
+6. New architecture idea with web interface and communication via websockets - what are the weak points here and how can we secure it.
+7. Signing and encryption of network messages - but taking into account that we want to replace current p2p network with Devp2p and it's authentication and encryption 
+methods: https://github.com/golemfactory/golem/pull/801/files
+8. Potential idea: sandbox feasibility (i.e. chromium sandbox) for task computation)
+9. Task result encryption (AES CBC)
+
 
 # Possible attacks:
 
