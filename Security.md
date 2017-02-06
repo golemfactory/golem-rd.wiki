@@ -1,3 +1,6 @@
+# Problems and concerns
+
+
 # Possible attacks:
 
 * Attacks on Golem Network 
