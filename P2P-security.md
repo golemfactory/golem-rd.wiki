@@ -19,3 +19,4 @@ See [[authentication]] page for potential Sybil attack prevention methods.
 * [Peer to Peer Networking and Applications](http://www.ijarcsse.com/docs/papers/Volume_3/8_August2013/V3I6-0612.pdf) - mentions Spartacus attack
 * [Attacks on Peer-to-Peer Networks](http://disco.ethz.ch/theses/ss05/freenet.pdf) - mentions Eclipse attack
 * [Attacks Against Peer-to-Peer Netowrks and Countermeasures](http://www.tml.tkk.fi/Publications/C/22/papers/Wang_final.pdf) - mentions Eclipse attack
+* [Resisting Sybil in Peer-to-peer Markets](http://dl.ifip.org/db/conf/ifiptm/ifiptm2007/Traupman07.pdf) 
