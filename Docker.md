@@ -52,7 +52,7 @@ AppArmor is Linux kernel security module that restrict program capabilites per p
 
 # Useful links
 
-* [Docker SDK for Pyton](https://github.com/docker/docker-py)
+* [Docker SDK for Python](https://github.com/docker/docker-py)
 
 # Alternatives
 
