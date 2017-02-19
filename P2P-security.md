@@ -10,6 +10,19 @@ neighbourhood is quite random. Kademlia-based topology should be sufficient.
 
 See [[authentication]] page for potential Sybil attack prevention methods. 
 
+Prevention described by Traupman (Resisting Sybils in Peer-to-peer Markets)
+> One proposed solution is to enforce a one-to-one correspondence between online
+> pseudonyms and real people using a third party service created to guarantee the authenticity
+> of pseudonyms
+
+> An alternative solution is to use economic effects to control the creation of sybils.
+> If we attach a cost to creating user accounts and conducting transactions, it may be
+> possible to render both sybil attacks and fake transactions between real users uneconomical
+
+> A related approach (...) makes users pay a computational cost
+> or pass a CAPTCHA when creating an account in order to foil automated attempts
+> to register hundreds of accounts.
+
 ## Literature:
 * [An Analysis of Social Network-Based Sybil Defenses](http://www.mpi-sws.org/~gummadi/papers/comm318g.pdf)
 * [SybilControl: Practical Sybil Defense with Computational Puzzles](http://arxiv.org/pdf/1201.2657v2.pdf)
