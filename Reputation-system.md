@@ -135,6 +135,8 @@ Additional ideas:
 ## EigenTrust 
 [Wikipedia](http://en.wikipedia.org/wiki/EigenTrust) - requires stable network with large number of nodes with good reputation at the beginning. New nodes start with distrust. Main assumptions: distributed computation of eigenvectors for trust matrix
 
+[EigenTrust++ paper)(http://www.cc.gatech.edu/~lingliu/papers/2012/XinxinFan-EigenTrust++.pdf)
+
 ## Peer Trust
 [PeerTrust paper](http://www.cc.gatech.edu/projects/disl/PeerTrust/pub/xiong03peertrust.pdf) - requires pre-trust peers (set of peers with high reputation at the beginning), global rank saved in DHT
 
@@ -159,6 +161,10 @@ http://www.tml.tkk.fi/Opinnot/T-110.7290/2006/HIIT/9_slides.pdf
 ## P-Grid
 
 Distributed system for storing data, based on the data collected in the system it's possible to predict if node will cheat in the future. Only neighbour opinions are taken into account. 
+
+## Relative Rank
+
+Alternative Relative Rank implementation with RAW algoritm instead of PageRank - [paper](http://dl.ifip.org/db/conf/ifiptm/ifiptm2007/Traupman07.pdf)
 
 ## TrustMe
 
