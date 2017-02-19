@@ -135,7 +135,7 @@ Additional ideas:
 ## EigenTrust 
 [Wikipedia](http://en.wikipedia.org/wiki/EigenTrust) - requires stable network with large number of nodes with good reputation at the beginning. New nodes start with distrust. Main assumptions: distributed computation of eigenvectors for trust matrix
 
-[EigenTrust++ paper)(http://www.cc.gatech.edu/~lingliu/papers/2012/XinxinFan-EigenTrust++.pdf)
+[EigenTrust++ paper)(http://www.cc.gatech.edu/~lingliu/papers/2012/XinxinFan-EigenTrust++.pdf) - EigenTrust++ is Eigen Trust modification that claims to be more attack resistant and better in sparse network model.
 
 ## Peer Trust
 [PeerTrust paper](http://www.cc.gatech.edu/projects/disl/PeerTrust/pub/xiong03peertrust.pdf) - requires pre-trust peers (set of peers with high reputation at the beginning), global rank saved in DHT
