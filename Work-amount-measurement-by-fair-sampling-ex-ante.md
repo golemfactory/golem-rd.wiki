@@ -20,12 +20,18 @@ This page talks about proposed mechanism of measuring real amount of work needed
 2) there is motivation to finish work fast  
 3) algorithm works great when number of inputs is equal to number of providers
 
+## Problems
+1) Implementation might be complicated since BFT parts are involved.
+2) Might require reputation, although point-to-point reputation might be enough.
+
 ### Why does this work?
 a) Providers have incentive to do more inputs and to publish proofs of outputs ASAP. They avoid withholding publishing since this means no more work gets assigned. Withholding publishing means direct profit only if this particular output execution time will be used when doing sampling. There is no way to guarantee this. This can be seen as a *tragedy of commons* scenario used for advantage of requester.  
 b) Providers don't withhold publishing because they get penalized as laggards.  
 c) Provider has no way of knowing if output that he is computing will be finished in next second. Failing the input means not getting paid for work already done.  
 
 ### Why doesn't this work?
-a) Process of assignment of inputs to providers that finished their work and want to do more seems to be byzantine.  
-b) Who exactly measures execution time? Signal propagation means that members of computation have different frames of reference. Requester have a reason to cheat by lowering measured time, providers have a reason to cheat by increasing measured time.  
-c) If there are more inputs in queue, providers are motivated to publish fast. If there are no more outputs, this motivation is gone. There is a chance that FAST providers will still gamble and take those inputs though, hoping to finish before other, slower nodes and be paid 100% of price.  
+a) Q: Process of assignment of inputs to providers that finished their work and want to do more seems to be byzantine. A: This might be fixed with help of Tendermint or other BFT replicated state mechanism   
+b) Q: Who exactly measures execution time? Signal propagation means that members of computation have different frames of reference. Requester have a reason to cheat by lowering measured time, providers have a reason to cheat by increasing measured time. A: Same as above - time between assignment and delivery of proof of computation can be put into a BFT replicated state   
+c) Q: If there are more inputs in queue, providers are motivated to publish fast. If there are no more outputs, this motivation is gone. There is a chance that FAST providers will still gamble and take those inputs though, hoping to finish before other, slower nodes and be paid 100% of price.   
+d) Q: Provider can work on multiple tasks simultaneously, publishing output as late as possible.
+A: If provider is slow he will just not get picked by requestor next time.
