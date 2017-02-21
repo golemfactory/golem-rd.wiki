@@ -21,8 +21,8 @@ This page talks about proposed mechanism of measuring real amount of work needed
 3) algorithm works great when number of inputs is equal to number of providers
 
 ## Problems
-1) Implementation might be complicated since BFT parts are involved.
-2) Might require reputation, although point-to-point reputation might be enough.
+1) Implementation might be complicated since BFT parts are involved.  
+2) Might require reputation, although point-to-point reputation might be enough.  
 
 ### Why does this work?
 a) Providers have incentive to do more inputs and to publish proofs of outputs ASAP. They avoid withholding publishing since this means no more work gets assigned. Withholding publishing means direct profit only if this particular output execution time will be used when doing sampling. There is no way to guarantee this. This can be seen as a *tragedy of commons* scenario used for advantage of requester.  
