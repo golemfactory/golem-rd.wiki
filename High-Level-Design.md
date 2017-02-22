@@ -4,8 +4,6 @@
 
 ![Requestor workflow](https://github.com/imapp-pl/golem_rd/wiki/pics/requestor_workflow.jpg)
 
-![Alex's diagram](https://github.com/imapp-pl/golem_rd/wiki/pics/screenshot2017-02-20-1.03.45.png)
-
 
 ### Golem Node
 
