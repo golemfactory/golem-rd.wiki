@@ -29,3 +29,6 @@ Possible attack vectors against Golem nodes run by provider:
   * task definitions should use up-to-date versions of software  
   * watching CVE announcements for critical holes in software used in task definitions  
  
+# Docker Security in Production
+
+Nice presentation about Docker securities and problems [link](https://www.delve-labs.com/articles/docker-security-production-2/)
