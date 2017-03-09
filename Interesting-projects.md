@@ -16,7 +16,7 @@
 * [[Enigma]]
 * [[Factom]]
 * [[Gomez Peer Zone]]
-* [[GPU]]
+* [[Gnutella Processing Unit (GPU)]]
 * [[Gridmarkets]]
 * [[IEX.EC]]
 * [[IOTA]]
