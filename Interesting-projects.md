@@ -31,6 +31,7 @@
 * [[synereo]]
 * [[Tau-chain]]
 * [[Torrents]]
+* [[WebAssembly]]
 
 # Random blockchain projects
 * [Neucoin](http://www.neucoin.org/) - crypocurrency for micropayments. Is supposed to be used by musician and video creators. Uses Proof-of-Stake, have high PoS prizes, but low transaction cost.
