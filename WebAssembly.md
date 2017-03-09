@@ -1,0 +1,1 @@
+Applications built on Golem may opt to use a VM in order to implement consensus-critical aspects of their systems. This can be helpful with respect to sandboxing and determinism. Additionally, WebAssembly could be used for the next version of Ethereum's VM.
