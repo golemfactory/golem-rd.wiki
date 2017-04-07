@@ -9,6 +9,7 @@
     - [[Ethereum mining]]
 * Machine learning
     - [[PaddlePaddle]]
+    - [[Federate learning]]
 * [[Microservices]]
 * [[Finance]]
 * Optimization
