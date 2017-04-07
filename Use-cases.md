@@ -13,4 +13,7 @@
 * [[Microservices]]
 * [[Finance]]
 * Optimization
+* Geo
+   - Map rendering
+   - [[Decentralized Earth Observation Service]]
 
