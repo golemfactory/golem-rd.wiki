@@ -33,6 +33,6 @@ c) Provider has no way of knowing if output that he is computing will be finishe
 a) Q: Process of assignment of inputs to providers that finished their work and want to do more work seems to be byzantine. A: This might be fixed with help of Tendermint or other BFT replicated state mechanism   
 b) Q: Who exactly measures execution time? Signal propagation means that members of computation have different frames of reference. Requester have a reason to cheat by lowering measured time, providers have a reason to cheat by increasing measured time. A: Same as above - time between assignment and delivery of proof of computation can be put into a BFT replicated state   
 c) Q: If there are more inputs in queue, providers are motivated to publish fast. If there are no more outputs, this motivation is gone. There is a chance that FAST providers will still gamble and take those inputs though, hoping to finish before other, slower nodes and be paid 100% of price.   
-d) Q: Provider can work on multiple tasks simultaneously, publishing output as late as possible.
-A: If provider is slow he will just not get picked by requestor next time.
+d) Q: Provider can work on multiple tasks simultaneously, publishing output as late as possible.  
+A: If provider is slow he will just not get picked by requestor next time.  
 e) Q: Group of colluding providers ("cartel") will effectively override a "tragedy of commons" scenario. A: Not really. Every member of "cartel" does not lose benefits provided by "cartel" by leaving it.
