@@ -264,7 +264,7 @@ Pulling file (node2 doesn't have it ):
 
 ### Incoming pyaments
 
-1. MessageSubtaskPaymentRequest --> sent by worker waiting for payment for computed subtask
-1. MessageSubtaskPayment --> sent by requestor
+1. `MessageSubtaskPaymentRequest` --> sent by worker waiting for payment for computed subtask
+1. `MessageSubtaskPayment` --> sent by requestor
 
 See class docstrings for additional information.
