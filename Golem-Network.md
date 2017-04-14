@@ -259,6 +259,12 @@ Pulling file (node2 doesn't have it ):
 
 1. **node1** --`MessagePullResource` --> **node2**
 2. **node2** --`MessageAnswerPullResource`(no) --> **node1**
-3. **node2** collets information about new resource peers that he can share with **node1**
+3. **node2** collects information about new resource peers that he can share with **node1**
 
 
+### Incoming pyaments
+
+1. MessageSubtaskPaymentRequest --> sent by worker waiting for payment for computed subtask
+1. MessageSubtaskPayment --> sent by requestor
+
+See class docstrings for additional information.
