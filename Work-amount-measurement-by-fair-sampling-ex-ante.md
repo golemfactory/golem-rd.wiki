@@ -36,3 +36,15 @@ c) Q: If there are more inputs in queue, providers are motivated to publish fast
 d) Q: Provider can work on multiple tasks simultaneously, publishing output as late as possible.  
 A: If provider is slow he will just not get picked by requestor next time.  
 e) Q: Group of colluding providers ("cartel") will effectively override a "tragedy of commons" scenario. A: Not really. Every member of "cartel" does not lose benefits provided by "cartel" by leaving it.
+
+## Other consequences
+*Prerequisites*:  
+* Subtasks are assigned by network (otherwise sybil attack that drives cost of subtask down is possible)  
+* Payment is done after all computation is done  
+  Price per task is known only after:  
+      - all subtasks are completed  
+      - all subtasks are validated  
+      - sampling is done  
+
+This means that atomic swap transaction can either be signed late in the protocol * OR *
+requestor signs transaction that deals in shares, not GNT. First approach means that amount of temporarily unpaid CPU time of provider is proportional to n/k, not 1. Second means that contract on Ethereum will need to convert shares to GNT - this removes compatibility with Raiden and is very murky waters ATM.
