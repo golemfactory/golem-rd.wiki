@@ -5,11 +5,19 @@ Polkadot is _heterogenous multi-chain_ architecture created by Gavin Wood. The a
 It uses parachains, ie parallelised chains, data-structures hosted on relay-chain. Polkadot is a set of independent chains with pooled-secuirty and trust-free interchain transactability. 
 
 There are four main roles in the system:
-* collator - providers block candidates for validators
+* collator - provides block candidates for validators, maintain full-node for particular parachain
 * fisherman - monitors validators and reports bad behaviour to another group of validators
 * nominator - approves validators. It's a stake-holidng party which contributes to the security bond of a validator. 
-* validator - seal new blocks on the Polkadot network. Validators must have high deposit (but it can belong to their nominators). 
+* validator - seal new blocks on the Polkadot network. Validators must have high deposit (but it can belong to their nominators). Validators run a relay-chain client , they may be chosen to ratify a new block on a nominated parachain. They asked collatorals for data, ratify block on parachain and then ratify the relay-chain block itself. Cheating validators are punished. Firstu fialure is punished only with withholding reward. Reocurring failures are punished with burning security bond. Cheating is punished with loss of entire bond (burnt, given to informant and honest actor). 
 
 It can be also implemented differently with only two roles:
 * basic validator
 * availability guarantor
+
+Nominated Proof-of-Stake (NPoS) - scheme for choosing validators. Validators shouldn't be chosen more often then once a day (in the future once per quarter). 
+
+Validators bonds remain in place long after the validators' duties cease, so if they try to cheat at the end of their validator period with short-range attacks, they are still caught. 
+
+The chain can be reorganised only to certain depth (to prevent long-range attacks). Therefore there will be regular hard forks where hard-coed checkpoint block will be hashed into clients. 
+
+Polkadot will enable interchain communication. The transaction on one chain are able to effect the dispatch of a transaction into a second parachain or relay-chain. Those transaction are inditinguishable from standard transactions. 
