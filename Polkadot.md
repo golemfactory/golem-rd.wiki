@@ -21,3 +21,10 @@ Validators bonds remain in place long after the validators' duties cease, so if 
 The chain can be reorganised only to certain depth (to prevent long-range attacks). Therefore there will be regular hard forks where hard-coed checkpoint block will be hashed into clients. 
 
 Polkadot will enable interchain communication. The transaction on one chain are able to effect the dispatch of a transaction into a second parachain or relay-chain. Those transaction are inditinguishable from standard transactions. 
+
+Relay-chain is going to be state-based solution with the state mapping address to account information, balances and a transaction counter. It's going to has a VM (based around the EVM) like Ethereum, but there will be no possibility to deploy contracts (only build-in contracts) and therefore gas will not be measured. 
+
+Elements:
+* Staking Contract that contains validator set (current validators, soon-to-be validators, nominators)
+* Parachain Registry - "database-like construct", chain index, validation protocol identity
+* Sealing Relay Blocks
