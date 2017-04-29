@@ -9,6 +9,8 @@ Other VM candidates:
 * **VMware** - commercial license
 * **KVM** - only LInux machine may be host. 
 * **Bochs**  - x86 emulator. 
+* **ZeroVM** - light solution based on Chromium Native Client (NaCl). ZeroVM website - http://www.zerovm.org/. 
+Gitub repository is not developed since 2015, but maybe there are still some useful elements to be used in the future. 
 
 # Sending resources
 
