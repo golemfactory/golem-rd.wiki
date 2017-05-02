@@ -26,5 +26,5 @@ Relay-chain is going to be state-based solution with the state mapping address t
 
 Elements:
 * Staking Contract that contains validator set (current validators, soon-to-be validators, nominators)
-* Parachain Registry - "database-like construct", chain index, validation protocol identity
-* Sealing Relay Blocks
+* Parachain Registry - "database-like construct", chain index, validation protocol identity. There should be voting for addiong / removing parachains (in voting contract?)
+* Sealing Relay Blocks - aka mining. Validators votes for data availability (known or not yet known) and validity (valid, invalid, not yet known). While their vote different than "not yet known" they must vote this way for the rest of the process. All validators must submit votes. The block is valid if there are at least two thirds of positive votes and none negative and one-third votes for availability. If there is at least one positive and at least one negative vote, then all validators must vote - then we have either fork or punishment of majority. 
