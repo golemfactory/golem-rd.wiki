@@ -1,10 +1,10 @@
-##Raiden + Golem
+## Raiden + Golem
 Raiden allows for very cheap microtransactions. If Raiden goes live and exchanges start to support it, we can use it to transfer GNT very cheaply.
 
-###Raiden + Golem's atomic swap
+### Raiden + Golem's atomic swap
 Raiden uses pay-to-hash payment channels. We can use keccak(secret+i) as our KDF. This makes our atomic swap compatible with Raiden. Other issue is - can we punish provider that does not release the secret if we are using Raiden? Answer is - yes. We just use usual "publish challenge, verify challenge by contract, wait for deadline, punish if deadline not met, disarm challenge if secret is published".
 
-###Q&A
+### Q&A
 * Q: `providers are sinks, requesters are sources - flow of money is unidirectional and channels will become depleted`  
   A: if requester got his GNT via Raiden (e.g. from shapeshift), provider would want to cash out GNT to ETH/BTC/USD at some point to pay his bills. His GNT can be transferred via Raiden to some exchange (shapeshift or other), reversing the flow  
 * Q: `bootstrapping of a payment channel to provider requires someone to put money into this channel, generating money-time cost`  
