@@ -1,0 +1,1 @@
+[Whitepaper](https://tendermint.com/static/docs/tendermint.pdf)
