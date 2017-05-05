@@ -22,7 +22,7 @@ Welcome to the Golem R+D wiki!
 * [[RPC|Remote-Procedure-Call]]
 * [[GUI]]
 * [[Blockchain - points of interaction]]
-
+* [[P2P scheme]]
 
 
 ### Security:
