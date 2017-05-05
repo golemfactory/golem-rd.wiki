@@ -5,6 +5,15 @@ Checklist:
 * Does this system discriminate new users (adding new field with non-zero data is more expensive than existing data modification)?
 * How quickly can we check that payments was done? 
 
+## Methods
+* one time payments  
+* batching  
+* batching with SaaS intermediaries
+* lottery  
+* [[atomic swap]] one time payments  
+* [[atomic swap]] with 1-1 payment channel  
+* [[atomic swap]] with [[Raiden]]  
+
 ## Repositories
  * [Ethereum payments used in Golem](https://github.com/imapp-pl/ethereum-payments))
  * [Micropayments whitepaper](https://github.com/imapp-pl/golem-micropayments-whitepaper)
