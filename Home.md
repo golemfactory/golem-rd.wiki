@@ -43,6 +43,7 @@ Welcome to the Golem R+D wiki!
 * [[Polkadot]]
 * [[Quorum]]
 * [[Raiden]]
+* [[Tendermint]]
 
 ### Interesting projects
 * Golem [[competition]] comparison
