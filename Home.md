@@ -36,7 +36,6 @@ Welcome to the Golem R+D wiki!
 ### Useful technologies:
 * [[Docker]]
 * [[Ethereum]]
-* [[TrueBit]]
 * [[Grid]]
 * [[IPFS]]
 * [[JSDL]]
@@ -44,6 +43,7 @@ Welcome to the Golem R+D wiki!
 * [[Quorum]]
 * [[Raiden]]
 * [[Tendermint]]
+* [[TrueBit]]
 
 ### Interesting projects
 * Golem [[competition]] comparison
