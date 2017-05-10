@@ -28,3 +28,4 @@ For details see Sources below.
 
 * [Smart Courts with Stupid Judges](https://blog.ethereum.org/2016/02/17/smart-contracts-courts-not-smart-judges/)
 * [TrueBit announcement](https://medium.com/@chriseth/truebit-c8b6a129d580#.f9ifplcly)
+* [Truebit whitepaper](https://people.cs.uchicago.edu/~teutsch/papers/truebit.pdf)
