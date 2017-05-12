@@ -268,3 +268,77 @@ Pulling file (node2 doesn't have it ):
 1. `MessageSubtaskPayment` --> sent by requestor
 
 See class docstrings for additional information.
+
+### Switching to pydevp2p
+#### Basic Messages are gone:
+* `MessageHello`
+* `MessagePing`
+* `MessagePong`
+* `MessageDisconnect`
+* `MessageRandVal`
+* `MessageChallengeSolution`
+
+This is done by devp2p internally
+
+#### P2P Messages are gone
+* `MessageGetPeers`
+* `MessagePeers`
+* `MessageFindNode`
+
+This is done by devp2p internally
+
+#### Task messages are as they used to be
+
+Golem still depends on direct connections to send task descriptions
+
+#### Nat traversal messages
+
+* `MessageWantToStartTaskSession`
+* `MessageSetTaskSession`
+* `MessageStartSessionResponse`
+
+Still very important. This is the very basic but reliable way if one of the nodes is behind NAT, it will simply ask p2p network to forward request to connect back.
+NOTE this wont work if both nodes are behind NAT without ports forwarded or if NAT type is symmetric which will not let use STUN servers to work. In such case it may be good to research and check if other NAT traversal messages (NAT punching) are reliable and/or needed.
+
+#### Resource messages
+
+* `MessagePushResource`
+* `MessageHasResource`
+* `MessageWantResource`
+* `MessagePullResource`
+* `MessagePullAnswer`
+* `MessageSendResource`
+
+After switch to hyperg it they are probably not needed but some else should confirm this.
+
+#### Reputation messages
+
+Are disabled for now, need to revisit this
+
+#### Returning task result messages
+
+* `MessageReportComputedTask`
+* `MessageGetTaskResult`
+* `MessageTaskFailure`
+* `MessageSubtaskResultAccepted`
+* `MessageSubtaskResultRejected`
+* `MessageTaskResult`
+
+Should be revisit by some else, but after switch they are not changes
+
+#### Middleman messages
+
+* `MessageMiddleman`
+* `MessageBeingMiddlemanAccepted`
+* `MessageJoinMiddlemanConn`
+* `MessageMiddlemanAccepted`
+* `MessageMiddlemanReady`
+
+Not changed but its worth to revisit it. It is a good concept if it could work as something like dynamically set up TURN servers for golem network (so it could scale up). Maybe with supernodes concept it could solve all NAT issues? But who will voluntary agree on being middleman without gratification?
+
+#### Incoming Payments messages
+
+* `MessageSubtaskPaymentRequest`
+* `MessageSubtaskPayment`
+
+Not changed.
