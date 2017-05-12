@@ -269,29 +269,39 @@ Pulling file (node2 doesn't have it ):
 
 See class docstrings for additional information.
 
-### Switching to pydevp2p
-#### Basic Messages are gone:
-* `MessageHello`
-* `MessagePing`
-* `MessagePong`
-* `MessageDisconnect`
-* `MessageRandVal`
-* `MessageChallengeSolution`
+## Switching to pydevp2p
+
+### Basic Messages are gone:
+
+* `MessageHello` - gone
+* `MessagePing` - gone
+* `MessagePong` - gone
+* `MessageDisconnect` - gone
+* `MessageRandVal` - gone
+* `MessageChallengeSolution` - gone
 
 This is done by devp2p internally
 
-#### P2P Messages are gone
-* `MessageGetPeers`
-* `MessagePeers`
-* `MessageFindNode`
+### P2P Messages are gone
+
+* `MessageGetPeers` - gone
+* `MessagePeers` - gone
+* `MessageFindNode` - gone
 
 This is done by devp2p internally
 
-#### Task messages are as they used to be
+### Task messages are slightly changed
+
+* `MessageGetTasks` - is replaced
+* `MessageTasks` - is replaced
+* `MessageRemoveTask` - under investigation
+* `MessageWantToComputeTask`
+* `MessageCannotAssignTask`
+* `MessageTaskToCompute`
 
 Golem still depends on direct connections to send task descriptions
 
-#### Nat traversal messages
+### Nat traversal messages
 
 * `MessageWantToStartTaskSession`
 * `MessageSetTaskSession`
@@ -300,7 +310,14 @@ Golem still depends on direct connections to send task descriptions
 Still very important. This is the very basic but reliable way if one of the nodes is behind NAT, it will simply ask p2p network to forward request to connect back.
 NOTE this wont work if both nodes are behind NAT without ports forwarded or if NAT type is symmetric which will not let use STUN servers to work. In such case it may be good to research and check if other NAT traversal messages (NAT punching) are reliable and/or needed.
 
-#### Resource messages
+* `MessageNatPunch`
+* `MessageWaitForNatTraverse`
+* `MessageNatPunchFailure`
+* `MessageNatHole`
+* `MessageNatTraverseFailure`
+* `MessageInformAboutNatTraverseFailure`
+
+### Resource messages
 
 * `MessagePushResource`
 * `MessageHasResource`
@@ -309,13 +326,27 @@ NOTE this wont work if both nodes are behind NAT without ports forwarded or if N
 * `MessagePullAnswer`
 * `MessageSendResource`
 
+* `MessageGetResource`
+* `MessageResourceFormat`
+* `MessageAcceptResourceFormat`
+* `MessageResource`
+* `MessagetDeltaParts`
+
+* `MessageGetResourcePeers`
+* `MessageResourcePeers`
+
 After switch to hyperg it they are probably not needed but some else should confirm this.
 
-#### Reputation messages
+### Reputation messages
+
+* `MessageDegree`
+* `MessageGossip`
+* `MessageStopGossip`
+* `MessageLocRank`
 
 Are disabled for now, need to revisit this
 
-#### Returning task result messages
+### Returning task result messages
 
 * `MessageReportComputedTask`
 * `MessageGetTaskResult`
@@ -326,7 +357,7 @@ Are disabled for now, need to revisit this
 
 Should be revisit by some else, but after switch they are not changes
 
-#### Middleman messages
+### Middleman messages
 
 * `MessageMiddleman`
 * `MessageBeingMiddlemanAccepted`
@@ -336,7 +367,7 @@ Should be revisit by some else, but after switch they are not changes
 
 Not changed but its worth to revisit it. It is a good concept if it could work as something like dynamically set up TURN servers for golem network (so it could scale up). Maybe with supernodes concept it could solve all NAT issues? But who will voluntary agree on being middleman without gratification?
 
-#### Incoming Payments messages
+### Incoming Payments messages
 
 * `MessageSubtaskPaymentRequest`
 * `MessageSubtaskPayment`
