@@ -294,7 +294,7 @@ This is done by devp2p internally
 
 * `MessageGetTasks` - is replaced
 * `MessageTasks` - is replaced
-* `MessageRemoveTask` - under investigation
+* `MessageRemoveTask` - is replaced
 * `MessageWantToComputeTask`
 * `MessageCannotAssignTask`
 * `MessageTaskToCompute`
