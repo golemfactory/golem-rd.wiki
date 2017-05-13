@@ -63,3 +63,4 @@ https://github.com/coreos/rkt CLI for running app containers on Linux
 * It's important to use exact software version in repo, otherwise containers from the same Dockerfile may be different (they may download different software version). 
 * Metadata to Dockers can be added with command `--label`
 * Be careful with `latest` tag. It just mean that that was the latest created version of Docker image, not the newest. 
+* [Lightweight docker images in 5 steps](https://semaphoreci.com/blog/2016/12/13/lightweight-docker-images-in-5-steps.html)
