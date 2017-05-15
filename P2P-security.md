@@ -23,7 +23,22 @@ Prevention described by Traupman (Resisting Sybils in Peer-to-peer Markets)
 > or pass a CAPTCHA when creating an account in order to foil automated attempts
 > to register hundreds of accounts.
 
-## Literature:
+# DOS Attacks
+
+1. Flood the network with bogus packets, preventing legitimate network traffic. 
+2. Flood the network in fastidious computation. 
+
+**Solution: **
+
+Attacks on Peer-to-peer network:
+> A widely technique to hinder DOS attacks is "pricing"
+Requesting computation requires solving some puzzles or paying for request
+
+# Man-in-the-middle Attack
+
+**Solution** encrypt and sign all communication between peers. 
+
+# Literature:
 * [An Analysis of Social Network-Based Sybil Defenses](http://www.mpi-sws.org/~gummadi/papers/comm318g.pdf)
 * [SybilControl: Practical Sybil Defense with Computational Puzzles](http://arxiv.org/pdf/1201.2657v2.pdf)
 * [Hashcash](https://en.wikipedia.org/wiki/Hashcash)
