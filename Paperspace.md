@@ -1,1 +1,1 @@
-[Website(https://www.paperspace.com/) Cloud provider with a set of nicely configured VMs with Virtual Desktop, Machine Learning Tools or Gaming support. 
+[Website](https://www.paperspace.com/) Cloud provider with a set of nicely configured VMs with Virtual Desktop, Machine Learning Tools or Gaming support. 
