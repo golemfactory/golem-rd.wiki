@@ -8,7 +8,7 @@ This is potentially expensive and complex.
 The proposistion "Remaining work reshulfling" is an extension of this race protocol, which 
  - sustains the motivation to race (and thus the accuracy of ex-ante task pricing), 
  - prohibits the manipulation of subtask assignmgnet, and 
- - doesn't require deploying additional blockchains aside the Ethereum chain smart-contracts.
+ - doesn't require BFT replicated state aside the Ethereum chain smart-contracts.
 
 It is also believed that it doesn't increase smart-contract activity _too much_ (to be analyzed).
 
@@ -23,11 +23,14 @@ Violating this commitment results requestor being slashed.
 The assumption is that `s1` is in no way under control of requestor or providers.
 3. Providers `P1`, ..., `Pn` sign up for the task
 4. `s1` shuffles the subtasks and determines assignment matrix `M1`, which assigns equal count of subtasks to `P1`, ..., `Pn` (**NOTE** order matters!), e.g.:
+
     |           | P1 | P2 | P3 | P4 |
-    | subtask   | 4  | 11 | 12 | 1  |
-    | subtask   | 5  | 6  | 7  | 15 |
-    | subtask   | 2  | 8  | 14 | 16 |
-    | subtask   | 10 | 9  | 3  | 13 |
+    |-----------|----|----|----|----|
+    | subtasks: | 4  | 11 | 12 | 1  |
+    |           | 5  | 6  | 7  | 15 |
+    |           | 2  | 8  | 14 | 16 |
+    |           | 10 | 9  | 3  | 13 |
+
     (Assuming 4 providers and 16 subtasks)
 5. `P1`, ..., `Pn` compute the tasks as fast as possible (motivation argumented below).
 6. First to complete his pool of subtasks, publishes their results' merkle root on-chain (can be done off-chain too, see below) and by that starts a challenge.
@@ -36,23 +39,30 @@ Those other providers have limited time for this.
 Note here that only the results of given provider's _firstmost_ subtasks can be published and are payable -- order matters.
 7. All subtasks that have not been published this way are brought into a common pool, reshuffled using `s2` (same properties as `s1`), and assigned using matrix `M2`.
 If after first challenged `P1`, ..., `P4` published the results for 1, 4, 1, 2 of their subtasks respectively, i.e.:
+
     |           | P1 | P2 | P3 | P4 |
-    | subtask   | 4  | 11 | 12 | 1  |
-    | subtask   |    | 6  |    | 15 |
-    | subtask   |    | 8  |    |    |
-    | subtask   |    | 9  |    |    |
-Then the `M2` is:
+    |-----------|----|----|----|----|
+    | results:  | 4  | 11 | 12 | 1  |
+    |           |    | 6  |    | 15 |
+    |           |    | 8  |    |    |
+    |           |    | 9  |    |    |
+
+    Then the `M2` is:
+
     |           | P1 | P2 | P3 | P4 |
-    | subtask   | 7  | 5  | 16 | 2  |
-    | subtask   | 3  | 10 | 3  | 13 |
-Eight subtasks carried on to round 2, reshuffled and distributed uniformly.
+    |-----------|----|----|----|----|
+    | subtasks: | 7  | 5  | 16 | 2  |
+    |           | 3  | 10 | 3  | 13 |
+
+    Eight subtasks carried on to round 2, reshuffled and distributed uniformly.
+
 8. Lather, rinse, repeat
 
-### Calcluation of the price
+## Calcluation of the price
 
 Calculation of the price proceeds the same way as in the aforementioned solution, i.e. average subtask time is sampled out of all times ex-ante. This, together with number of completed subtasks per provider and an agreed price per hour determine the final payout.
 
-### Shuffling mechanism rationale
+## Shuffling mechanism rationale
 
 The properties of the reshuffling -- i.e. the assignment and order of subtasks such that is not-forseeable and non-manipulable -- prohibits any party from ordering the subtasks in a way that could drive the price up or down.
 The assignment and order of subtasks once commited, cannot be repudiated.
@@ -63,7 +73,7 @@ If that was attempted, the fake tasks would spread evenly between all of the pro
 
 Similarly, the requestor cannot exploit his information about the difficulty of subtasks and deal the cheapest ones to providers in his control.
 
-### Challenge every round drives the race
+## Challenge every round drives the race
 
 In an ideal setting, where both `P1`, ..., `Pn` have same capacity *and* the subtasks are uniformly difficult, `P1`, ..., `Pn` all finish work in same moment. 
 Whichever publishes the challenge, triggers the remainder to publish too, and the task is completed -- no need for reshuffling.
@@ -80,9 +90,9 @@ There are two variants of the protocol worth mentioning: on reshuffling, the non
  - If they are left out, provider can continue work on his work-in-progress accross rounds, and be guaranteed a payout, assuming he does finish eventually.
 The latter is recommended in general, to account for slow providers/difficult task, however some preemption rule may be necessary.
 
-### Cheap reshuffling challenges
+## Cheap reshuffling challenges
 
-#### Off-chain challenges
+### Off-chain challenges
 
 In the on-chain challenge scenario, as outlined above, the challenge and the responses are pushed to chain on every reshuffling.
 This can lead to (moderate!) expense of gas, compared to hitting the chain only on start and finish.
@@ -95,11 +105,11 @@ If this fail, e.g. challenger doesn't get all commitments in under 2 seconds, he
 
 If the off-chain procedure is "chosen", the signed commitments should be possible to be pushed to chain, in case any party misbehaves further down the process.
 
-**NOTE** This remedy is slightly speculative and would be considerably hard to implement.
+**NOTE** This remedy is slightly speculative and would be challenging to implement.
 There's lots of caveats and opportunities for byzantine behavior.
 This needs lots of analysis and careful design.
 
-#### Adaptive pool
+### Adaptive pool
 
 Other way to further reduce the gas expense for challenges is to adapt the next assignment matrix based on the results from challenged round.
 Providers who perform more tasks in round 1 are assigned more tasks in round 2.
