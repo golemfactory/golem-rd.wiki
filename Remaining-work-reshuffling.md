@@ -1,13 +1,13 @@
 # Remaining work reshuffling
 
 We propose an extension of the scheme outlined in [[Work amount measurement by fair sampling ex ante]], where providers beat each other in a race to be assigned new subtasks.
-The problem identified in this scheme is that it enables attacks, as requestor has final say on which provider is dealt which subtask - even if the task ordering is randomly predetermined and commited to. 
-Previously suggested mitigation was to apply BFT replicated state which prohibits manipulationg of the assigngment of the subtasks, e.g. requestor and providers forming a disposable, ad-hoc Tendermint network. 
+The problem identified in this scheme is that it enables attacks, as requestor has final say on which provider is dealt which subtask - even if the task ordering is randomly predetermined and committed to. 
+Previously suggested mitigation was to apply BFT replicated state which prohibits manipulating of the assignment of the subtasks, e.g. requestor and providers forming a disposable, ad-hoc Tendermint network. 
 This is potentially expensive and complex.
 
-The proposistion "Remaining work reshulfling" is an extension of this race protocol, which 
+The proposition "Remaining work reshuffling" is an extension of this race protocol, which 
  - sustains the motivation to race (and thus the accuracy of ex-ante task pricing), 
- - prohibits the manipulation of subtask assignmgnet, and 
+ - prohibits the manipulation of subtask assignment, and 
  - doesn't require BFT replicated state aside the Ethereum chain smart-contracts.
 
 It is also believed that it doesn't increase smart-contract activity _too much_ (to be analyzed).
@@ -19,7 +19,7 @@ Computation of a single task proceeds as follows:
 1. Requestor defines the task as usual, defines the division of task into subtasks. 
 Requestor commits to that on-chain (e.g. publishes a merkle root of the inputs). 
 Violating this commitment results requestor being slashed.
-2. The commitment on chain fixes seed `s1` which is determined by some non-forseeable and non-manipulable data in the near future.
+2. The commitment on chain fixes seed `s1` which is determined by some non-foreseeable and non-manipulable data in the near future.
 The assumption is that `s1` is in no way under control of requestor or providers.
 3. Providers `P1`, ..., `Pn` sign up for the task
 4. `s1` shuffles the subtasks and determines assignment matrix `M1`, which assigns equal count of subtasks to `P1`, ..., `Pn` (**NOTE** order matters!), e.g.:
@@ -32,11 +32,11 @@ The assumption is that `s1` is in no way under control of requestor or providers
     |           | 10 | 9  | 3  | 13 |
 
     (Assuming 4 providers and 16 subtasks)
-5. `P1`, ..., `Pn` compute the tasks as fast as possible (motivation argumented below).
+5. `P1`, ..., `Pn` compute the tasks as fast as possible (motivation argued below).
 6. First to complete his pool of subtasks, publishes their results' merkle root on-chain (can be done off-chain too, see below) and by that starts a challenge.
 Challenge means other providers must likewise publish their roots, committing to their obtained results.
 Those other providers have limited time for this.
-Note here that only the results of given provider's _firstmost_ subtasks can be published and are payable -- order matters.
+Note here that only the results of given provider's _first-most_ subtasks can be published and are payable -- order matters.
 7. All subtasks that have not been published this way are brought into a common pool, reshuffled using `s2` (same properties as `s1`), and assigned using matrix `M2`.
 If after first challenged `P1`, ..., `P4` published the results for 1, 4, 1, 2 of their subtasks respectively, i.e.:
 
@@ -58,14 +58,14 @@ If after first challenged `P1`, ..., `P4` published the results for 1, 4, 1, 2 o
 
 8. Lather, rinse, repeat
 
-## Calcluation of the price
+## Calculation of the price
 
 Calculation of the price proceeds the same way as in the aforementioned solution, i.e. average subtask time is sampled out of all times ex-ante. This, together with number of completed subtasks per provider and an agreed price per hour determine the final payout.
 
 ## Shuffling mechanism rationale
 
-The properties of the reshuffling -- i.e. the assignment and order of subtasks such that is not-forseeable and non-manipulable -- prohibits any party from ordering the subtasks in a way that could drive the price up or down.
-The assignment and order of subtasks once commited, cannot be repudiated.
+The properties of the reshuffling -- i.e. the assignment and order of subtasks such that is not-foreseeable and non-manipulable -- prohibits any party from ordering the subtasks in a way that could drive the price up or down.
+The assignment and order of subtasks once committed, cannot be repudiated.
 In order to be paid, the provider must calculate subtasks as prescribed.
 
 In particular, the requestor cannot flood the task with fake tasks (instantaneous to compute, drive the average cost down) and deal those to fake providers in his control.
@@ -87,7 +87,7 @@ Note that in the real-world, there will be winners and laggards in the race sinc
 Regardless, the mechanism provides strong guarantees that they will be paid for all the work they've done.
 There are two variants of the protocol worth mentioning: on reshuffling, the non-finished-but-on-the-top-of-the-queue subtasks can either be left out of the reshuffling pool or included.
  - If they are included, provider can be deprived of his work-in-progress.
- - If they are left out, provider can continue work on his work-in-progress accross rounds, and be guaranteed a payout, assuming he does finish eventually.
+ - If they are left out, provider can continue work on his work-in-progress across rounds, and be guaranteed a payout, assuming he does finish eventually.
 The latter is recommended in general, to account for slow providers/difficult task, however some preemption rule may be necessary.
 
 ## Cheap reshuffling challenges
@@ -116,7 +116,7 @@ This needs lots of analysis and careful design.
 
 Other way to further reduce the gas expense for challenges is to adapt the next assignment matrix based on the results from challenged round.
 Providers who perform more tasks in round 1 are assigned more tasks in round 2.
-This is to prevent the pesimistic scenario when one provider is much stronger than many remaining ones, which would make him get only one equal portion of the pool on each one of numerous reshufflings.
+This is to prevent the pessimistic scenario when one provider is much stronger than many remaining ones, which would make him get only one equal portion of the pool on each one of numerous reshufflings.
 
 Adaptive pool has some potential to prevent the "Sybil-ing providers" attack, in addition to cutting gas usage.
 
@@ -132,19 +132,21 @@ They, and only they (see below for discussion on monopolies) are assigned to a r
 
 This way the price is pumped, since subtasks of the laggards extend the average subtasks time and final payout.
 
-There are several counter-arguments and potential mitigations to discuss:
+There are several counter-arguments and potential counter-measures to discuss:
 
 #### Monopolies
 
 The setup where the attacker manages to get only his provider to the task require him to hold monopoly.
 If there isn't a monopoly, and the requestor has a choice of reputable providers, then even if a portion of providers signed up perform this attack, the true beneficiaries of the attack are the providers outside attacker's control.
 This is because the have the same higher price advantage, but they do not incur costs related to introducing fake laggards and attacking (Paweł's "inverted tragedy of commons" argument).
-They will outspeed the attacker and gain much more that him, in terms of final payout.
+They will out-speed the attacker and gain much more that him, in terms of final payout.
+
+The assumption of no-monopoly needs to be discussed.
 
 #### Adaptive pool
 
-The no-monopoly effect can be further strenghened by adaptive pool mechanism.
-Eventually the majority of subtasks would get assigned to a single provider, diminnishing the attack's impact.
+The no-monopoly effect can be further strengthened by adaptive pool mechanism.
+Eventually the majority of subtasks would get assigned to a single provider, diminishing the attack's impact.
 
 #### Staking GNT to sign up for task
 
@@ -166,15 +168,12 @@ Otherwise the following attack opens:
 At the same time he will reject (and never spend time on) **difficult** results assigned to his own `P2`, ..., `Pn`
 3. This will make the easy tasks be assigned to his providers, which maximizes `P2`, ..., `Pn` payout, robbing `P1` who does the hard work
 
-This attack is possible, because atomic swap opens a possiblity of manipulating the task order (requestor's providers disregard difficult tasks). 
+This attack is possible, because atomic swap opens a possibility of manipulating the task order (requestor's providers disregard difficult tasks). 
 (order matters!)
 There can't be the possibility of skipping tasks, dropping them from the queue and into the reshuffling pool.
 
 The fix for atomic swap is this: never allow to reject only a single subtask -- if requestor rejects a subtask in atomic swap, he must reject other subtasks from same provider too (and, more rigorously, drop that provider from the list).
-This is OK, because incorrect calculation of a subtask is expected to be punished severly.
+This is OK, because incorrect calculation of a subtask is expected to be punished severely.
 If the requestor allowed for that provider to continue, he would have acted inconsistently.
 
 That modification must be analyzed, whether or not it opens an attack vector, as the requestor has then a tool to manipulate the providers list **after** the task started.
-
-
-
