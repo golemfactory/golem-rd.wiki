@@ -23,6 +23,7 @@
 * [[Maidsafe]]
 * [[Monax]]
 * [[MQL5 Cloud Network]]
+* [[Paperspace]]
 * [[Project Rain]]
 * [[Qarnot]]
 * [[Sheep It!]]
