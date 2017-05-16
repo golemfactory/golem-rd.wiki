@@ -86,7 +86,7 @@ These motivations are considered further in next sections.
 Note that in the real-world, there will be winners and laggards in the race since tasks are unevenly difficult and computing capacity varies.
 Regardless, the mechanism provides strong guarantees that they will be paid for all the work they've done.
 There are two variants of the protocol worth mentioning: on reshuffling, the non-finished-but-on-the-top-of-the-queue subtasks can either be left out of the reshuffling pool or included.
- - If they are included, provider can be preempted of his work-in-progress.
+ - If they are included, provider can be deprived of his work-in-progress.
  - If they are left out, provider can continue work on his work-in-progress accross rounds, and be guaranteed a payout, assuming he does finish eventually.
 The latter is recommended in general, to account for slow providers/difficult task, however some preemption rule may be necessary.
 
