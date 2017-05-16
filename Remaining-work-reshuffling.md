@@ -174,6 +174,11 @@ If a fixed per-address deposit in GNT is required for every provider's address w
 When the attacker is forced to hold lots of GNT to do the attack, he would be hurting the network and driving price of GNT down, thus hurting himself.
 So there is an incentive to play nice and race for subtasks.
 
+#### Pumping task difficulty drives per hour price down
+
+In the worst case scenario, when this attack is used anyway, an argument can be made, that it will cause the market to push the price per hour down, thereby eliminating the impact on requestors' expenses.
+In other words -- the market will discount the risk in the prices, and everyone will be happy anyway, as the computations will be cheaper (for requestors) and more profitable (for providers) than outside Golem.
+
 #### Reputation system
 
 Should also help, naturally.
