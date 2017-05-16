@@ -92,6 +92,9 @@ The latter is recommended in general, to account for slow providers/difficult ta
 
 ## Cheap reshuffling challenges
 
+I.e. how to prevent the cost of doing the challenges every round from being to high.
+There are two ways:
+
 ### Off-chain challenges
 
 In the on-chain challenge scenario, as outlined above, the challenge and the responses are pushed to chain on every reshuffling.
