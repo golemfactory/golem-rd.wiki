@@ -60,7 +60,22 @@ If after first challenged `P1`, ..., `P4` published the results for 1, 4, 1, 2 o
 
 ## Calculation of the price
 
-Calculation of the price proceeds the same way as in the aforementioned solution, i.e. average subtask time is sampled out of all times ex-ante. This, together with number of completed subtasks per provider and an agreed price per hour determine the final payout.
+### Price per hour
+
+Calculation of the payout proceeds the same way as in the aforementioned solution, i.e. average subtask time is sampled out of all times ex-ante. This, together with number of completed subtasks per provider and an agreed price per hour determine the final payout.
+
+### Price per subtask
+
+Modification proposed by Grzegorz: no price per hour but price per subtask.
+The mechanism of reshuffling the remainder of subtask is still useful, as it provides non-repudiable and non-controllable ordering and assignment of tasks.
+
+Pros of "price per subtask":
+  - lesser vector of attacks (no "Sybil-ing providers" attack, see below)
+  - simpler protocol, less analysis required
+Cons:
+  - market less effective. Price varies from task to task so requestor does trial and error when setting task price.
+  - providers might abandon difficult under-priced subtasks
+  - tool to estimate subtask price required
 
 ## Shuffling mechanism rationale
 
@@ -147,6 +162,11 @@ The assumption of no-monopoly needs to be discussed.
 
 The no-monopoly effect can be further strengthened by adaptive pool mechanism.
 Eventually the majority of subtasks would get assigned to a single provider, diminishing the attack's impact.
+
+#### Adaptive price
+
+Payout for completed subtasks can be gradually reduced on every round.
+This provides further motivation to race and weakens the Sybil attack impact.
 
 #### Staking GNT to sign up for task
 
