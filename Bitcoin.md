@@ -1,3 +1,5 @@
+Original [whitepaper](https://drive.google.com/a/golem.network/file/d/0B7AROh9plR4ncTdiMm1scUtrZWc/view?usp=sharing)
+
 # P2P default parameters
 * PING_INTERVAL = 2 * 60 
 * TIMEOUT_INTERVAL = 20 * 60
