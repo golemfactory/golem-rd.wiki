@@ -34,6 +34,8 @@ Attacks on Peer-to-peer network:
 > A widely technique to hinder DOS attacks is "pricing"
 Requesting computation requires solving some puzzles or paying for request
 
+There is also a possibility to use an Anonymous Overlay Network that is hiding nodes IP addresses. One potential implementation of such Overlay is called Tarzan and provides either servers or clients anonymity. Packets are routed through anonymity tunnel - relay. Nodes for relay are selected randomly. Packet is encrypted several times, each node on the route decrypt only one layer and transfer message further, so each realy knows only previous and next node. 
+
 # Man-in-the-middle Attack
 
 **Solution** encrypt and sign all communication between peers. 
