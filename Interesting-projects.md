@@ -15,6 +15,7 @@
 * [[Embark]]
 * [[Enigma]]
 * [[Factom]]
+* [[Friendup]]
 * [[Gomez Peer Zone]]
 * [[Gnutella Processing Unit (GPU)]]
 * [[Gridmarkets]]
