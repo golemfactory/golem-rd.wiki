@@ -307,8 +307,8 @@ Golem still depends on direct connections to send task descriptions
 * `MessageSetTaskSession`
 * `MessageStartSessionResponse`
 
-Still very important. This is the very basic but reliable way if one of the nodes is behind NAT, it will simply ask p2p network to forward request to connect back.
-NOTE this wont work if both nodes are behind NAT without ports forwarded or if NAT type is symmetric which will not let use STUN servers to work. In such case it may be good to research and check if other NAT traversal messages (NAT punching) are reliable and/or needed.
+Still very important. This is very basic but reliable way, if one of the nodes is behind NAT, it will simply ask p2p network to forward request to connect back.
+NOTE this wont work if both nodes are behind NAT, without forwarded ports or if NAT type is symmetric, which will not let STUN servers to work. In such case it may be good to research and check if other NAT traversal messages (NAT punching) are reliable and/or needed.
 
 * `MessageNatPunch`
 * `MessageWaitForNatTraverse`
@@ -335,7 +335,7 @@ NOTE this wont work if both nodes are behind NAT without ports forwarded or if N
 * `MessageGetResourcePeers`
 * `MessageResourcePeers`
 
-After switch to hyperg it they are probably not needed but some else should confirm this.
+After switch to hyperg, they are probably not needed but someone else should confirm this.
 
 ### Reputation messages
 
@@ -355,7 +355,7 @@ Are disabled for now, need to revisit this
 * `MessageSubtaskResultRejected`
 * `MessageTaskResult`
 
-Should be revisit by some else, but after switch they are not changes
+Should be revisited by someone else, but after switch they are not changed
 
 ### Middleman messages
 
@@ -365,7 +365,7 @@ Should be revisit by some else, but after switch they are not changes
 * `MessageMiddlemanAccepted`
 * `MessageMiddlemanReady`
 
-Not changed but its worth to revisit it. It is a good concept if it could work as something like dynamically set up TURN servers for golem network (so it could scale up). Maybe with supernodes concept it could solve all NAT issues? But who will voluntary agree on being middleman without gratification?
+Not changed but its worth to revisit this. It is a good concept if it could work as something like dynamically set up TURN servers for golem network (so it could scale up). Maybe with supernodes concept it could solve all NAT issues? But who will voluntary agree on being middleman without gratification?
 
 ### Incoming Payments messages
 
