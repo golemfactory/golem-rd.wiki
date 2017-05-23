@@ -1,4 +1,4 @@
-\documentclass[10pt,journal,twoside]{amsart}
+\documentclass[10pt,journal,twoside,reqno]{amsart}
 
 \usepackage[a4paper,width=170mm,top=18mm,bottom=22mm,includeheadfoot]{geometry}
 
@@ -40,18 +40,52 @@ The abstract goes here.
 %-------------------------------------------------------------------------------
 \section{Introduction}
 
-\section{Background}
+\subsection{Goals}
+
+\subsection{Background}
 \cite{Nakamoto_bitcoin:a}
 
-\section{Basics}
+
 
 \section{P2P Paradigm}
 Reference \ref{test_image}.
+
+\subsection{Basics}
+
+\begin{table}[H]
+	\caption{Dictionary}
+	\begin{tabular}{c|c}
+		\hline\hline
+		Symbol & Description\\
+		\hline
+		$\mathbb{P}$ & provider \\
+		$\mathbb{R}$ & requester \\
+		$\mathbf{K}$ & master key\\
+		\hline\hline
+	\end{tabular}
+\end{table}
+
+
+
 
 \begin{figure}[H]
 	\includegraphics[width=0.8\textwidth]{test}
 	\caption{Test image}\label{test_image}
 \end{figure}
+
+\subsection{Paradigm description}
+
+\subsection{Delivering of calculated output and payment allowance}
+
+\subsubsection{Key derivation function}\ \\
+
+Lets suppose that provider $\mathbb{P}_x$ owns a secret 512-key $\mathbf{K}_x$ (called \textit{master key}) for encryption, $\mathbb{P}_x$ generates a~set~$\mathbf{S}$ of~$m$ keys using \textit{key derivation function} (KDF). The main goal of key derivation here is to generate several keys from a common secret value as well as an assurance of recovering the same set of keys when knowing master key and the seed, assuming that key derivation function is publicly known.
+
+The generation of keys may be expressed as, 
+\begin{equation}
+\mathbf{S} = \mathrm {KDF} (\mathbf{K}_x , seed, m),
+\end{equation}
+where $seed$ is a random number that acts as cryptographic seed and $m$ refers to the number of iterations that equals the number of keys to be generated. The derived keys $(k_1, \dots, k_m) \in \mathbf{S}$ are used instead of the master key~$\mathbf{K}_x$. The values of the $seed$ and the fixed number of iterations $m$ are stored in the database of the provider~$\mathbb{P}_x$.
 
 
 \section{Future Directions}
