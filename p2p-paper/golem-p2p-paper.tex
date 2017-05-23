@@ -9,13 +9,18 @@
 \usepackage{color}
 \usepackage{here}
 
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage{adjustbox}
+
 \widowpenalty10000
 \clubpenalty10000
 
 \hyphenation{}
 
 \newcommand{\note}[1]{\textcolor[rgb]{1,0,1}{#1}}
-
+\newcommand{\sssection}[1]{\vspace{0.5cm}\subsubsection{#1}\ \\ \vspace{-0.2cm}}
+\newcommand{\ssection}[1]{\vspace{0.5cm}\subsection{#1}\ \\ \vspace{-0.2cm}}
 
 %-------------------------------------------------------------------------------
 \begin{document}
@@ -40,20 +45,20 @@ The abstract goes here.
 %-------------------------------------------------------------------------------
 \section{Introduction}
 
-\subsection{Goals}
+\ssection{Goals}
 
-\subsection{Background}
+\ssection{Background}
 \cite{Nakamoto_bitcoin:a}
 
 
 
 \section{P2P Paradigm}
-Reference \ref{test_image}.
+Sample reference \ref{data-partitioning}.
 
-\subsection{Basics}
+\ssection{Basics}
 
 \begin{table}[H]
-	\caption{Dictionary}
+	\caption{Dictionary}\label{dictionary}
 	\begin{tabular}{c|c}
 		\hline\hline
 		Symbol & Description\\
@@ -66,21 +71,44 @@ Reference \ref{test_image}.
 \end{table}
 
 
-
-
 \begin{figure}[H]
-	\includegraphics[width=0.8\textwidth]{test}
-	\caption{Test image}\label{test_image}
+	\begin{adjustbox}{max width=0.5\textwidth}
+		\begin{tikzpicture}
+		\fill[black!20!white] (0,-2) rectangle (5,3); % block
+		\draw (3.5, 2.2) -- (10, 4.5) node[right] {\Huge block ($\beta_i$)};
+		\draw[pattern=north east lines, pattern color=black!40!white, draw=none] 
+		(-7.8, -2) rectangle (7.8, 3);	%subtask result
+		\draw (5.8, .8) -- (10, 2.5) node[right] {\Huge subtask result ($\Theta_x$)};
+		\draw[step=1cm,gray,very thin,dashed] (-7.8,-4.8) grid (7.8,4.8);
+		\draw[ultra thick] (-7.8, -2) -- (7.8, -2);
+		\draw[ultra thick] (-7.8,  3) -- (7.8,  3);
+		\draw[ultra thick] (-5, -4.8) -- (-5, 4.8);
+		\draw[ultra thick] (0, -4.8) -- (0, 4.8);
+		\draw[ultra thick] (5, -4.8) -- (5, 4.8);
+		\fill[black] (3,-1) rectangle (4,0); % chunk
+		\draw (3.2, -0.5) -- (10, -1) node[right] {\Huge chunk ($\zeta_j$)};
+		\draw (6.4, -2.6) -- (10, -3) node[right] {\Huge data};
+		\end{tikzpicture}
+	\end{adjustbox}
+	\caption{Data partitioning}\label{data-partitioning}
 \end{figure}
 
-\subsection{Paradigm description}
 
-\subsection{Delivering of calculated output and payment allowance}
+%\begin{figure}[H]
+%	\includegraphics[width=0.8\textwidth]{test}
+%	\caption{Test image}\label{test_image}
+%\end{figure}
 
-\subsubsection{Key derivation function}\ \\
+\ssection{Paradigm description}
+
+\ssection{Delivering of calculated output and payment allowance}
+
+
+
+\sssection{Key derivation function}
 
 Lets suppose that provider $\mathbb{P}_x$ owns a secret 512-key 
-$\mathbf{K}_x$ (called \textit{master key}) for encryption, $\mathbb{P}_x$ 
+$\mathbf{K}_x$, called \textit{master key}. $\mathbb{P}_x$ 
 generates a~set~$\mathbf{S}$ of~$m$ keys using \textit{key derivation 
 	function} (KDF). The main goal of key derivation here is to generate 
 several keys from a common secret value as well as an assurance 
@@ -93,10 +121,33 @@ The generation of keys may be expressed as,
 \end{equation}
 where $seed$ is a random number that acts as cryptographic 
 seed and $m$ refers to the number of iterations that equals the 
-number of keys to be generated. The derived keys $(k_1, \dots, k_m) 
+number of keys to be generated. The derived keys $k_1, \dots, k_m 
 \in \mathbf{S}$ are used instead of the master key~$\mathbf{K}_x$. 
 The values of the $seed$ and the fixed number of iterations $m$ 
 are stored in the database of the provider~$\mathbb{P}_x$.
+
+\sssection{Output preparation and encryption scheme}
+
+Lets suppose that provider $\mathbb{P}_x$ has calculated result 
+for a given subtask. This result is given as a plaintext message 
+$\Theta_x$. Finally, $\Theta_x$ has to be 
+transmitted to the requester~$\mathbb{R}_y$ and $\mathbb{R}_y$ 
+has to pay for $\Theta_x$.
+
+An encryption scheme assumes that plaintext message is broken up 
+or calculated according to the known rules 
+forming a vector of $m$ blocks $\beta_1, \dots, \beta_m \in \Theta$ 
+(see Fig.~\ref{data-partitioning}). 
+
+
+
+%
+%Subsequently, for each chunk $\theta_i$, a mac is calculated.
+%
+%
+%and encrypts them using succeeding keys 
+%of $k_1, \dots, k_m 
+%\in \mathbf{S}$. 
 
 
 \section{Future Directions}
