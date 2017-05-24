@@ -48,28 +48,35 @@ The abstract goes here.
 \ssection{Goals}
 
 \ssection{Background}
-\cite{Nakamoto_bitcoin:a}
+\cite{Golem_Crowdfunding_Whitepaper:2016}
 
 
 
 \section{P2P Paradigm}
-Sample reference \ref{data-partitioning}.
+
 
 \ssection{Basics}
 
-\begin{table}[H]
-	\caption{Dictionary}\label{dictionary}
-	\begin{tabular}{c|c}
-		\hline\hline
-		Symbol & Description\\
-		\hline
-		$\mathbb{P}$ & provider \\
-		$\mathbb{R}$ & requester \\
-		$\mathbf{K}$ & master key\\
-		\hline\hline
-	\end{tabular}
-\end{table}
 
+
+
+
+
+
+%\begin{figure}[H]
+%	\includegraphics[width=0.8\textwidth]{test}
+%	\caption{Test image}\label{test_image}
+%\end{figure}
+
+\ssection{Paradigm description}
+
+\ssection{Delivering of calculated output and payment allowance}
+
+The method described focuses on the totally deterministic results. 
+The cryptographic solution proposed assumes that an output, 
+a part of an output, etc., entirely equals another output or 
+part of an output, respectively. In the methodology, we consider two actors,
+ i.e., a requester $\mathbb{R}_y$ and a provider $\mathbb{P}_x$.
 
 \begin{figure}[H]
 	\begin{adjustbox}{max width=0.5\textwidth}
@@ -90,19 +97,8 @@ Sample reference \ref{data-partitioning}.
 		\draw (6.4, -2.6) -- (10, -3) node[right] {\Huge data};
 		\end{tikzpicture}
 	\end{adjustbox}
-	\caption{Data partitioning}\label{data-partitioning}
+	\caption{Output data partitioning}\label{data-partitioning}
 \end{figure}
-
-
-%\begin{figure}[H]
-%	\includegraphics[width=0.8\textwidth]{test}
-%	\caption{Test image}\label{test_image}
-%\end{figure}
-
-\ssection{Paradigm description}
-
-\ssection{Delivering of calculated output and payment allowance}
-
 
 
 \sssection{Key derivation function}
@@ -111,9 +107,9 @@ Lets suppose that provider $\mathbb{P}_x$ owns a secret 512-key
 $\mathbf{K}_x$, called \textit{master key}. $\mathbb{P}_x$ 
 generates a~set~$\mathbf{S}$ of~$m$ keys using \textit{key derivation 
 	function} (KDF). The main goal of key derivation here is to generate 
-several keys from a common secret value as well as an assurance 
-of recovering the same set of keys when knowing master key and 
-the seed, assuming that key derivation function is publicly known.
+several keys from a~common secret value as well as to ensure 
+a recovering the same set of keys when knowing master key and 
+the seed, and assuming that key derivation function is publicly known.
 
 The generation of keys may be expressed as, 
 \begin{equation}
@@ -131,14 +127,16 @@ are stored in the database of the provider~$\mathbb{P}_x$.
 Lets suppose that provider $\mathbb{P}_x$ has calculated result 
 for a given subtask. This result is given as a plaintext message 
 $\Theta_x$. Finally, $\Theta_x$ has to be 
-transmitted to the requester~$\mathbb{R}_y$ and $\mathbb{R}_y$ 
-has to pay for $\Theta_x$.
+transmitted from provider $\mathbb{P}_x$ to the 
+requester~$\mathbb{R}_y$ and $\mathbb{R}_y$ 
+has to pay~$\mathbb{P}_x$ for~$\Theta_x$.
 
-An encryption scheme assumes that plaintext message is broken up 
-or calculated according to the known rules 
-forming a vector of $m$ blocks $\beta_1, \dots, \beta_m \in \Theta$ 
-(see Fig.~\ref{data-partitioning}). 
-
+An encryption scheme assumes that plaintext message  
+was calculated according to the known rules and
+forms a vector of $n$ blocks $\beta_1, \dots, \beta_n \in \Theta$ 
+(see Fig.~\ref{data-partitioning}). It is to ensure that requester 
+knows the localisation of each block $\beta_i$ in the whole output data.
+Then, each block is broken up into $m$ chunks denoted $\zeta_j$.
 
 
 %
@@ -157,5 +155,25 @@ forming a vector of $m$ blocks $\beta_1, \dots, \beta_m \in \Theta$
 %-------------------------------------------------------------------------------
 \bibliographystyle{IEEEtran}
 \bibliography{golem-p2p-paper-bibliography}
+
+\appendix
+
+\section{Symbol dictionary}
+
+\begin{table}[H]
+	\caption{Dictionary}\label{dictionary}
+	\begin{tabular}{c|c}
+		\hline\hline
+		Symbol & Description\\
+		\hline
+		$\mathbb{P}$ & provider \\
+		$\mathbb{R}$ & requester \\
+		$\mathbf{K}$ & master key\\
+		$\Theta$ & subtask result\\
+		$\beta$ & block \\
+		$\zeta$ & chunk\\
+		\hline\hline
+	\end{tabular}
+\end{table}
 
 \end{document}
