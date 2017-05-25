@@ -178,7 +178,36 @@ that there
 \section{Task definition}
 
 
+%-------------------------------------------------------------------------------
+\section{Done}
+Sent by provider to requestor or by requestor to provider to indicate that there will be no more computations done or subtasks assigned between two during this task.
 
+
+%-------------------------------------------------------------------------------
+\section{Subtask payment request (\notegreen{Provider})}
+After computing and delivering result, provider needs to detect if he was paid by requester for particular subtask. Provider can send this message to requester and requester should answer with `Subtask payment' message.
+
+\begin{itemize}
+	\item \textit{subtask\_id}
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+\section{Subtask payment (\noteblue{Requestor})}
+Requester pays for computation in batches. Strategy on how to group 
+multiple payments for subtasks into one payment should be chosen in
+ a way that minimises amount of gas spent. When requester has received 
+ the `subtask payment request', it should send provider message that 
+ will include the `id' of Ethereum transaction that has covered payment 
+ for this subtask. When requester sends payment and transaction 
+ is successfully mined, it should send to provider one message for
+  each subtask he paid for in this transaction.
+
+\begin{itemize}
+	\item \textit{subtask\_id}
+	\item \textit{reward}
+	\item \textit{transaction\_id}
+	\item \textit{block\_number}
+\end{itemize}
 
 %-------------------------------------------------------------------------------
 \bibliographystyle{IEEEtran}
