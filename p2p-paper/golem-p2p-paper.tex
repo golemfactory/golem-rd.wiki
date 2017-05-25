@@ -77,29 +77,13 @@ The cryptographic solution proposed assumes that an output,
 a part of an output, etc., entirely equals another output or 
 part of an output, respectively. In the methodology, we consider two actors,
  i.e., a requester $\mathbb{R}_y$ and a provider $\mathbb{P}_x$.
-
-\begin{figure}[H]
-	\begin{adjustbox}{max width=0.5\textwidth}
-		\begin{tikzpicture}
-		\fill[black!20!white] (0,-2) rectangle (5,3); % block
-		\draw (3.5, 2.2) -- (10, 4.5) node[right] {\Huge block ($\beta_i$)};
-		\draw[pattern=north east lines, pattern color=black!40!white, draw=none] 
-		(-7.8, -2) rectangle (7.8, 3);	%subtask result
-		\draw (5.8, .8) -- (10, 2.5) node[right] {\Huge subtask result ($\Theta_x$)};
-		\draw[step=1cm,gray,very thin,dashed] (-7.8,-4.8) grid (7.8,4.8);
-		\draw[ultra thick] (-7.8, -2) -- (7.8, -2);
-		\draw[ultra thick] (-7.8,  3) -- (7.8,  3);
-		\draw[ultra thick] (-5, -4.8) -- (-5, 4.8);
-		\draw[ultra thick] (0, -4.8) -- (0, 4.8);
-		\draw[ultra thick] (5, -4.8) -- (5, 4.8);
-		\fill[black] (3,-1) rectangle (4,0); % chunk
-		\draw (3.2, -0.5) -- (10, -1) node[right] {\Huge chunk ($\zeta_j$)};
-		\draw (6.4, -2.6) -- (10, -3) node[right] {\Huge data};
-		\end{tikzpicture}
-	\end{adjustbox}
-	\caption{Output data partitioning}\label{data-partitioning}
-\end{figure}
-
+We assumed that transmission of the data, output results in particular,
+ is done in a way that provider 
+$\mathbb{P}_x$ uploads any data to the distributed storage
+ and requester $\mathbb{R}_y$ downloads it from the storage.
+To ensure safety for all parties of the protocol, 
+the main portion of data is encrypted, while the rest is sent as plain text
+and mainly includes control data.
 
 \sssection{Key derivation function}
 
@@ -136,7 +120,73 @@ was calculated according to the known rules and
 forms a vector of $n$ blocks $\beta_1, \dots, \beta_n \in \Theta$ 
 (see Fig.~\ref{data-partitioning}). It is to ensure that requester 
 knows the localisation of each block $\beta_i$ in the whole output data.
-Then, each block is broken up into $m$ chunks denoted $\zeta_j$.
+Then, each block is broken up into a vector of $m$ equal chunks 
+$(\zeta_1, \dots, \zeta_m)$.
+To prevent the requestor from cheating by gathering results 
+without paying, the value of $m$ must be large enough.
+
+%dopisać zależność dla m
+
+\begin{figure}[H]
+	\begin{adjustbox}{max width=0.5\textwidth}
+		\begin{tikzpicture}
+		\fill[black!20!white] (0,-2) rectangle (5,3); % block
+		\draw (3.5, 2.2) -- (10, 4.5) node[right] {\Huge block ($\beta_i$)};
+		\draw[pattern=north east lines, pattern color=black!40!white, draw=none] 
+		(-7.8, -2) rectangle (7.8, 3);	%subtask result
+		\draw (5.8, .8) -- (10, 2.5) node[right] {\Huge subtask result ($\Theta_x$)};
+		\draw[step=1cm,gray,very thin,dashed] (-7.8,-4.8) grid (7.8,4.8);
+		\draw[ultra thick] (-7.8, -2) -- (7.8, -2);
+		\draw[ultra thick] (-7.8,  3) -- (7.8,  3);
+		\draw[ultra thick] (-5, -4.8) -- (-5, 4.8);
+		\draw[ultra thick] (0, -4.8) -- (0, 4.8);
+		\draw[ultra thick] (5, -4.8) -- (5, 4.8);
+		\fill[black] (3,-1) rectangle (4,0); % chunk
+		\draw (3.2, -0.5) -- (10, -1) node[right] {\Huge chunk ($\zeta_j$)};
+		\draw (6.4, -2.6) -- (10, -3) node[right] {\Huge data};
+		\end{tikzpicture}
+	\end{adjustbox}
+	\caption{Output data partitioning}\label{data-partitioning}
+\end{figure}
+
+Supposing that the result is uploaded py provider to the storage,
+ it has to be checked by requester before providing the payment.
+ It is done in two steps called here \textit{a validation} 
+ and \textit{a partial local verification}. To ensure all these steps
+ some control data has to be earlier calculated, signed, 
+ and delivered by provider.
+ 
+%First, provider $\mathbb{P}_x$ calculates a checksums using SHA3 algorithm.
+%
+%
+%Provider chooses secret S. 
+%Next he splits output into chunks of size ChS*128 such that (size(output) / ChS / 128) >> number of subtasks. 
+%128 is a block size of AES cypher. 
+%
+%Single chunk is denoted as Pi. 
+%Next provider computes SHA3(Pi) for every chunk and computes a merkle tree of SHA3 values 
+%(remember about second-preimage attack mitigation). 
+%
+%
+%
+%Provider signs root of this tree with his public Ethereum key obtaining MTRSHA3ciphertext.
+%
+%
+%Next provider computes ciphertext Ci for every Pi using AES in CTR mode: 
+%
+%Ci = aes_encrypt(task_id, SHA3(secret + i), Pi). 
+%
+%Here task_id is used as key and SHA3(secret+i) 
+%
+%is used as initial counter value (each chunk corresponds to ChS AES 128 bit blocks 
+%and counter values used are following: SHA3(secret+i) + x where x  [0..ChS-1]). 
+%
+%Next provider computes SHA3(Ci) for every Ci and computes merkle tree of those SHA3 values. 
+%
+%Next he signs computed root of this tree using his public Ethereum key, 
+%
+%obtaining MTRSHA3ciphertext and its signature.
+
 
 
 %
@@ -158,10 +208,10 @@ Then, each block is broken up into $m$ chunks denoted $\zeta_j$.
 
 \appendix
 
-\section{Symbol dictionary}
+\section{Dictionaries}
 
 \begin{table}[H]
-	\caption{Dictionary}\label{dictionary}
+	\caption{Symbol dictionary}\label{dictionary}
 	\begin{tabular}{c|c}
 		\hline\hline
 		Symbol & Description\\

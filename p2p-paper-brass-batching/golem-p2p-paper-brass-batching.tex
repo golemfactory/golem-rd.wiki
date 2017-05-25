@@ -1,0 +1,65 @@
+\documentclass[10pt,journal,twoside,reqno]{amsart}
+
+\usepackage[a4paper,width=170mm,top=18mm,bottom=22mm,includeheadfoot]{geometry}
+
+\usepackage[pdftex]{graphicx}
+\graphicspath{{figures/}}
+\DeclareGraphicsExtensions{.pdf,.jpg,.png}
+
+\usepackage{color}
+\usepackage{here}
+
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage{adjustbox}
+
+\widowpenalty10000
+\clubpenalty10000
+
+\hyphenation{}
+
+\newcommand{\note}[1]{\textcolor[rgb]{1,0,1}{#1}}
+\newcommand{\sssection}[1]{\vspace{0.5cm}\subsubsection{#1}\ \\ \vspace{-0.2cm}}
+\newcommand{\ssection}[1]{\vspace{0.5cm}\subsection{#1}\ \\ \vspace{-0.2cm}}
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+\title{Batching Method for Golem Brass Peer-to-Peer Protocol}
+%\author{Author1, Author2, Author3}
+%\keywords{Golem, distributed computing, block-chain, P2P}
+
+\maketitle
+\thispagestyle{empty}
+
+%-------------------------------------------------------------------------------
+%\begin{abstract}
+%The abstract goes here.
+%\end{abstract}
+
+
+
+%-------------------------------------------------------------------------------
+
+
+%-------------------------------------------------------------------------------
+\bibliographystyle{IEEEtran}
+\bibliography{golem-p2p-paper-bibliography}
+
+\appendix
+
+\section{Dictionaries}
+
+\begin{table}[H]
+	\caption{Symbol dictionary}\label{dictionary}
+	\begin{tabular}{c|c}
+		\hline\hline
+		Symbol & Description\\
+		\hline
+		$\mathbb{P}$ & provider \\
+		$\mathbb{R}$ & requester \\
+		\hline\hline
+	\end{tabular}
+\end{table}
+
+\end{document}
