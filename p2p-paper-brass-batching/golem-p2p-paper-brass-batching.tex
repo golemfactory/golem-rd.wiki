@@ -1,6 +1,7 @@
 \documentclass[10pt,journal,twoside,reqno]{amsart}
 
-\usepackage[a4paper,width=170mm,top=18mm,bottom=22mm,includeheadfoot]{geometry}
+\usepackage[a4paper,width=170mm,top=18mm,bottom=22mm,
+includeheadfoot]{geometry}
 
 \usepackage[pdftex]{graphicx}
 \graphicspath{{figures/}}
@@ -18,9 +19,14 @@
 
 \hyphenation{}
 
-\newcommand{\note}[1]{\textcolor[rgb]{1,0,1}{#1}}
-\newcommand{\sssection}[1]{\vspace{0.5cm}\subsubsection{#1}\ \\ \vspace{-0.2cm}}
-\newcommand{\ssection}[1]{\vspace{0.5cm}\subsection{#1}\ \\ \vspace{-0.2cm}}
+\newcommand{\notered}[1]{\textcolor[rgb]{1,0,0}{#1}}
+\newcommand{\notegreen}[1]{\textcolor[rgb]{0,1,0}{#1}}
+\newcommand{\noteblue}[1]{\textcolor[rgb]{0,0,1}{#1}}
+\newcommand{\sssection}[1]{\vspace{0.5cm}\subsubsection{#1}\ \\ 
+	\vspace{-0.2cm}}
+\newcommand{\ssection}[1]{\vspace{0.5cm}\subsection{#1}\ \\ 
+	\vspace{-0.2cm}}
+
 
 %-------------------------------------------------------------------------------
 \begin{document}
@@ -33,13 +39,58 @@
 \thispagestyle{empty}
 
 %-------------------------------------------------------------------------------
-%\begin{abstract}
-%The abstract goes here.
-%\end{abstract}
+\begin{abstract}
+Golem P2P protocol specifies the mutual exchange of 
+information and data between nodes in a~bipartite graph 
+(Network) where nodes are partitioned into two disjoint 
+sets called requesters and providers, respectively. 
+This document contains description of first Golem protocol. 
+\notered{To make this document clear and final we assumed 
+	several conditions (see appendix \ref{conditions}). Please read 
+	them carefully before reading the main paper and putting new ideas.} 
+\end{abstract}
 
 
 
 %-------------------------------------------------------------------------------
+\section{Assumptions}
+
+\ssection{Node requirements}
+
+Node must provide anti-sybil deposit (timelock some GNT)
+
+Node must add SHA3(nodeid) to its deposit to prevent deposit 
+sharing attack
+
+
+TODO: Implement deposit contract 
+TODO: Implement methods for locking deposit from contract
+TODO: Implement methods for checking deposit state of current contract
+TODO: Describe if locking / checking should be transparent to user or 
+should we create parts of GUI that is responsible for it
+TODO: How should Golem react if your own node doesn't have deposit yet.
+
+\ssection{Network}
+
+Network is so small that requestor can handle providers directly connecting 
+to requestor
+
+Network is unbalanced, i.e., has a large number of providers and low number 
+of requestors
+
+\ssection{Time}
+
+No protocol for synchronization of time or “network determined time” 
+are used.
+
+Node assures that it’s own clock is accurate by using Network 
+Time Protocol daemon.
+
+All timeouts are based on node’s own time.
+
+The timestamp between nodes may vary by up to an epsilon, assuming there
+ is a drift between the local clocks
+
 
 
 %-------------------------------------------------------------------------------
@@ -47,6 +98,31 @@
 \bibliography{golem-p2p-paper-bibliography}
 
 \appendix
+
+\section{Conditions to make document clear and final}\label{conditions}
+To speed up the preparation of this document we established several conditions.
+Please read them carefully before reading the main paper and putting new ideas.
+You are welcome to add a new condition to this section.
+\begin{enumerate}
+	\item To make \LaTeX document contents compatible with 
+	version/revision control system
+	and make cooperation easy, you have to put at most 80 characters in a line.
+	Please remember that we work on the text, not on the code that is a
+	little bit different.
+	\item Please remember that we prepare the document for developers.
+	Therefore, we cannot neglect or presume that another person will understand
+	what you meant. Put your idea complete, consistent, and as much as possible
+	detailed. 
+	\item When questioning the proposed solution, 
+	please propose your own solution instead of writing `It does not work'.
+	It is our role to propose solutions and make them public.
+	Otherwise, the author of the original sentence or phrase
+	may not know what the reviewer meant at the point.
+	\item Asking `Why', `What', etc. may be a way to work around the problem,
+	however, commonly the reader 
+	has understood the contents, so may still propose his/her solution at 
+	that point.
+\end{enumerate}
 
 \section{Dictionaries}
 
