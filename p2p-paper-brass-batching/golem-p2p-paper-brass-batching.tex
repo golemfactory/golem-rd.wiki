@@ -19,9 +19,12 @@ includeheadfoot]{geometry}
 
 \hyphenation{}
 
+\newcommand{\todo}[1]{\textcolor[rgb]{1,0,1}{\ \\ TODO:}{ #1}}
+
 \newcommand{\notered}[1]{\textcolor[rgb]{1,0,0}{#1}}
 \newcommand{\notegreen}[1]{\textcolor[rgb]{0,1,0}{#1}}
 \newcommand{\noteblue}[1]{\textcolor[rgb]{0,0,1}{#1}}
+
 \newcommand{\sssection}[1]{\vspace{0.5cm}\subsubsection{#1}\ \\ 
 	\vspace{-0.2cm}}
 \newcommand{\ssection}[1]{\vspace{0.5cm}\subsection{#1}\ \\ 
@@ -55,41 +58,86 @@ This document contains description of first Golem protocol.
 %-------------------------------------------------------------------------------
 \section{Assumptions}
 
-\ssection{Node requirements}
+\ssection{Goals}
+\begin{itemize}
+	\item The goal of the requestor is to calculate task quickly and cheaply.
+	\item The goal of the provider is to earn GNT quickly and cheaply
+	 (by providing as little as possible of computing power).
+\end{itemize}
 
-Node must provide anti-sybil deposit (timelock some GNT)
+\ssection{Node}
+\begin{itemize}
+	\item A node reveals other nodes its own, unique Ethereum address. 
+	\item To prevent Sybil attacks when broadcasting a new task,
+	  each node provides deposit in GNT. 
+	  It means
+	that money for the node is time-locked. Therefore, to prevent deposit 
+	sharing attack the node publishes SHA3 of its \textit{node\_id}
+	 together with the deposit.  
+	\item A node registers its own \textit{devp2p} address on Ethereum. 
+	It cuts off a possibility of Ethereum account sharing among nodes 
+	as a form of attack on deposit. 
+	
+\todo{Deposit amount and algorithm to estimate the amount}
+\todo{Implement deposit contract}
+\todo{Implement methods for locking deposit from contract}
+\todo{Implement methods for checking deposit state of current contract}
+\todo{Describe if locking / checking should be transparent to user or 
+should we create parts of GUI that is responsible for it}
+\todo{How should Golem react considering that your own node doesn't have deposit yet?}
 
-Node must add SHA3(nodeid) to its deposit to prevent deposit 
-sharing attack
-
-
-TODO: Implement deposit contract 
-TODO: Implement methods for locking deposit from contract
-TODO: Implement methods for checking deposit state of current contract
-TODO: Describe if locking / checking should be transparent to user or 
-should we create parts of GUI that is responsible for it
-TODO: How should Golem react if your own node doesn't have deposit yet.
+\end{itemize}
 
 \ssection{Network}
-
-Network is so small that requestor can handle providers directly connecting 
-to requestor
-
-Network is unbalanced, i.e., has a large number of providers and low number 
-of requestors
+\begin{itemize}
+	\item Network is small therefore requester connects providers directly.
+	\item Network is unbalanced, i.e., has a large number of 
+providers and small number 
+of requesters.
+\end{itemize}
 
 \ssection{Time}
-
-No protocol for synchronization of time or “network determined time” 
+\begin{itemize}
+	\item No protocol of time synchronisation or “network determined time” 
 are used.
-
-Node assures that it’s own clock is accurate by using Network 
+	\item Node assures that it's own clock is accurate by using Network 
 Time Protocol daemon.
+	\item All timeouts are based on node's own time.
+	\item The timestamp between nodes may vary by up to an epsilon, 
+	assuming 
+that there
+ is a drift between the local clocks.
+\end{itemize}
 
-All timeouts are based on node’s own time.
+\ssection{Price}
+\begin{itemize}
+	\item Price is statically set by requester.
+	\item Deadline of a particular subtask can be increased by requester 
+	considering that the subtask has not been calculated in 
+	expected time. It this means that price for the subtask
+	 is adjusted by requester. 
+	 
+	 It is done by a constant multiplier (e.g. 2), so subtask timeout doubles 
+	 each time until providers start to reject the subtask or requester 
+	 decides that it is too expensive. \notered{Pepesza: Do you 
+	 	mean `It is done by a constant multiplier (e.g. 2), so subtask 
+	 	timeout doubles 
+	 	each time until providers start to accept the subtask' ? -- please
+ 	clarify.}
+	\end{itemize}
 
-The timestamp between nodes may vary by up to an epsilon, assuming there
- is a drift between the local clocks
+\ssection{Protocol itself}
+\begin{itemize}
+	\item Details and broadcast of task is performed by requester.
+	\item All task details are determined before 
+	requesters/providers connect themselves.
+	\item Payments between requester and provider is done on Ethereum.
+	\item Validation is being done by requester locally.
+	\item Requester allocates subtasks among providers.
+	
+\end{itemize}
+	 
+	 
 
 
 
@@ -100,28 +148,42 @@ The timestamp between nodes may vary by up to an epsilon, assuming there
 \appendix
 
 \section{Conditions to make document clear and final}\label{conditions}
-To speed up the preparation of this document we established several conditions.
-Please read them carefully before reading the main paper and putting new ideas.
+To speed up the preparation of this document we established several 
+conditions.
+Please read them carefully before reading the main paper and putting 
+new ideas.
 You are welcome to add a new condition to this section.
 \begin{enumerate}
-	\item To make \LaTeX document contents compatible with 
+	\item To make \LaTeX\ document contents compatible with 
 	version/revision control system
-	and make cooperation easy, you have to put at most 80 characters in a line.
+	and make cooperation easy, you have to put at most 80 characters 
+	in a line.
 	Please remember that we work on the text, not on the code that is a
 	little bit different.
 	\item Please remember that we prepare the document for developers.
-	Therefore, we cannot neglect or presume that another person will understand
-	what you meant. Put your idea complete, consistent, and as much as possible
-	detailed. 
+	Therefore, we cannot neglect or presume that another person will 
+	understand
+	what you meant. Put your idea complete, consistent, and as much 
+	as possible
+	detailed. Asking yourself questions like: `Why?', `When?', `What it is?', 
+	`How expensive it is?' (money / complexity / implementation), 
+	`Do we really
+	need it?', conditions to be met, etc., may be helpful when 
+	preparing the
+	 description.
+	\item When writing `Actor must do something' 
+	we expect comment or clarification.
+	However, we still prefer `Actor do something because \dots', e.g.,
+	`Node provides deposit' -- it is clear and we do not ask why :)	 
 	\item When questioning the proposed solution, 
 	please propose your own solution instead of writing `It does not work'.
 	It is our role to propose solutions and make them public.
 	Otherwise, the author of the original sentence or phrase
 	may not know what the reviewer meant at the point.
-	\item Asking `Why', `What', etc. may be a way to work around the problem,
-	however, commonly the reader 
-	has understood the contents, so may still propose his/her solution at 
-	that point.
+	\item Asking `What do you do when \dots ?' or similar question may 
+	be a way to work around the problem,
+	however, commonly the reader has more knowledge at the point, 
+	so may still propose his/her solution.
 \end{enumerate}
 
 \section{Dictionaries}
