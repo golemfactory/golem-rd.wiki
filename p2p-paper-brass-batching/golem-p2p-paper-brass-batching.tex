@@ -68,7 +68,7 @@ This document contains description of first Golem protocol.
 \ssection{Node}
 \begin{itemize}
 	\item A node reveals other nodes its own, unique Ethereum address. 
-	\item To prevent Sybil attacks when broadcasting a new task,
+	\item Before broadcasting a new task, to prevent Sybil attacks,
 	  each node provides deposit in GNT. 
 	  It means
 	that money for the node is time-locked. Therefore, to prevent deposit 
@@ -126,6 +126,43 @@ that there
  	clarify.}
 	\end{itemize}
 
+\ssection{Timeouts}
+\begin{itemize}
+	\item \textit{commit\_timeout} -- It is a hard-coded value 
+	-- a time for provider to commit a message confirming
+	acceptation of \textit{task\_create} message.
+	
+	\item \textit{ack\_timeout} -- It is a hard-coded value 
+	-- a time for requester to respond to a commit message 
+	with acknowledgement message.
+	
+	\item \textit{payload\_delivery\_timeout} -- The value is defined in 
+	\textit{task\_create} message -- it is a time for provider 
+	to send confirmation message that payload has been downloaded 
+	successfully.
+	
+	\item \textit{subtask\_acceptance\_timeout} --
+	It is a hard-coded value -- a time for provider to send 
+	a message confirming
+	acceptation or rejection of subtask.
+	
+	\item \textit{subtask\_base\_timeout} -- The value is defined in 
+	\textit{task\_create} message 
+	-- a subtask timeout estimated by requester.
+	
+	\item \textit{subtask\_timeout} -- The value is defined in 
+	\textit{subtask\_assignment} message -- 
+	may be `equal' or `larger than' \textit{subtask\_base\_timeout}.
+	`Larger than' value indicates that some providers 
+	has already tried to calculate this subtask and failed.
+	
+	\item \textit{subtask\_assignment\_timeout} --
+	It is a hard-coded value -- Considering that provider 
+	has not been assigned for subtask, it may respond 
+	with `Done' message.
+	
+\end{itemize}
+
 \ssection{Protocol itself}
 \begin{itemize}
 	\item Details and broadcast of task is performed by requester.
@@ -137,7 +174,9 @@ that there
 	
 \end{itemize}
 	 
-	 
+%-------------------------------------------------------------------------------
+\section{Task definition}
+
 
 
 
