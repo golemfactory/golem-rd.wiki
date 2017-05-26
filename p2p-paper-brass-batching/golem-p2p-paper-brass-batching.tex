@@ -20,6 +20,8 @@ includeheadfoot]{geometry}
 \hyphenation{}
 
 \newcommand{\todo}[1]{\textcolor[rgb]{1,0,1}{\ \\ TODO:}{ #1}}
+\newcommand{\Provider}{\textcolor[rgb]{0,1,0}{Provider}}
+\newcommand{\Requester}{\textcolor[rgb]{0,0,1}{Requester}}
 
 \newcommand{\notered}[1]{\textcolor[rgb]{1,0,0}{#1}}
 \newcommand{\notegreen}[1]{\textcolor[rgb]{0,1,0}{#1}}
@@ -60,7 +62,7 @@ This document contains description of first Golem protocol.
 
 \ssection{Goals}
 \begin{itemize}
-	\item The goal of the requestor is to calculate task quickly and cheaply.
+	\item The goal of the requester is to calculate task quickly and cheaply.
 	\item The goal of the provider is to earn GNT quickly and cheaply
 	 (by providing as little as possible of computing power).
 \end{itemize}
@@ -99,7 +101,7 @@ of requesters.
 
 \ssection{Time}
 \begin{itemize}
-	\item No protocol of time synchronisation or “network determined time” 
+	\item No protocol of time synchronization or “network determined time” 
 are used.
 	\item Node assures that it's own clock is accurate by using Network 
 Time Protocol daemon.
@@ -120,7 +122,7 @@ that there
 	 
 	 It is done by a constant multiplier (e.g. 2), so subtask timeout doubles 
 	 each time until providers start to reject the subtask or requester 
-	 recognises that calculation is too expensive. \notered{Pepesza: Do you 
+	 recognizes that calculation is too expensive. \notered{Pepesza: Do you 
 	 	mean `It is done by a constant multiplier (e.g. 2), so subtask 
 	 	timeout doubles 
 	 	each time until providers start to accept the subtask' ? -- please
@@ -135,7 +137,7 @@ that there
 	
 	\item \textit{ack\_timeout} -- It is a hard-coded value 
 	-- a time for requester to respond to a commit message 
-	with acknowledgement message.
+	with acknowledgment message.
 	
 	\item \textit{payload\_delivery\_timeout} -- The value is defined in 
 	\textit{task\_create} message -- it is a time for provider 
@@ -188,7 +190,7 @@ between two during this task.
 
 
 %-------------------------------------------------------------------------------
-\section{Subtask payment request (\notegreen{Provider})}
+\section{Subtask payment request (\Provider)}
 After computing and delivering result, provider needs to detect 
 if he was paid by requester for particular subtask. 
 Provider can send this message to requester and 
@@ -200,10 +202,10 @@ message.
 \end{itemize}
 
 %-------------------------------------------------------------------------------
-\section{Subtask payment (\noteblue{Requestor})}
+\section{Subtask payment (\Requester)}
 Requester pays for computation in batches. Strategy on how to group 
 multiple payments for subtasks into one payment should be chosen in
- a way that minimises amount of gas spent. When requester has received 
+ a way that minimizes amount of gas spent. When requester has received 
  the `subtask payment request', it should send provider message that 
  will include the `id' of Ethereum transaction that has covered payment 
  for this subtask. When requester sends payment and transaction 
