@@ -84,7 +84,8 @@ This document contains description of first Golem protocol.
 \todo{Implement methods for checking deposit state of current contract}
 \todo{Describe if locking / checking should be transparent to user or 
 should we create parts of GUI that is responsible for it}
-\todo{How should Golem react considering that your own node doesn't have deposit yet?}
+\todo{How should Golem react considering that your 
+own node doesn't have deposit yet?}
 
 \end{itemize}
 
@@ -180,12 +181,19 @@ that there
 
 %-------------------------------------------------------------------------------
 \section{Done}
-Sent by provider to requestor or by requestor to provider to indicate that there will be no more computations done or subtasks assigned between two during this task.
+Sent by provider to requestor or by requestor to provider 
+to indicate that 
+there will be no more computations done or subtasks assigned 
+between two during this task.
 
 
 %-------------------------------------------------------------------------------
 \section{Subtask payment request (\notegreen{Provider})}
-After computing and delivering result, provider needs to detect if he was paid by requester for particular subtask. Provider can send this message to requester and requester should answer with `Subtask payment' message.
+After computing and delivering result, provider needs to detect 
+if he was paid by requester for particular subtask. 
+Provider can send this message to requester and 
+requester should answer with `Subtask payment' 
+message.
 
 \begin{itemize}
 	\item \textit{subtask\_id}
