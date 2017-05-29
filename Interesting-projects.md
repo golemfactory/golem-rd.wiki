@@ -29,6 +29,7 @@
 * [[Qarnot]]
 * [[Sheep It!]]
 * [[Skype]]
+* [[Streamr]]
 * [[Storj]]
 * [[synereo]]
 * [[Tau-chain]]
