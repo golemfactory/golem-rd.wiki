@@ -194,8 +194,8 @@ message.
 \section{Subtask payment (\Requester)}
 Requester pays for computation in batches. Strategy on how to group 
 multiple payments for subtasks into one payment should be chosen in
- a way that minimizes amount of gas spent. When requester has received 
- the `subtask payment request', it should send provider message that 
+ a way that minimizes amount of gas to be spent. When requester has received 
+ the `subtask payment request', it should send to provider a message that 
  will include the `id' of Ethereum transaction that has covered payment 
  for this subtask. When requester sends payment and transaction 
  is successfully mined, it should send to provider one message for
