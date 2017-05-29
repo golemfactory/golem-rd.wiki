@@ -18,7 +18,17 @@
 
 \hyphenation{}
 
+
+\newcommand{\todo}[1]{\textcolor[rgb]{1,0,1}{\ \\ TODO:}{ #1}}
+\newcommand{\Provider}{\textcolor[rgb]{0,1,0}{Provider}}
+\newcommand{\Requester}{\textcolor[rgb]{0,0,1}{Requester}}
+
+\newcommand{\notered}[1]{\textcolor[rgb]{1,0,0}{#1}}
+\newcommand{\notegreen}[1]{\textcolor[rgb]{0,1,0}{#1}}
+\newcommand{\noteblue}[1]{\textcolor[rgb]{0,0,1}{#1}}
+
 \newcommand{\note}[1]{\textcolor[rgb]{1,0,1}{#1}}
+
 \newcommand{\sssection}[1]{\vspace{0.5cm}\subsubsection{#1}\ \\ \vspace{-0.2cm}}
 \newcommand{\ssection}[1]{\vspace{0.5cm}\subsection{#1}\ \\ \vspace{-0.2cm}}
 
@@ -35,6 +45,10 @@
 %-------------------------------------------------------------------------------
 \begin{abstract}
 The abstract goes here.
+
+\notered{To make this document clear and final we assumed 
+	several conditions (see appendix \ref{conditions}). Please read 
+	them carefully before reading the main paper and putting new ideas.} 
 \end{abstract}
 
 
@@ -225,5 +239,44 @@ Supposing that the result is uploaded py provider to the storage,
 		\hline\hline
 	\end{tabular}
 \end{table}
+
+\section{Conditions to make document clear and final}\label{conditions}
+To speed up the preparation of this document we established several 
+conditions.
+Please read them carefully before reading the main paper and putting 
+new ideas.
+You are welcome to add a new condition to this section.
+\begin{enumerate}
+	\item To make \LaTeX\ document contents compatible with 
+	version/revision control system
+	and make cooperation easy, you have to put at most 80 characters 
+	in a line.
+	Please remember that we work on the text, not on the code that is a
+	little bit different.
+	\item Please remember that we prepare the document for developers.
+	Therefore, we cannot neglect or presume that another person will 
+	understand
+	what you meant. Put your idea complete, consistent, and as much 
+	as possible
+	detailed. Asking yourself questions like: `Why?', `When?', `What it is?', 
+	`How expensive it is?' (money / complexity / implementation), 
+	`Do we really
+	need it?', conditions to be met, etc., may be helpful when 
+	preparing the
+	description.
+	\item When writing `Actor must do something' 
+	we expect comment or clarification.
+	However, we still prefer `Actor do something because \dots', e.g.,
+	`Node provides deposit' -- it is clear and we do not ask why :)	 
+	\item When questioning the proposed solution, 
+	please propose your own solution instead of writing `It does not work'.
+	It is our role to propose solutions and make them public.
+	Otherwise, the author of the original sentence or phrase
+	may not know what the reviewer meant at the point.
+	\item Asking `What do you do when \dots ?' or similar question may 
+	be a way to work around the problem,
+	however, commonly the reader has more knowledge at the point, 
+	so may still propose his/her solution.
+\end{enumerate}
 
 \end{document}

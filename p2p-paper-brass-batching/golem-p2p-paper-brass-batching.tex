@@ -50,6 +50,7 @@ information and data between nodes in a~bipartite graph
 (Network) where nodes are partitioned into two disjoint 
 sets called requesters and providers, respectively. 
 This document contains description of first Golem protocol. 
+
 \notered{To make this document clear and final we assumed 
 	several conditions (see appendix \ref{conditions}). Please read 
 	them carefully before reading the main paper and putting new ideas.} 
@@ -122,10 +123,12 @@ that there
 	 
 	 It is done by a constant multiplier (e.g. 2), so subtask timeout doubles 
 	 each time until providers start to reject the subtask or requester 
-	 recognizes that calculation is too expensive. \notered{Pepesza: Do you 
+	 recognizes that calculation is too expensive. 
+	 
+	 \notered{Pepesza: Do you 
 	 	mean `It is done by a constant multiplier (e.g. 2), so subtask 
 	 	timeout doubles 
-	 	each time until providers start to accept the subtask' ? -- please
+	 	each time until provider accomplish the subtask' ? -- please
  	clarify.}
 	\end{itemize}
 
@@ -225,6 +228,20 @@ multiple payments for subtasks into one payment should be chosen in
 
 \appendix
 
+\section{Dictionaries}
+
+\begin{table}[H]
+	\caption{Symbol dictionary}\label{dictionary}
+	\begin{tabular}{c|c}
+		\hline\hline
+		Symbol & Description\\
+		\hline
+		$\mathbb{P}$ & provider \\
+		$\mathbb{R}$ & requester \\
+		\hline\hline
+	\end{tabular}
+\end{table}
+
 \section{Conditions to make document clear and final}\label{conditions}
 To speed up the preparation of this document we established several 
 conditions.
@@ -263,19 +280,5 @@ You are welcome to add a new condition to this section.
 	however, commonly the reader has more knowledge at the point, 
 	so may still propose his/her solution.
 \end{enumerate}
-
-\section{Dictionaries}
-
-\begin{table}[H]
-	\caption{Symbol dictionary}\label{dictionary}
-	\begin{tabular}{c|c}
-		\hline\hline
-		Symbol & Description\\
-		\hline
-		$\mathbb{P}$ & provider \\
-		$\mathbb{R}$ & requester \\
-		\hline\hline
-	\end{tabular}
-\end{table}
 
 \end{document}
