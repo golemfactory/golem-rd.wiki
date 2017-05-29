@@ -1,0 +1,75 @@
+title Golem Brass P2P protocol
+
+participantspacing equal
+
+actor "Requestor" as Requestor#violet
+
+actor "Provider" as Provider#springgreen
+
+boundary "Ethereum" as Ethereum#dodgerblue
+
+#participant, actor, boundary, control, entity, database
+#Actors can only talk to boundary objects.
+#Boundary objects can only talk to controllers and actors.
+#Entity objects can only talk to controllers.
+#Controllers can talk to boundary objects and entity objects, and to other controllers, but not to actors
+
+==Initialization==
+parallel
+box over Requestor:capabilities_test_result
+
+box over Provider:capabilities_test_result
+parallel off
+
+
+==Task definition==
+
+parallel
+box over Requestor: expectations:\n- noOfProviders < Constant\n- noOfSubtasks\n- valueOfSubtask\n- base deadline
+
+box over Provider: capabilities:\n- minValue\n- computationalPower\n- memoryCapacity
+parallel off
+
+box over Requestor:payload:\n- urlToData\n- projectFile
+
+==Broadcast==
+
+Requestor -> Ethereum: add task_id to list of tasks
+
+parallel
+Requestor -> Requestor: broadcast
+Requestor -> Provider: broadcast
+parallel off
+
+box over Requestor: task is broadcasted
+
+==Direct connection==
+
+Requestor <- Provider: a connection is established
+
+Requestor <- Provider: Task commit
+
+Requestor -> Provider: Commit ack (download url, challenge)
+
+==Payload replication==
+
+Requestor <- Provider: payload confirmation, proof
+
+==Subtask assignment==
+
+Requestor -> Provider: Subtask assignment
+Provider -> Requestor: Assignment Accepted/Rejected
+
+==Subtask has been computed by provider==
+
+Provider -> Requestor: Assignment computed/crashed
+
+Requestor -> Ethereum: batched payment
+
+==Payment status==
+
+Provider -> Requestor: Subtask payment request
+
+Requestor -> Provider: Subtask payment
+
+Provider <-> Ethereum: check payment
