@@ -116,20 +116,10 @@ that there
 \ssection{Price}
 \begin{itemize}
 	\item Price is statically set by requester.
-	\item Deadline of a particular subtask can be increased by requester 
-	considering that the subtask has not been calculated in 
-	expected time. It this means that price for the subtask
-	 is adjusted by requester. 
-	 
-	 It is done by a constant multiplier (e.g. 2), so subtask timeout doubles 
-	 each time until providers start to reject the subtask or requester 
-	 recognizes that calculation is too expensive. 
-	 
-	 \notered{Pepesza: Do you 
-	 	mean `It is done by a constant multiplier (e.g. 2), so subtask 
-	 	timeout doubles 
-	 	each time until provider accomplish the subtask' ? -- please
- 	clarify.}
+	\item A particular subtask can be partitioned by requester.
+
+	Considering that a subtask has not been calculated in 
+	an expected time, the subtask is partitioned by requester into two new subtasks. These new subtasks are subsequently assigned to new providers  that different than the previous provider. Such procedure makes the calculations easier and simultaneously allows indicating (localise) the difficult subtask (with logarithmic complexity).
 	\end{itemize}
 
 \ssection{Timeouts}
@@ -185,12 +175,8 @@ that there
 
 
 %-------------------------------------------------------------------------------
-\section{Done}
-Sent by provider to requestor or by requestor to provider 
-to indicate that 
-there will be no more computations done or subtasks assigned 
-between two during this task.
-
+\section{Done (\Requester\ $|$ \Provider)}
+This step includes a message between parties indicating that there will be no more subtasks assigned by requester during the task, or a message informing that provider will not continue its computations.
 
 %-------------------------------------------------------------------------------
 \section{Subtask payment request (\Provider)}
