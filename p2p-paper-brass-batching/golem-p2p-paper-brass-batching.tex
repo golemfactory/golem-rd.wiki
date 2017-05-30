@@ -1,4 +1,4 @@
-\documentclass[10pt,journal,oneside,reqno]{amsart}
+\documentclass[9pt,journal,oneside,reqno]{amsart}
 
 \usepackage[a4paper,width=170mm,top=18mm,bottom=22mm,
 includeheadfoot]{geometry}
@@ -14,6 +14,8 @@ includeheadfoot]{geometry}
 \usetikzlibrary{patterns}
 \usepackage{adjustbox}
 
+\usepackage{multicol}
+
 \widowpenalty10000
 \clubpenalty10000
 
@@ -27,9 +29,9 @@ includeheadfoot]{geometry}
 \newcommand{\notegreen}[1]{\textcolor[rgb]{0,1,0}{#1}}
 \newcommand{\noteblue}[1]{\textcolor[rgb]{0,0,1}{#1}}
 
-\newcommand{\sssection}[1]{\vspace{0.5cm}\subsubsection{#1}\ \\ 
+\newcommand{\sssection}[1]{\vspace{0.3cm}\subsubsection{#1}\ \\ 
 	\vspace{-0.2cm}}
-\newcommand{\ssection}[1]{\vspace{0.5cm}\subsection{#1}\ \\ 
+\newcommand{\ssection}[1]{\vspace{0.3cm}\subsection{#1}\ \\ 
 	\vspace{-0.2cm}}
 
 
@@ -42,7 +44,7 @@ includeheadfoot]{geometry}
 
 \maketitle
 \thispagestyle{empty}
-
+	
 %-------------------------------------------------------------------------------
 \begin{abstract}
 Golem P2P protocol specifies the mutual exchange of 
@@ -57,6 +59,12 @@ This document contains description of first Golem protocol.
 \end{abstract}
 
 
+\setlength{\columnsep}{20pt}
+\begin{multicols}{2}
+	
+%-------------------------------------------------------------------------------
+\section{Introduction}
+\cite{Golem_Crowdfunding_Whitepaper:2016}
 
 %-------------------------------------------------------------------------------
 \section{Assumptions}
@@ -367,8 +375,9 @@ multiple payments for subtasks into one payment should be chosen in
 	\item \textit{block\_number}
 \end{itemize}
 
+
 %-------------------------------------------------------------------------------
-\bibliographystyle{IEEEtran}
+\bibliographystyle{amsalpha}
 \bibliography{golem-p2p-paper-bibliography}
 
 \appendix
@@ -425,5 +434,8 @@ You are welcome to add a new condition to this section.
 	however, commonly the reader has more knowledge at the point, 
 	so may still propose his/her solution.
 \end{enumerate}
+
+
+\end{multicols}
 
 \end{document}
