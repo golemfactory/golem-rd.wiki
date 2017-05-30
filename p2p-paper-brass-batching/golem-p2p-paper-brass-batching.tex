@@ -115,11 +115,21 @@ that there
 
 \ssection{Price}
 \begin{itemize}
-	\item Price is statically set by requester.
-	\item A particular subtask can be partitioned by requester.
+	\item Price for a subtask is set by requester. 
+	It is a constant value estimated 
+	using historical values. Price for a task is 
+	a multiplicity of the constant price for the subtask.
+	\item A particular subtask can be partitioned by 
+	requester.
 
 	Considering that a subtask has not been calculated in 
-	an expected time, the subtask is partitioned by requester into two new subtasks. These new subtasks are subsequently assigned to new providers  that different than the previous provider. Such procedure makes the calculations easier and simultaneously allows indicating (localise) the difficult subtask (with logarithmic complexity).
+	an expected time, the subtask is partitioned by 
+	requester into two new subtasks. These new 
+	subtasks are subsequently assigned to new providers  
+	that different than the previous provider. 
+	Such procedure makes the calculations easier 
+	and simultaneously allows indicating (localise) 
+	the difficult subtask (with logarithmic complexity).
 	\end{itemize}
 
 \ssection{Timeouts}
@@ -173,13 +183,54 @@ that there
 %-------------------------------------------------------------------------------
 \section{Task definition}
 
+We define a task as a set of values and actions to be done as well as 
+computational power, offered price, and estimated time of calculations
+(a deadline). The computational power is provided by requester in the number
+of providers necessary to execute calculations.
+As far as possible, we have assumed that the whole task is partitioned into
+equal subtasks. This partitioning is done locally by requester.
+
+\begin{itemize}
+	\item \textit{task\_id} -- a unique value for a requester. 
+	A pair \textit{(requestor\_eth\_pkey, task\_id)} is globally unique.
+	\item \textit{subtask\_amount} -- number of subtasks
+	\item \textit{provider\_capabilities} -- a description of properties 
+	that provider should satisfy to compute subtask efficiently 
+	and correctly, e.g.: A provider must have at least $m$ GB RAM
+	and at least $s$ GB of storage.
+	\item \textit{application\_id} -- e.g., ``blender'', ``luxrenderer''							
+							
+\end{itemize}
+
+Subtask that has failed is partitioned and re-assigned with 
+the same deadline to new providers (different that previous one).
+Provider may reject or accept such subtask. Considering that 
+provider rejects, the requester may resign to assign further 
+subtasks during the task computation. 
+
+Considerably there are several problems when a subtask fails:
+\begin{itemize}
+	\item difficulty of the subtask
+	\item weak computational resources of the provider
+	\item provider has resigned
+	\item cheating
+\end{itemize}
 
 %-------------------------------------------------------------------------------
-\section{Done (\Requester\ $|$ \Provider)}
-This step includes a message between parties indicating that there will be no more subtasks assigned by requester during the task, or a message informing that provider will not continue its computations.
+\section{Detailed description of P2P protocol}
+
 
 %-------------------------------------------------------------------------------
-\section{Subtask payment request (\Provider)}
+\ssection{Done (\Requester\ $|$ \Provider)}
+
+This step includes a message between parties indicating 
+that there will be no more subtasks assigned by requester 
+during the task, or a message informing that provider 
+will not continue its computations.
+
+%-------------------------------------------------------------------------------
+\ssection{Subtask payment request (\Provider)}
+
 After computing and delivering result, provider needs to detect 
 if he was paid by requester for particular subtask. 
 Provider can send this message to requester and 
@@ -191,7 +242,8 @@ message.
 \end{itemize}
 
 %-------------------------------------------------------------------------------
-\section{Subtask payment (\Requester)}
+\ssection{Subtask payment (\Requester)}
+
 Requester pays for computation in batches. Strategy on how to group 
 multiple payments for subtasks into one payment should be chosen in
  a way that minimizes amount of gas to be spent. When requester has received 
