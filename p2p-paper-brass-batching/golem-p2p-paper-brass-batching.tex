@@ -183,16 +183,20 @@ that there
 %-------------------------------------------------------------------------------
 \section{Task definition}
 
-We define a task as a set of values and actions to be done as well as 
-computational power, offered price, and estimated time of calculations
-(a deadline). The computational power is provided by requester in the number
+We define a task as a set of values and actions to 
+be done as well as 
+computational power, offered price, and estimated 
+time of calculations
+(a deadline). The computational power is provided 
+by requester in the number
 of providers necessary to execute calculations.
-As far as possible, we have assumed that the whole task is partitioned into
+As far as possible, we have assumed that the whole 
+task is partitioned into
 equal subtasks. This partitioning is done locally by requester.
 
 \begin{itemize}
 	\item \textit{task\_id} -- a unique value for a requester. 
-	A pair \textit{(requestor\_eth\_pkey, task\_id)} is globally unique.
+	A pair (\textit{requestor\_eth\_pkey}, \textit{task\_id}) is globally unique.
 	\item \textit{subtask\_amount} -- number of subtasks
 	\item \textit{provider\_capabilities} -- a description of properties 
 	that provider should satisfy to compute subtask efficiently 
@@ -208,7 +212,8 @@ Provider may reject or accept such subtask. Considering that
 provider rejects, the requester may resign to assign further 
 subtasks during the task computation. 
 
-Considerably there are several problems when a subtask fails:
+Considerably there are several problems when 
+provider fails to calculate a subtask:
 \begin{itemize}
 	\item difficulty of the subtask
 	\item weak computational resources of the provider
@@ -221,12 +226,113 @@ Considerably there are several problems when a subtask fails:
 
 
 %-------------------------------------------------------------------------------
+\ssection{Task create (\Requester)}
+	
+	
+%-------------------------------------------------------------------------------
+\ssection{Task commit (\Provider)}
+	
+	
+	
+%-------------------------------------------------------------------------------
+\ssection{Task commit acknowledgement (\Requester)}
+	
+	
+	
+%-------------------------------------------------------------------------------
+\ssection{Payload confirmation (\Provider)}
+	
+If provider will not be able to download the payload in
+\textit{payload\_delivery\_timeout}, it is considered to be dropped
+by requestor. If provider manages to download,
+it should send message directly to the requestor.
+Confirmation is done by calculating the sha3 for
+the payload together with the \textit{payload\_challenge\_request}.
+     
+  \textit{payload\_challenge\_response} =
+   sha3(\textit{payload\_challenge\_request}, \textit{payload})
+     
+
+
+%-------------------------------------------------------------------------------
+\ssection{Subtask assignment (\Requester)}
+	
+It involves sending a message directly to the provider that includes
+reference to subtask and parameters for making calculations.
+\begin{itemize}
+	\item \textit{task\_id}
+	\item \textit{subtask\_id}
+	\item \textit{parameters}
+	\item \textit{subtask\_timeout} -- equal or larger than 
+	\textit{subtask\_base\_timeout}.
+		Payout for successful execution of this subtask should be equal to
+		 $$\frac{price}{subtask\_base\_timeout} \cdot subtask\_timeout$$
+	\item \textit{signature} 
+\end{itemize}
+
+
+%-------------------------------------------------------------------------------
+\ssection{Subtask assignment accepted (\Provider)}
+	
+Provider should confirm that it is starting 
+to compute assigned subtask 
+(unless it wants to reject it as risky one).
+\begin{itemize}
+	\item \textit{subtask\_id}
+	\item \textit{subtask\_timeout}
+\end{itemize}
+%-------------------------------------------------------------------------------
+\ssection{Subtask assignment rejected (\Provider)}
+	
+Provider may choose to reject subtask assignment 
+for some values of \textit{subtask\_timeout} $>>$
+ \textit{subtask\_base\_timeout}. 
+In such case requestor may choose not 
+to assign more subtasks to this provider.
+\begin{itemize}
+	\item \textit{subtask\_id}
+	\item \textit{subtask\_timeout}
+\end{itemize}
+
+
+%-------------------------------------------------------------------------------
+\ssection{Assignment computed (\Provider)}
+	
+Provider computes a particular subtask and sends the requester 
+a message with link to the computed result.
+\begin{itemize}
+	\item \textit{subtask\_id}
+	\item \textit{hyperg\_url} -- an url to the result of calculations
+	 debugging data
+	 \item \textit{sha3\_value} -- a signature for the result
+\end{itemize}
+
+
+%-------------------------------------------------------------------------------
+\ssection{Assignment crashed (\Provider)}
+
+Considering that a computation has crashed, a provider sends 
+to requester
+a message containing an information about problem. 
+Requester re-assign this subtask to different than 
+previous provider.
+\begin{itemize}
+	\item \textit{subtask\_id}
+	\item \textit{debug\_data} -- a captured stack trace 
+	or other available debugging data
+\end{itemize}
+
+
+%-------------------------------------------------------------------------------
 \ssection{Done (\Requester\ $|$ \Provider)}
 
 This step includes a message between parties indicating 
 that there will be no more subtasks assigned by requester 
 during the task, or a message informing that provider 
 will not continue its computations.
+\begin{itemize}
+	\item \textit{task\_id}
+\end{itemize}
 
 %-------------------------------------------------------------------------------
 \ssection{Subtask payment request (\Provider)}
@@ -246,7 +352,8 @@ message.
 
 Requester pays for computation in batches. Strategy on how to group 
 multiple payments for subtasks into one payment should be chosen in
- a way that minimizes amount of gas to be spent. When requester has received 
+ a way that minimizes amount of gas to be spent. 
+ When requester has received 
  the `subtask payment request', it should send to provider a message that 
  will include the `id' of Ethereum transaction that has covered payment 
  for this subtask. When requester sends payment and transaction 
