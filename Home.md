@@ -3,6 +3,7 @@ Welcome to the Golem R+D wiki!
 * [[Useful notes]]
 * [[Meetings and calls]]
 * [[Glossary]]
+* [[Q & A]]
 
 ### System elements
 
