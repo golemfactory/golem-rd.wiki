@@ -59,8 +59,8 @@ This document contains description of first Golem protocol.
 \end{abstract}
 
 
-\setlength{\columnsep}{20pt}
-\begin{multicols}{2}
+%\setlength{\columnsep}{20pt}
+%\begin{multicols}{2}
 	
 %-------------------------------------------------------------------------------
 \section{Introduction}
@@ -235,16 +235,106 @@ provider fails to calculate a subtask:
 
 %-------------------------------------------------------------------------------
 \ssection{Task create (\Requester)}
-	
+
+Creating a task involves sending a message from requestor to 
+Golem network containing information about a task to be calculated. 
+The message is broadcasted by requestor in flood fashion. 
+It is achievable by nodes which are currently active in Golem 
+network, and a node that connects the Golem network or sign 
+up to the Golem network after the message was broadcasted 
+does not learn about the message. 
+
+Requestors flood network with broadcasts of task create message.  
+Interested providers respond directly, by establishing direct 
+connection.
+
+To prevent flooding of network by task broadcasts, we require 
+requestor to register task id on Ethereum first.
+
+We assumed that information about rejection is gathered after 
+the first broadcast only.
+
+Broadcasting involves forwarding the message by intermediate 
+nodes (both providers and requestors). Task can be forwarded 
+only after checking if it is registered on Ethereum. If task was 
+seen more than X times, it should not be forwarded.
+
+Task definition data. This data alone is enough to compute task 
+in required granularity (assuming that process of task splitting 
+is deterministic). See Task Definition section above
+
+Network data. Data related to network security mechanisms and 
+communication between computational market participants.
+
+\begin{itemize}
+	\item \textit{subtask\_price} -- price of single subtask GNT, if 
+	executed in subtask\_base\_timeout
+	\item \textit{number\_of\_providers} -- we want providers to 
+	be able to estimate how many subtasks they may compute
+	\item \textit{redundancy\_ratio} -- basically defines provider’s 
+	chance of getting paid after computing a subtask, important 
+	information for provider
+	\item \textit{subtask\_base\_timeout} -- base value of subtask 
+	timeout; failed subtasks may be reassigned with increased 
+	timeout; provider may reject such assignment
+	\item \textit{golem\_estimated\_time} -- predicted subtask 
+	execution time, as sampled by requestor
+	\item \textit{requestor\_performance} -- declared benchmarked 
+	performance of requestor’s machine
+	\item \textit{task\_timestamp} -- UTC time of requestor's node
+	\item \textit{payload\_size} 
+	\item \textit{payload\_delivery\_timeout} 
+	\item \textit{deposit\_requirement}  -- 0 if deposit is not 
+	expected. N if deposit of at least N GNT is expected for 
+	the period of next X days; for details see Node requirements 
+	section above
+	\item \textit{public\_key} -- ethereum public key of requestor			
+	\item \textit{requestor\_signature} -- signature of requestor 
+	(Ethereum
+	 key)		
+\end{itemize}
 	
 %-------------------------------------------------------------------------------
 \ssection{Task commit (\Provider)}
-	
+
+It involves sending a message directly to the requester as
+a commitment to the previously broadcasted task. 
+Provider should pass verification (provider\_capabilities) 
+before connecting to requester. Otherwise it is risking 
+failing the subtask and wasting everyone’s time.
+
+	  	
+\begin{itemize}
+	\item \textit{task\_id}
+	\item \textit{declared\_performance} -- declaration of 
+	benchmarked performance of provider's machine 
+\end{itemize}
 	
 	
 %-------------------------------------------------------------------------------
 \ssection{Task commit acknowledgement (\Requester)}
-	
+
+It involves sending a message directly to the provider that
+the node (provider) has been chosen to do the task and
+allow him to start downloading payload. Message contains
+information about payload (hyperg\_url) that provider needs
+to download to compute any of the subtasks. Message also
+contains payload\_challenge\_challenge - it allows requester
+to check whether provider is able to download the whole
+payload.
+Note! If provider was not chosen by requester, requester
+ will not send provider any messages. Timeout on provider’s
+  side indicates that it’s no longer bound by commit.
+  	
+\begin{itemize}
+	\item \textit{task\_id}
+	\item \textit{payload\_challenge\_request} -- cryptographic 
+	challenge issued by requester to provider requiring provider 
+	to prove that he downloaded payload correctly
+	\item \textit{hyperg\_url} -- url of payload
+	\item \textit{payload\_hash} -- sha3 of payload; 
+	so provider can detect possible failure of storage protocol
+\end{itemize}
 	
 	
 %-------------------------------------------------------------------------------
@@ -436,6 +526,6 @@ You are welcome to add a new condition to this section.
 \end{enumerate}
 
 
-\end{multicols}
+%\end{multicols}
 
 \end{document}
