@@ -16,10 +16,21 @@ includeheadfoot]{geometry}
 
 \usepackage{multicol}
 
+\usepackage{amsmath, amsthm, amssymb}
+
 \widowpenalty10000
 \clubpenalty10000
 
 \hyphenation{}
+
+
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
 
 \newcommand{\todo}[1]{\textcolor[rgb]{1,0,1}{\ \\ TODO:}{ #1}}
 \newcommand{\Provider}{\textcolor[rgb]{0,0.8,0}{Provider}}
@@ -51,7 +62,8 @@ Golem P2P protocol specifies the mutual exchange of
 information and data between nodes in a~bipartite graph 
 (Network) where nodes are partitioned into two disjoint 
 sets called requesters and providers, respectively. 
-This document contains description of first Golem protocol. 
+This document contains description of the first Golem protocol 
+called Golem Brass P2P protocol. 
 
 \notered{To make this document clear and final we assumed 
 	several conditions (see appendix \ref{conditions}). Please read 
@@ -64,10 +76,36 @@ This document contains description of first Golem protocol.
 	
 %-------------------------------------------------------------------------------
 \section{Introduction}
-\cite{Golem_Crowdfunding_Whitepaper:2016}
 
+Golem is the first decentralised global market for computing power
+ combined with flexible tools for developers to distribute 
+ and monetise their software.
+The system enables requesters to rent out 
+cycles of other users’ machines. 
+Any user ranging from a single PC owner to a large data centre 
+can contribute resources to Golem network.
+An Ethereum-based transaction system ensures payments among 
+providers, requesters (called Golem nodes) and software developers.
+Due to security reasons, task computations in Golem nodes take place
+ inside virtual machines and is isolated from the host environment.
+  Providers are able to define the number of CPU cores, RAM capacity, 
+  and disk space they wish to share with other Golem users, and at the
+   same time the requesters are able to specify their 
+   requirements~\cite{Golem_Crowdfunding_Whitepaper:2016}.
+   
+The main assumption of Golem is operation in peer-to-peer
+network. The P2P architecture guarantees decentralisation 
+and scalability. Therefore, the Golem protocol supports peer 
+discovery and communication with a specific node. Every 
+connection is encrypted and signed to guarantee security 
+and authentication.
+In this document, we describe the first Golem protocol 
+called Golem Brass P2P protocol. 
 %-------------------------------------------------------------------------------
 \section{Assumptions}
+To define the Golem Brass P2P protocol and highlight the advantages 
+and limitations, we initially provide 
+assumptions made during the development process.
 
 \ssection{Goals}
 \begin{itemize}
@@ -78,16 +116,21 @@ This document contains description of first Golem protocol.
 
 \ssection{Node}
 \begin{itemize}
-	\item A node reveals other nodes its own, unique Ethereum address. 
-	\item Before broadcasting a new task, to prevent Sybil attacks,
-	  each node provides deposit in GNT. 
-	  It means
-	that money for the node is time-locked. Therefore, to prevent deposit 
-	sharing attack the node publishes SHA3 of its \textit{node\_id}
-	 together with the deposit.  
 	\item A node registers its own \textit{devp2p} address on Ethereum. 
-	It cuts off a possibility of Ethereum account sharing among nodes 
-	as a form of attack on deposit. 
+It cuts off a possibility of Ethereum account sharing among nodes 
+as a form of attack. 
+	\item A node reveals other nodes its own, unique Ethereum address. 
+%	\item Before broadcasting a new task, to prevent Sybil attacks,
+%	  each node provides deposit in GNT. 
+%	  It means
+%	that money for the node is time-locked. Therefore, to prevent deposit 
+%	sharing attack the node publishes SHA3 of its \textit{node\_id}
+%	 together with the deposit. 
+	\item Requester must have some GNT (not time-locked) to be able
+	 to join the network 
+	 or the node must register in an external contract. 
+	
+
 	
 \todo{Deposit amount and algorithm to estimate the amount}
 \todo{Implement deposit contract}
@@ -110,7 +153,7 @@ of requesters.
 
 \ssection{Time}
 \begin{itemize}
-	\item No protocol of time synchronization or “network determined time” 
+	\item No protocol of time synchronisation or “network determined time” 
 are used.
 	\item Node assures that it's own clock is accurate by using Network 
 Time Protocol daemon.
@@ -191,10 +234,18 @@ that there
 %-------------------------------------------------------------------------------
 \section{Task definition}
 
+Task definition is a set of parameters characterising a computation task
+ from the point of view of the task requester. 
+ Not all of those parameters are relevant for the providers, however,
+ they may be taken into account when selecting offers. For example,
+ a deadline for calculation is crucial for the requester but may be
+ even difficult to be estimated and provided by the provider
+ having a little knowledge of the broadcasted task.
+
 We define a task as a set of values and actions to 
 be done as well as 
 computational power, offered price, and estimated 
-time of calculations
+time of calculations with an overhead
 (a deadline). The computational power is provided 
 by requester in the number
 of providers necessary to execute calculations.
@@ -204,7 +255,7 @@ equal subtasks. This partitioning is done locally by requester.
 
 \begin{itemize}
 	\item \textit{task\_id} -- a unique value for a requester. 
-	A pair (\textit{requestor\_eth\_pkey}, \textit{task\_id}) is globally unique.
+	A pair (\textit{requester\_eth\_pkey}, \textit{task\_id}) is globally unique.
 	\item \textit{subtask\_amount} -- number of subtasks
 	\item \textit{provider\_capabilities} -- a description of properties 
 	that provider should satisfy to compute subtask efficiently 
@@ -234,28 +285,49 @@ provider fails to calculate a subtask:
 
 
 %-------------------------------------------------------------------------------
-\ssection{Task create (\Requester)}
+\ssection{A task becomes public (\Requester)}
 
-Creating a task involves sending a message from requestor to 
-Golem network containing information about a task to be calculated. 
-The message is broadcasted by requestor in flood fashion. 
+Creating a task involves sending a message from requester to 
+Golem network containing information
+ about the task to be calculated. 
+The message is broadcasted by requester in flood fashion. 
 It is achievable by nodes which are currently active in Golem 
 network, and a node that connects the Golem network or sign 
 up to the Golem network after the message was broadcasted 
 does not learn about the message. 
 
-Requestors flood network with broadcasts of task create message.  
+\begin{definition}
+	In general, \textit{a task} is a set of parameters 
+	$S = (W, R, R_{\mathbb{P}}, T_D, T_O, C)$, where 
+	$W$ denotes the work to be done, in particular, it specifies
+	the project, payload, urls, etc.; $R$ denotes the estimated 
+	computational resources required to complete calculations, i.e., 
+	$R = (R_{CPU}, R_{GPU}, R_{MEM}, R_{BAND})$;
+	$R_{\mathbb{P}}$ specifies minimal requirements that should 
+	be fulfilled by provider;
+	 $T_D$ is a deadline --
+	time estimated by requester required to 
+	to successfully accomplish calculations 
+	and a time overhead $T_O$; 
+	$C$ -- is a budget for 
+	the task proposed
+	by the requester; the budget 
+	is allocated and time-locked in blockchain.
+\end{definition}
+
+
+Requesters flood network with broadcasts of task create message.  
 Interested providers respond directly, by establishing direct 
 connection.
 
 To prevent flooding of network by task broadcasts, we require 
-requestor to register task id on Ethereum first.
+requester to register task id on Ethereum first.
 
 We assumed that information about rejection is gathered after 
 the first broadcast only.
 
 Broadcasting involves forwarding the message by intermediate 
-nodes (both providers and requestors). Task can be forwarded 
+nodes (both providers and requesters). Task can be forwarded 
 only after checking if it is registered on Ethereum. If task was 
 seen more than X times, it should not be forwarded.
 
@@ -277,25 +349,25 @@ communication between computational market participants.
 	\item \textit{subtask\_base\_timeout} -- base value of subtask 
 	timeout; failed subtasks may be reassigned with increased 
 	timeout; provider may reject such assignment
-	\item \textit{golem\_estimated\_time} -- predicted subtask 
-	execution time, as sampled by requestor
-	\item \textit{requestor\_performance} -- declared benchmarked 
-	performance of requestor’s machine
-	\item \textit{task\_timestamp} -- UTC time of requestor's node
+	\item \textit{Golem\_estimated\_time} -- predicted subtask 
+	execution time, as sampled by requester
+	\item \textit{requester\_performance} -- declared benchmarked 
+	performance of requester’s machine
+	\item \textit{task\_timestamp} -- UTC time of request's node
 	\item \textit{payload\_size} 
 	\item \textit{payload\_delivery\_timeout} 
 	\item \textit{deposit\_requirement}  -- 0 if deposit is not 
 	expected. N if deposit of at least N GNT is expected for 
 	the period of next X days; for details see Node requirements 
 	section above
-	\item \textit{public\_key} -- ethereum public key of requestor			
-	\item \textit{requestor\_signature} -- signature of requestor 
+	\item \textit{public\_key} -- Ethereum public key of requester			
+	\item \textit{requester\_signature} -- signature of requester 
 	(Ethereum
 	 key)		
 \end{itemize}
 	
 %-------------------------------------------------------------------------------
-\ssection{Task commit (\Provider)}
+\ssection{An offer (\Provider)}
 
 It involves sending a message directly to the requester as
 a commitment to the previously broadcasted task. 
@@ -312,7 +384,7 @@ failing the subtask and wasting everyone’s time.
 	
 	
 %-------------------------------------------------------------------------------
-\ssection{Task commit acknowledgement (\Requester)}
+\ssection{The offer acknowledgement (\Requester)}
 
 It involves sending a message directly to the provider that
 the node (provider) has been chosen to do the task and
@@ -342,8 +414,8 @@ Note! If provider was not chosen by requester, requester
 	
 If provider will not be able to download the payload in
 \textit{payload\_delivery\_timeout}, it is considered to be dropped
-by requestor. If provider manages to download,
-it should send message directly to the requestor.
+by requester. If provider manages to download,
+it should send message directly to the requester.
 Confirmation is done by calculating the sha3 for
 the payload together with the \textit{payload\_challenge\_request}.
      
@@ -385,7 +457,7 @@ to compute assigned subtask
 Provider may choose to reject subtask assignment 
 for some values of \textit{subtask\_timeout} $>>$
  \textit{subtask\_base\_timeout}. 
-In such case requestor may choose not 
+In such case requester may choose not 
 to assign more subtasks to this provider.
 \begin{itemize}
 	\item \textit{subtask\_id}
@@ -450,7 +522,7 @@ message.
 
 Requester pays for computation in batches. Strategy on how to group 
 multiple payments for subtasks into one payment should be chosen in
- a way that minimizes amount of gas to be spent. 
+ a way that minimises amount of gas to be spent. 
  When requester has received 
  the `subtask payment request', it should send to provider a message that 
  will include the `id' of Ethereum transaction that has covered payment 
