@@ -1,0 +1,24 @@
+This table describes three possible modes of collusion between two providers that are computing the same subtask. Honest - no collusion. Trade - one sells other hash of the result or the result itself. Grief - both decide on the way to generate junk. When both providers are getting paid griefing is the best strategy. When only one of providers is being paid, providers have reasons to stop trusting each other. ___This approach ignores the existence of smart contracts on Ethereum!___
+
+| honest   | trade           | grief        |                           |
+|----------|-----------------|--------------|---------------------------|
+| 2c 2u 2  | 1c 3u 1d 2      | 0c 2u 2      | **both are getting paid** |
+| 2c 2u 1h | 1c 1rc 2u 1h ** | 0c 2u 1h *** | **one is getting paid**   |
+
+Legend:
+* 1c - one computational cost
+* 1rc - one computational cost by requestor
+* 1u - one upload cost
+* 1d - one download cost
+* 1 - one reward
+* 1h - one reward for **honest** node
+* ** - one computes and tells the other wrong result; subtask is being recomputed by requestor; cunning provider gets paid
+* *** - can we make those two distrust each other? Details are below.
+
+
+|             | P1 coop's | P1 cheats |
+|-------------|-----------|-----------|
+| P2 coop's   | 0c 1u 0.5 | 1c 1u 1   |
+| P2 cheats   | 0c 1u 0   | 1c 1u 0.5 |
+
+Outcomes are the outcomes of P1. It seems that preferred strategy is to cheat. Expected outcome of cooperating strategy is zero. Real problem of this analysis: if one provider can prove that other was cheating and punish him via smart contract, whole thing collapses. Question: can we hide information that is needed for such proof?
