@@ -4,7 +4,7 @@ It's an improvement(?) over [[collusion: assignment is a toxic secret]] idea
 
 ### Summary
 
-Treat subtask itself as a toxic secret. If it leaks - punish provider. Ergo provider will never reveal it to anyone, making collusion impossible.
+Treat subtask itself as a toxic secret. If it leaks - punish provider. Ergo provider will never reveal it to anyone, making collusion impossible. Problems: thole thing relies on very hard (non-existing?) cryptography. Needs more thinking.
 
 Very general flow:
 1) parties create a set of **secret** subtasks (with known replication degree; replicated subtasks are identical copies)  
