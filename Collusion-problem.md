@@ -12,3 +12,4 @@ How this problem can't be solved:
 Proposed solutions:
 * [[collusion: assignment is a toxic secret]]
 * [[collusion: subtask definition is a toxic secret]]
+* [[collusion: game-theoretical solution without-smart-contract]]
