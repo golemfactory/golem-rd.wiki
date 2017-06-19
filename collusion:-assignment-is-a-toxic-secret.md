@@ -1,4 +1,4 @@
-_This is a idea of a solution for the [[Collusion problem]]._
+_This is an idea of a solution for the [[Collusion problem]]._
 
 ### Summary
 
