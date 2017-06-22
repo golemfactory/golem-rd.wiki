@@ -6,7 +6,6 @@ Domain of the problem:
 
 How this problem can't be solved:
 * controlling communication channels (counterexample: patched version with IRC channel)
-* TrueBit-style - since we want both to compute and present results
 * ...
 
 Proposed solutions:
