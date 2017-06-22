@@ -11,7 +11,7 @@ Ideal solution to this problem is a protocol which allows to atomically swap res
 ### Local replication
 Requestor can do computation himself and compare a hash of output of his computation to hash of output of provider’s computation. To make this efficient, requestor should do it just for 1 of n subtasks. This means that cheating provider will have 1/n chance of getting caught. Is cheating worth it? Chance is low, but since Golem market is likely to be oligopsony (“few buyers”), being blacklisted by a requestor might be a huge deal. Unless it’s cheap to [create new identity](https://en.wikipedia.org/wiki/Sybil_attack).
 
-Here is a protocol build around combination of local verification and lottery - [[]]. 
+Here is a protocol build around combination of [local verification and lottery](https://github.com/imapp-pl/golem_rd/blob/wip/lottery_driven/Lottery-driven-verification.md)
 
 Verification being done by requestor’s machine puts hardware boundaries on tasks that can be checked by requestor and also limits amount of subtasks requestor can check, leading to situation where probability of task being verified is inversely proportional to speed-up that requestor gets by using Golem. Which is a severe limitation.
 
@@ -41,5 +41,5 @@ What happens if requestor is also some of the providers? Can he exploit this fac
  
 How can this protocol fail? One mode - two providers compute same subtask but publish different hashes. What has gone wrong? There are three possibilities: software failure, hardware failure, collusion. Faulty software (i.e. non-deterministic despite efforts to make computational environment fully deterministic) is detectable by elevated failure rates for particular application. Faulty hardware is a problem of provider - he should just fix it or it will not get paid. Same goes for attempts to skip computation and return junk instead of results. There is one more way.
 
-#### [[Collusion problem]](https://github.com/imapp-pl/golem_rd/wiki/Collusion-problem)
+#### [[Collusion problem]]
 Two providers may want to collude. They can exchange information about inputs they are getting and if it will turn out that they are computing same subtask to choose to skip computation and return identical junk. This problem might be serious.
