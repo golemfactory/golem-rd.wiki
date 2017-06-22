@@ -1,15 +1,15 @@
 ### General
 
-hash - output of cryptographic hash function
-preimage - input that corresponds to particular hash
-requestor - Golem node that buys computation
-provider - Golem node that sells computation
-task - large computational job, defined and announced by requestor
-subtask - piece of a task
-input - blinded subtask; single subtask can correspond to one or more inputs 
-output - result of processing of an input by provider
-result - computed subtask
-race - see [this](https://github.com/imapp-pl/golem_rd/wiki/Work-amount-measurement-by-fair-sampling-ex-ante)
+hash - output of cryptographic hash function  
+preimage - input that corresponds to particular hash  
+requestor - Golem node that buys computation  
+provider - Golem node that sells computation  
+task - large computational job, defined and announced by requestor  
+subtask - piece of a task  
+input - blinded subtask; single subtask can correspond to one or more inputs   
+output - result of processing of an input by provider  
+result - computed subtask  
+race - see [this](https://github.com/imapp-pl/golem_rd/wiki/Work-amount-measurement-by-fair-sampling-ex-ante)  
 
 ### Benign failures
 Hardware failures that causes unresponsiveness, eg. hard drive failures, CPU overheat. 
