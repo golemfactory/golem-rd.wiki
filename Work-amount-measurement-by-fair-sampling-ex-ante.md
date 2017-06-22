@@ -1,6 +1,6 @@
 *For price negotiation (per-hour) see [[Transaction system]]*
 
-This page talks about proposed mechanism of measuring real amount of work needed to execute subtask ex-ante. It also includes a mechanism to economically stimulate fast task competition. It assumes that price per hour is already defined. 
+This page talks about proposed mechanism of measuring real amount of work needed to execute subtask ex-ante. It also includes a mechanism to economically stimulate fast task competition. It assumes that price per hour is already defined. **Please note that this approach to measurement is broken - "reverse tragedy of commons" argument is flawed, sampling does not improve things**
 
 # Motivation
 *A priori* estimation of amount of work per subtask by requestor is very imprecise and introduces incentive to cheat by lowering estimate. Other problem is - it is very hard to choose subtask timeouts a-priori. 
