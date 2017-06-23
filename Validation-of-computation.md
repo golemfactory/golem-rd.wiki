@@ -1,3 +1,5 @@
+*See also [[Verification]]*
+
 Validation of computation is tricky since it involves cheating, software failures and possible nondeterminism. Provider may want to cheat by providing junk and requestor may want to cheat by not paying or paying way lower than agreed. When provider and requestor exchange work for money, there is a problem of who delivers what first. If provider will do computation and give requestor output first, he risks being cheated by requestor who will choose to not pay. Conversely, if requestor pays first, provider may choose to cheat and skip the computation. 
 
 ## Validation after result delivery
