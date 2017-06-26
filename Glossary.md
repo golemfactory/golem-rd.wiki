@@ -10,6 +10,7 @@ input - blinded subtask; single subtask can correspond to one or more inputs
 output - result of processing of an input by provider  
 result - computed subtask  
 race - see [this](https://github.com/imapp-pl/golem_rd/wiki/Work-amount-measurement-by-fair-sampling-ex-ante)  
+griefing - behavior that is not profitable (inside the system) which generates losses for other participants  
 
 ### Benign failures
 Hardware failures that causes unresponsiveness, eg. hard drive failures, CPU overheat. 
