@@ -1,12 +1,12 @@
 *See also [[Verification]]*
 
-Validation of computation is tricky since it involves cheating, software failures and possible nondeterminism. Provider may want to cheat by providing junk and requestor may want to cheat by not paying or paying way lower than agreed. When provider and requestor exchange work for money, there is a problem of who delivers what first. If provider will do computation and give requestor output first, he risks being cheated by requestor who will choose to not pay. Conversely, if requestor pays first, provider may choose to cheat and skip the computation. 
+Verification of computation is tricky since it involves cheating, software failures and possible nondeterminism. Provider may want to cheat by providing junk and requestor may want to cheat by not paying or paying way lower than agreed. When provider and requestor exchange work for money, there is a problem of who delivers what first. If provider will do computation and give requestor output first, he risks being cheated by requestor who will choose to not pay. Conversely, if requestor pays first, provider may choose to cheat and skip the computation. 
 
-## Validation after result delivery
+## Verification after result delivery
 
 If requestor has plaintext of output, it can check it in multiple ways. This check might itself be non-trivial, but at least it is doable. Possible ways include sampling (e.g. computing few pixels in rendered scene), full local replication, correctness check (it is easy to check graph coloring but it is hard to find graph coloring), etc. Problem is - requestor may just choose not to pay since he already has the result. Up-front payment is also a possibility, but in such situation requestor has no guarantee that he will get any result at all.
 
-## Validation before result delivery
+## Verification before result delivery
 
 Ideal solution to this problem is a protocol which allows to atomically swap results of computation for payment. Let’s assume that we have such protocol ([[Atomic swap]]). Now, we’ve established that results of computation can’t be revealed before the swap. How can validation be done in such situation?
 
