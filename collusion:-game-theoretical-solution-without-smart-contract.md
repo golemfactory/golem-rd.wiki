@@ -1,8 +1,8 @@
 _This is an idea of a solution for the [[Collusion problem]]._
 
-This table describes three possible modes of collusion between two providers that are computing the same subtask. Honest - no collusion. Trade - one sells other hash of the result or the result itself. Grief - both decide on the way to generate junk. When both providers are getting paid griefing is the best strategy. When only one of providers is being paid, providers have reasons to stop trusting each other. ___This approach ignores the existence of smart contracts on Ethereum!___
+This table describes three possible modes of collusion between two providers that are computing the same subtask. Honest - no collusion. Trade - one sells other hash of the result or the result itself. Junk - both decide to generate identical junk. When both providers are getting paid junk generation is the best strategy. When only one of providers is being paid, providers have reasons to stop trusting each other. ___This approach ignores the existence of smart contracts on Ethereum!___
 
-| honest   | trade           | grief        |                           |
+| honest   | trade           | junk         |                           |
 |----------|-----------------|--------------|---------------------------|
 | 2c 2u 2  | 1c 3u 1d 2      | 0c 2u 2      | **both are getting paid** |
 | 2c 2u 1h | 1c 1rc 2u 1h ** | 0c 2u 1h *** | **one is getting paid**   |
