@@ -1,6 +1,6 @@
 Deterministic computations are very convenient.
 * we can do verification by replication  
-  *  we don't have to write custom fuzzy metric per application  
+  *  we don't have to write custom metric per application  
 * we can [verify-before-swap](https://github.com/imapp-pl/golem_rd/wiki/Verification-of-computation#verification-before-result-delivery) results of computation which greatly reduces amount of needed trust between parties  
 
 Ways to make non-deterministic computations deterministic (_this list is very speculative_)
@@ -13,4 +13,5 @@ Ways to make non-deterministic computations deterministic (_this list is very sp
 Sources of non-determinism that are probably harder to remove. Application that use those might be hyper-optimized or/and buggy  
 * threads interleaving  
   * allow application to use only one core (expensive, but still scales)  
+  * Comment: Even if multithreaded program is executed using only one core, and you do things listed above, you cannot guarantee that threads run in the same order every time; it may depend on IO operations response time which are non-deterministic
 * use of uninitialized memory. Although [kernel zeroes memory](https://stackoverflow.com/questions/6004816/kernel-zeroes-memory) as security measure, it does not really help because you can't really know if you will receive a new zero'ed page or the old page you've been already using. Which amounts to one bit of entropy.
