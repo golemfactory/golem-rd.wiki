@@ -13,4 +13,4 @@ Ways to make non-deterministic computations deterministic (_this list is very sp
 Sources of non-determinism that are probably harder to remove. Application that use those might be hyper-optimized or/and buggy  
 * threads interleaving  
   * allow application to use only one core (expensive, but still scales)  
-* use of uninitialized memory (although [kernel zeroes memory](https://stackoverflow.com/questions/6004816/kernel-zeroes-memory) as security measure)  
+* use of uninitialized memory. Although [kernel zeroes memory](https://stackoverflow.com/questions/6004816/kernel-zeroes-memory) as security measure, it does not really help because you can't really know if you will receive a new zero'ed page or the old page you've been already using. Which amounts to one bit of entropy.
