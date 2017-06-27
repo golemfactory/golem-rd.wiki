@@ -14,4 +14,4 @@ Sources of non-determinism that are probably harder to remove. Application that 
 * threads interleaving  
   * allow application to use only one core (expensive, but still scales)  
   * Comment: Even if multithreaded program is executed using only one core, and you do things listed above, you cannot guarantee that threads run in the same order every time; it may depend on IO operations response time which are non-deterministic
-* use of uninitialized memory. Although [kernel zeroes memory](https://stackoverflow.com/questions/6004816/kernel-zeroes-memory) as security measure, it does not really help because you can't really know if you will receive a new zero'ed page or the old page you've been already using. Which amounts to one bit of entropy.
+* use of uninitialized memory. Although [kernel zeroes memory](https://stackoverflow.com/questions/6004816/kernel-zeroes-memory) as security measure, it does not really help because you can't really know if you will receive a new zero'ed page or the old page you've been already using. Which amounts to one bit of entropy. Other possible source of entropy is reordering of reused, non-zeroed pages.
