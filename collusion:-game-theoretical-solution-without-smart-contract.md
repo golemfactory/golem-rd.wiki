@@ -23,4 +23,8 @@ Legend:
 | P2 coop's   | 0c 1u 0.5 | 1c 1u 1   |
 | P2 cheats   | 0c 1u 0   | 1c 1u 0.5 |
 
-Outcomes are the outcomes of P1. It seems that preferred strategy is to cheat. Expected outcome of cooperating strategy is zero. Real problem of this analysis: if one provider can prove that other was cheating and punish him via smart contract, whole thing collapses. Question: can we hide information that is needed for such proof?
+Outcomes are the outcomes of P1. It seems that preferred strategy is to cheat (at least [it is the Nash Equilibrium](https://docs.google.com/spreadsheets/d/18A8upLsWgQKpMA156i6ofEkn-KIhWXY-U3p-8pcv9OE/edit?usp=sharing) for available strategies). Expected outcome of cooperating strategy is zero. 
+
+Problems:
+* if one provider can prove that other was cheating and punish him via smart contract, whole thing collapses. Is it possible?
+* Game theoretical proof is just that. It does not guarantee that such behavior will not happen. It just makes it unprofitable.
