@@ -23,7 +23,7 @@ Legend:
 | P2 coop's   | 0c 1u 0.5 | 1c 1u 1   |
 | P2 cheats   | 0c 1u 0   | 1c 1u 0.5 |
 
-Outcomes are the outcomes of P1. It seems that preferred strategy is to cheat (at least [it is the Nash Equilibrium](https://docs.google.com/spreadsheets/d/18A8upLsWgQKpMA156i6ofEkn-KIhWXY-U3p-8pcv9OE/edit?usp=sharing) for available strategies). Expected outcome of cooperating strategy is zero. 
+Outcomes are the outcomes of P1. It seems that cheating is in Nash equilibrium. Expected outcome of cooperating strategy is zero. See [computations](https://docs.google.com/spreadsheets/d/18A8upLsWgQKpMA156i6ofEkn-KIhWXY-U3p-8pcv9OE/edit?usp=sharing).
 
 Problems:
 * if one provider can prove that other was cheating and punish him via smart contract, whole thing collapses. Is it possible?
