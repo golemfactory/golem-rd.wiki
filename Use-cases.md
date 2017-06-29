@@ -8,7 +8,7 @@
 * Blockchain
     - [[Ethereum mining]]
 * Machine learning
-    - [[Tensorflow vs PyTorch]]
+    - [[Frameworks: Tensorflow vs PyTorch]]
     - [[PaddlePaddle]]
     - [[Federate learning]]
 * [[Microservices]]
