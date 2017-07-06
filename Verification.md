@@ -5,6 +5,7 @@ Currently subtasks are verified by called after subtask results is send back to 
 Tasks are verified after receiving last subtask results (after task returns True with `finished_computation` method). For rendering tasks there are currently no full task verification methods implemented. 
 
 # Task classification
+Computations can be deterministic or non-deterministic. Apart from that we can divide them in following groups:
 
 1. Easily verificable PoW-like tasks
 2. You can verify results by running some time-consuming, but order of magnitude less difficult computation. 
@@ -16,6 +17,23 @@ The last type of tasks are not typical Golem tasks and should be run only with n
 Number 3 can be solved with redundant verification. 
 
 Number 2 can be solved by running verification method on user machine. It can be also partially combined with method 3. For example subtasks send to different nodes may partially overlap. Overlapping part will be compared. 
+
+# Verification in LuxRender
+
+The process of rendering in Luxrender is non-deterministic. 
+To validate the results, one have to calculate a metric against a reference image (for example rendered by requestor). No matter which metric we use, there will always be some mismatch because of non-determinism.
+To overcome this issue it is required to have 2 sample images and a value of metric between them. 
+Next, we can formulate a self-adjustable validation mechanism:
+
+
+    if Metric(sample1, providers_results) > relaxation_coeff * Metric(sample1, sample2)
+
+       validation success
+
+    else 
+
+       validation false
+
 
 
 # Verification in Blender
