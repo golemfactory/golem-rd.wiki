@@ -83,7 +83,13 @@ Trust levels = [-1, 1], where -1 means full distrust and 1 full trust, or [0, 1]
 How to translate good and bad behaviours into trust?
 
 One stupid idea: `T = min(max((a * p - b * n) / max(p + n, m), 1), 0)`
-where `p` - positively computed tasks, `n` - wrongly computed tasks, `m` - max number of tasks, eg. 50 or 100, `a` - computed tasks importance parameter (eg. 1), `b` - wrongly computed tasks parameters (eg. 1.2). `a` should be greater than `b`.
+where: 
+* `p` - positively computed tasks, 
+* `n` - wrongly computed tasks, 
+* `m` - max number of tasks, eg. 50 or 100, 
+* `a` - computed tasks importance parameter (eg. 1), 
+* `b` - wrongly computed tasks parameters (eg. 1.2). `a` should be greater than `b`.
+
 If we want to diverse types of wrongly computed tasks we may use `b1 * q1 + b2 * q2 + ...` insted of `b * q` where `q1` equals to number of computation with reported error and `q2` equals to number of computation with wrong result. Obviously `b2` should be greater than `b1`. 
 
 Better idea - time dependant trust with cooling down: `delta T = (a * p (1 - T) - b * n * T) * T - sigma * T^2`
