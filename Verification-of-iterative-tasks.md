@@ -135,8 +135,8 @@ Where `eps` is some small random number different for every step.
 	
 Hashes can be then very different, because of chaotic behavior of `B`, so we can't see the regularity of results, because the `f`, which decides which states to save, will, with high probability, choose a distinct (in a sense of index modulo cyclic buffer length) set.
 	
-Defense from refutation #1:  
-[Here](http://link to the cyclic_buffer.md)
+Refutation #1 defense :  
+[Here](https://github.com/imapp-pl/golem_rd/wiki/Cyclic-buffer-problem)
 	
 Problem #2:  
 Let's suppose that we have found an algorithm which allows us to see the (possible) repetitions of states.  
