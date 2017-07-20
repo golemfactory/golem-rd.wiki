@@ -10,9 +10,6 @@ Ways to make non-deterministic computations deterministic (_this list is very sp
   * countermeasure: make sure that architecture is the same; processor family is the same etc  
   * countermeasure: use GPUs of the same type in single task  
 
-About floating point (for gamedev):
-[Is it possible to make floating point calculations completely deterministic?](https://gafferongames.com/post/floating_point_determinism/)
-For scientist - [What Every Computer Scientist Should Know About Floating-Point Arithmetic](http://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html)
 
 Sources of non-determinism that are probably harder to remove. Application that use those might be hyper-optimized or/and buggy  
 * threads interleaving  
@@ -20,3 +17,14 @@ Sources of non-determinism that are probably harder to remove. Application that 
   * Comment: Even if multithreaded program is executed using only one core, and you do things listed above, you cannot guarantee that threads run in the same order every time; it may depend on IO operations response time which are non-deterministic
 * use of uninitialized memory. Although [kernel zeroes memory](https://stackoverflow.com/questions/6004816/kernel-zeroes-memory) as security measure, it does not really help because you can't really know if you will receive a new zero'ed page or the old page you've been already using. Which amounts to one bit of entropy. Other possible source of entropy is reordering of reused, non-zeroed pages.
 
+
+**About floating point:**
+
+Excellent summary from gamedev industry - [Is it possible to make floating point calculations completely deterministic?](https://gafferongames.com/post/floating_point_determinism/)
+
+From BOINC:
+
+https://boinc.berkeley.edu/trac/wiki/HomogeneousRedundancy
+https://boinc.berkeley.edu/trac/wiki/ValidationIntro
+
+For scientist's who really wants to dig into- [What Every Computer Scientist Should Know About Floating-Point Arithmetic](http://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html)
