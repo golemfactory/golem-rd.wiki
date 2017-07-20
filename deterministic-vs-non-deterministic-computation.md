@@ -18,7 +18,7 @@ Sources of non-determinism that are probably harder to remove. Application that 
 * use of uninitialized memory. Although [kernel zeroes memory](https://stackoverflow.com/questions/6004816/kernel-zeroes-memory) as security measure, it does not really help because you can't really know if you will receive a new zero'ed page or the old page you've been already using. Which amounts to one bit of entropy. Other possible source of entropy is reordering of reused, non-zeroed pages.
 
 
-**About floating point:**
+**More about floating point non determinism:**
 
 Excellent summary from gamedev industry - [Is it possible to make floating point calculations completely deterministic?](https://gafferongames.com/post/floating_point_determinism/)
 
