@@ -12,6 +12,7 @@ Ways to make non-deterministic computations deterministic (_this list is very sp
 
 About floating point (for gamedev):
 [Is it possible to make floating point calculations completely deterministic?](https://gafferongames.com/post/floating_point_determinism/)
+For scientist - [What Every Computer Scientist Should Know About Floating-Point Arithmetic](http://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html)
 
 Sources of non-determinism that are probably harder to remove. Application that use those might be hyper-optimized or/and buggy  
 * threads interleaving  
