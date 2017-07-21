@@ -22,9 +22,30 @@ So, we would like to make either:
  * `B` a little less chaotic - if that's the case, then the hashes of `x` and `x + eps` are very similar. `P` has to add a quite large `eps` to change hash value - if he doesn't do that, then, since the decision whenever save or not save the state is based only on the state, `f(B(..))` will tell him to save at the exactly same positions in the buffer every cycle, and that will allow `R` to see the dishonesty.
  If `P` does do that - if he adds large-enough `eps` - then the difference between `F(x)` and `F(x + eps)` is large enough to be spotted by us.
 
-## Implementation of less-chaotic `B`.
+## Implementation of less-chaotic `f(B(...))`.
 
-**TODO** I currently focused only on the small number of use cases (namely: rendering and statistical models parametrized by a collection of real numbers) - in general, in the method is customizable, but the work of customization must be done case-by-case.
+For simplicity, let's suppose that we are working with original black-box idea (without cosidering extended ideas).
 
-The scheme works as follows:
-(number of pictures):
+The scheme works as follows:  
+
+ 1. `P` computes next state `State_t` using full-precision float arithmetic and creates `State'_t` which is the projection of `State_t` into the realm of lower-precision representation (so, for example, if `State_t` was originally in floats, then `State'_t` is in integers). 
+ 2. Then, he feeds hashes of both representations into `B`.
+ 3. `B` randomly chooses either of them and computes output based on that hash only. 
+ 4. Then everything goes as in the algorithm described previously, except that when `P` is asked to save state, he saves both representations.
+
+So, let's suppose we are dishonest `P` that wants to attack the scheme by computing cyclic buffer. As we have said previously, he cannot just feed the buffer into `B`, because then `f` will output `true` every iteration in the same moment, so `R` will see the periodicity. Instead, he adds some small random `eps` to each step state.  
+But, he can't add the noise only to full-precision states, because `f` makes decision based on them only in half of the all cases. It means that `P` has to add noise to `State'_t` representations as well.   
+But, since they are much less granular, the noise added has to be much greater (in our case - the minimal `eps` `P` would be able to add is `1`.)  
+So suppose `P` adds that, `f` is then making decisions at random, so `R` is not able to spot the periodicity of solutions.  
+But, at the same time, when `R` is checking solutions, `round(F(State_t + eps))` is different than `State'_t + eps`, because the `eps` in the less-precise state is large - so the cyclic buffer assumption does not hold anymore.
+
+The `int` and `float` here are used just for the sake of exaple, in the real setting there could be more than 2 - `m` - levels of granularity and output of `B` would be chosen at random, according to some distribution, from these `m` levels.
+
+## Notes
+
+The problem with using lower-precision states is that they will be very similar (identical) to each other when `F` converges - that's why we need also the full-precision states to make the decision.
+
+## TODO
+Currently, I'm focused only on the small number of use cases - namely: statistical models parametrized by a collection of real numbers. Only there I am able to do the "rounding" right.
+But, in the general case, I would like to use some hash funciton with a "threshold" parameter, which would assign the same hash when values differ by at most "threshold" (presumably with some probability).
+Then, it would be possible to use this idea in general setting.
