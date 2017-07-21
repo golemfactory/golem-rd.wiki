@@ -43,3 +43,10 @@ User should be able to choose among different verification methods, depending on
 * Simple verification - check only format, size, name of the final picture and some log files format. _Partially implemented (logs needed)._
 * Advance singular verification - choose random smaller part of a subtask and render this part on requester machine. Compare received results with [PSNR](https://en.wikipedia.org/wiki/Peak_signal-to-noise_ratio) or similiar metric. User may choose whether this operation should be done for every subtask, for the first subtask received from a specific node or for a random subtasks (with specific probability). _Partially implemented (boundary conditions for different renderes and renderers settings must be tested)_.
 * Advance verification - send the same subtask to two or more computing nodes and compare received results with PSNR or similiar metric. _Not implemented._ 
+
+# Verification in sequential/machine learning tasks
+
+There is a quite class of tasks, where computation consists of many small steps run sequentially. In fact, we can model every program as sequential task, involving executing code instructions sequentially.  
+We are now focusing on a subclass of sequential tasks, in which there is a possibility of *dumping the program state* and then restoring it for computation later on (so, for example, it is possible in case of machine learning algorithms, because the state is usually explicitly represented as some collection of matrices and seeds for rand() functions, and is quite hard in case of webserver, where state is implicitly represented as incoming connections, data stored in databases and so on).
+
+The ideas for verification of such type of tasks are described [here](https://github.com/imapp-pl/golem_rd/wiki/Verification-of-iterative-tasks).
