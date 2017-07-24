@@ -133,25 +133,37 @@ preloaded libraries before falling back to the real ones.
 This approach can override only the dynamically linked symbols, so is not
 suitable for statically-linked applications or those that use direct syscalls.
 
-An example of such hack is presented in folder `ld_preload` (TODO)
+An example of such hack is presented in folder `ld_preload`.
 ### `ptrace`
 Since a large part of non-determinism originates from the system calls, a good
 approach is to hack the syscalls themselves. This can be done with help of ptrace.
 
-An example of using `ptrace` for mocking randomness is described later.
+An example of using `ptrace` for mocking randomness is described later. The
+project was called `randmockery`.
 
 It should be noted that not all system calls can be mocked using this method.
 Some of the system calls are implemented using vDSO. This mean they don't trigger
 processor mode switch and `ptrace` won't notify about them.
 
 ### Injecting shared libraries to child processes
-TODO `dlopen`/`libloading`
+
+In the `ptrace` solution there's always a supervisor process. The author doesn't
+believe that рlaying with environmental variables will be a clean solution in
+case, so another, fairly easy solution has been discovered. It's called `dlopen`.
+
+In C program it's a mechanism for runtime loading of shared objects (`.so`).
+There's a cross-platform wrapper for Rust called `libloading` which provides
+the same functionaly.
+
+It was implemented in `randmockery` as a proof-of-concept but it's currently
+commented out since no hooks to the interface have been added yet.
+
 ## Proof of concept for mocking randomness
 
 @marmistrz wrote a program, `randmockery` which proves that we can use `ptrace`
 to mock randomness provided by system calls. It's open source and available
 on [GitHub](https://github.com/marmistrz/randmockery). Known issues are
-mentioned in the issue tracker.
+described in the issue tracker.
 
 ## Other notes
 
