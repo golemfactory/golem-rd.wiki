@@ -171,6 +171,10 @@ to mock randomness provided by system calls. It's open source and available
 on [GitHub](https://github.com/marmistrz/randmockery). Known issues are
 described in the issue tracker.
 
+## Conclusions
+
+... to be discussed
+
 ## Other notes
 
 **More about floating point non determinism:**
