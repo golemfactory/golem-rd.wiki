@@ -114,10 +114,20 @@ Some arithmetic operations, which invoke UB, will behave differently on differen
 architectures. For example `INT_MIN / -1` will cause a `SIGFPE` on x86 but will
 yield a value on ARM.
 
-### ... TODO
+### Notes on UB
 
 On the other hand, the macro `offsetof` defined in ANSI C often invokes undefined
 behavior itself without any bad side effects.
+
+### Randomness-based security features
+#### ASLR
+The Linux kernel uses ASLR - Address Space Layout Randomization. This technique
+was intoduced in Linux 2.6.12 (June 2005). It's main usage is prevention of
+buffer overrun attacks since it deprives the attacker of exact knowledge, where
+the attacked part of the program is located in the memory.
+
+This means that a program may use the the memory address of stack, heap and
+libraries as a source of entropy.
 
 ## Methods of enforcing determinism
 
@@ -147,16 +157,12 @@ processor mode switch and `ptrace` won't notify about them.
 
 ### Injecting shared libraries to child processes
 
-In the `ptrace` solution there's always a supervisor process. The author doesn't
-believe that рlaying with environmental variables will be a clean solution in
-case, so another, fairly easy solution has been discovered. It's called `dlopen`.
+We believed that loading a shared library with `dlopen` will have a similar
+effect as the `LD_PRELOAD` hack, but unfortunately, this is not the case.
 
-In C program it's a mechanism for runtime loading of shared objects (`.so`).
-There's a cross-platform wrapper for Rust called `libloading` which provides
-the same functionaly.
-
-It was implemented in `randmockery` as a proof-of-concept but it's currently
-commented out since no hooks to the interface have been added yet.
+The methods of using `dlopen` to inject libraries to a child process could be
+further explored but a much easier option was to modify the child's environment
+(in C `execve` could be used, in Rust we used `std::process::Command::env`)
 
 ## Proof of concept for mocking randomness
 
