@@ -114,10 +114,14 @@ Some arithmetic operations, which invoke UB, will behave differently on differen
 architectures. For example `INT_MIN / -1` will cause a `SIGFPE` on x86 but will
 yield a value on ARM.
 
-### Notes on UB
+#### Notes on UB
 
 On the other hand, the macro `offsetof` defined in ANSI C often invokes undefined
 behavior itself without any bad side effects.
+
+### Reading a register
+
+While reading a uninitialized memory is outright UB, reading a register is not. Ofter reading a register will give different results in subsequent runs (but maybe it's thanks to ASLR?)
 
 ### Randomness-based security features
 #### ASLR
@@ -174,16 +178,3 @@ described in the issue tracker.
 ## Conclusions
 
 ... to be discussed
-
-## Other notes
-
-**More about floating point non determinism:**
-
-Excellent summary from gamedev industry - [Is it possible to make floating point calculations completely deterministic?](https://gafferongames.com/post/floating_point_determinism/)
-
-From BOINC:
-
-https://boinc.berkeley.edu/trac/wiki/HomogeneousRedundancy
-https://boinc.berkeley.edu/trac/wiki/ValidationIntro
-
-For scientist's who really wants to dig into- [What Every Computer Scientist Should Know About Floating-Point Arithmetic](http://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html)
