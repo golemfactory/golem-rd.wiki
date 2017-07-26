@@ -133,6 +133,17 @@ the attacked part of the program is located in the memory.
 This means that a program may use the the memory address of stack, heap and
 libraries as a source of entropy.
 
+### Floating point computation
+
+Excellent summary from gamedev industry - [Is it possible to make floating point calculations completely deterministic?](https://gafferongames.com/post/floating_point_determinism/)
+
+From BOINC:
+
+https://boinc.berkeley.edu/trac/wiki/HomogeneousRedundancy
+https://boinc.berkeley.edu/trac/wiki/ValidationIntro
+
+For scientist's who really wants to dig into- [What Every Computer Scientist Should Know About Floating-Point Arithmetic](http://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html)
+
 ## Methods of enforcing determinism
 
 ### The `LD_PRELOAD` trick
