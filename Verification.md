@@ -46,7 +46,7 @@ User should be able to choose among different verification methods, depending on
 
 # Verification in sequential/machine learning tasks
 
-There is a quite class of tasks, where computation consists of many small steps run sequentially. In fact, we can model every program as sequential task, involving executing code instructions sequentially.  
+There is a quite large class of tasks, where computation consists of many small steps run sequentially. In fact, we can model every program as sequential task, involving executing code instructions sequentially.  
 We are now focusing on a subclass of sequential tasks, in which there is a possibility of *dumping the program state* and then restoring it for computation later on (so, for example, it is possible in case of machine learning algorithms, because the state is usually explicitly represented as some collection of matrices and seeds for rand() functions, and is quite hard in case of webserver, where state is implicitly represented as incoming connections, data stored in databases and so on).
 
 The ideas for verification of such type of tasks are described [here](https://github.com/imapp-pl/golem_rd/wiki/Verification-of-iterative-tasks).
