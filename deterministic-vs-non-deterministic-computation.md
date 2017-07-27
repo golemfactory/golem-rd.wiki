@@ -1,3 +1,5 @@
+[investigation and tools developed by @marmistrz](https://github.com/imapp-pl/golem_rd/wiki/determinism)
+
 Deterministic computations are very convenient.
 * we can do verification by replication  
   *  we don't have to write custom metric per application  
