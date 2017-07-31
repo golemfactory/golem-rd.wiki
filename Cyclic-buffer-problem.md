@@ -15,7 +15,7 @@ Then, the cyclic buffer assumption that every two consecutive states (except fro
 So, if the F really wouldn't commute, then we can almost always spot the mistake in calculations (not only in that edge case of returning to the beginning of the buffer).
 `P` of course would be able to then calculate `F(State_t + eps)` but it doesn't make sense at all, because it is equivalent to just honestly calculating the sequence.
 
-However, in our use cases, `F` almost always is a very nice function (for example, in neural networks, all functions have to be differentiable - to be used with gradient descent algorithm). So, even if we assume just that it is continuous, then on a compact set it is Lipschitz-continuous, which then gives us an upper bound on the value of `| F(x + eps) - F(x) | < L * eps` for Lipschitz constant `L`.
+However, in our use cases, `F` almost always is a very nice function (for example, in neural networks, all functions have to be differentiable - to be used with gradient descent algorithm). Then, on a compact set, it is Lipschitz-continuous, which then gives us an upper bound on the value of `| F(x + eps) - F(x) | < L * eps` for Lipschitz constant `L`.
 
 So, we would like to make either:
  * `F` a little more chaotic - if that's the case, then `| F(x + eps) - F(x) |` is large, and if we are, as `R`, checking `P`s work, we can easily spot the mistake. As a verificator, we are getting `(x + eps, F(x) + eps)` and than calculating `F(x + eps)`. If `F` is a little chaotic, then the difference in results is large enough to not be attributed to floating-point numbers rounding etc.
