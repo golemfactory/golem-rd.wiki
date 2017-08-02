@@ -17,6 +17,20 @@ To build Linux release you need to:
 
 4. That's all. `install.sh` will automatically download newest release from repos
 
+---
+NOTE. For tests you can pass both `UI` and `core` packages to the `install.sh` script:
+
+```
+Usage: install.sh [<option> ...]
+
+Options:
+   -g, --golem           package with Golem
+   -u, --ui              package with UI
+   -d, --deps-only       Install only dependencies without Golem
+   -h, --help            print this message
+```
+
+
 
 ## Windows
 1. Build UI
