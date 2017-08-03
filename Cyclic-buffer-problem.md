@@ -1,7 +1,51 @@
-# Solution for cyclic buffer
+# Cyclic buffer problem
 
 As a reminder: we are dealing with situation where `P` calculates first `k` steps honestly, creating a cyclic buffer of solutions, and then just feeds that buffer over and over as the true solution. If the buffer is long enough, then there are very few places where we can spot the inconsistency in the flow: namely, in the steps where we go from `State_end_of_buffer` to `State_start_of_buffer`.
 
+There are two ideas on how to handle that problem:
+ - A: Do something to fundamentally remove the possibility of periodicity of solutions.
+ - B: Do something to spot the periodicity and then verify one "cycle" of the solution, to check for these non-valid transitions from end of buffer to the beginning.
+
+## A: Removing the periodicity
+
+While in the general setting of iterating unknown `F` over some data the problem is difficult to solve, it is possible in the special case of artificial neural networks (and in general in the broader class of iterative machine learning algorithms).
+
+The idea is to get `P` to compute different iterations over slightly modified training data.
+
+Basic idea:
+ 1. We divide the training set to `epoch_num` parts. The division and numbering is done by `R` and known to `P` beforehand. 
+ 2. We train the model in `k`-th epoch over all but `k`-th parts.
+That way, attacker `P` cannot create a buffer, because all training steps are different from each other.
+
+There are some possible problems with that scheme:
+ 1. That the number of epochs can be too large and removing `1/epochs_num` part of training set doesn't really make a difference.
+ 2. That the number of epochs is too small, and we are training the model over significantly smaller training set each epoch, reducing quality of training.
+
+We can somehow mitigate these by dividing the training set to `n` parts, where `n` doesn't have to be the number of epochs, and then for `k`-th training step choose `k`-th combination of `n-r` batches chosen from `n` making the full training set, where the numbering of combinations is known beforehand and `n` and `r` have to be chosen by `R` such that the number of combinations is big, every combination differ from every other quite significantly, yet not very much (because if it would, then the quality of training may drop).  
+Fortunately, the number of combinations grows exponentially with `r`, so this should be possible.
+
+Mathematically, this is almost equivalent to another technique: shuffling the order of batches in one epoch. If `R` gives the series of permutations of `1 ... num_of_batches` along with the task definition, the epochs are different from each other, so there is no way to create a cyclic buffer.
+
+Abandoning the notion of `epoch`, which doesn't really have any meaning now (because originally one *epoch* was one full pass over whole dataset), we can now think of the training as a series `S` of steps, one minibatch at a time, in some order, visiting the same batch multiple times.
+
+Permuting order of batches in epoch means that `S` has the property that every batch will appear exactly once every `num_of_batches` steps.  
+Choosing `n-r` batches from `n` every "epoch" means that `S` is just some series of batches with unknown order.
+
+### Granularity problem
+For this whole time I talked about the "step" of `F` as "epoch".
+However, it may be the case that in reality we want to train the model for just a couple of epochs - so we can't use the assumption that number of epochs is large.  
+Then, we have to reduce our step from "full pass over whole dataset" to something smaller. Since our basic unit of computation is training over one minibatch, and the order of samples in minibatch doesn't matter, we have call a "step" some small number of passes over a number of minibatches. This is the most granular approach we can afford, not losing this defense mechanism against cyclic buffer (ie, introducing irregularity in `S`.)
+
+### Group-less/Monoid-less assumption
+We are relying on the assumption that artificial neural networks together with the operation of training is not a group, or even a monoid - that is, the operation `F` (training for one step) is not invertible (nor it is not associative).
+
+Why it is important:
+ - If it was invertible and commutative, than attacker would just compute the cyclic buffer and then be able to revert this small difference (un-train some minibatches and train some others).
+ - If it was associative, then an attacker would basically be able to train `num_of_batches` model and then compute a sum of them dynamically (a full explanation [here](http://machinelearning.wustl.edu/mlpapers/paper_files/icml2013_izbicki13.pdf))  
+However, in the same time there would then be of course no need to use this training scheme, so this assuption is trivially met.
+
+
+## B: Spotting the periodicity
 Fortunately, we constructed `f(B(...))` in such a way, that it makes a decision whenever save a state or not taking into account only the current state(s) value(s) (it is a pseudo-random function with randomness depending only on the seed consisting of current state(s)).
 
 So, with this assumption, it is clear that our `f(B(...))` will ask to save exact same states every buffer iteration, making it easy for us to spot the periodicity.
@@ -22,9 +66,9 @@ So, we would like to make either:
  * `B` a little less chaotic - if that's the case, then the hashes of `x` and `x + eps` are very similar. `P` has to add a quite large `eps` to change hash value - if he doesn't do that, then, since the decision whenever save or not save the state is based only on the state, `f(B(..))` will tell him to save at the exactly same positions in the buffer every cycle, and that will allow `R` to see the dishonesty.
  If `P` does do that - if he adds large-enough `eps` - then the difference between `F(x)` and `F(x + eps)` is large enough to be spotted by us.
 
-## Implementation of less-chaotic `f(B(...))`.
+### Implementation of less-chaotic `f(B(...))`
 
-For simplicity, let's suppose that we are working with original black-box idea (without cosidering extended ideas).
+For simplicity, let's suppose that we are working with original black-box idea (without considering extended ideas).
 
 The scheme works as follows:  
 
@@ -39,13 +83,12 @@ But, since they are much less granular, the noise added has to be much greater (
 So suppose `P` adds that, `f` is then making decisions at random, so `R` is not able to spot the periodicity of solutions.  
 But, at the same time, when `R` is checking solutions, `round(F(State_t + eps))` is different than `State'_t + eps`, because the `eps` in the less-precise state is large - so the cyclic buffer assumption does not hold anymore.
 
-The `int` and `float` here are used just for the sake of exaple, in the real setting there could be more than 2 - `m` - levels of granularity and output of `B` would be chosen at random, according to some distribution, from these `m` levels.
+The `int` and `float` here are used just for the sake of example, in the real setting there could be more than 2 - `m` - levels of granularity and output of `B` would be chosen at random, according to some distribution, from these `m` levels.
 
-## Notes
+### Notes
 
 The problem with using lower-precision states is that they will be very similar (identical) to each other when `F` converges - that's why we need also the full-precision states to make the decision.
 
-## TODO
-Currently, I'm focused only on the small number of use cases - namely: statistical models parametrized by a collection of real numbers. Only there I am able to do the "rounding" right.
-But, in the general case, I would like to use some hash funciton with a "threshold" parameter, which would assign the same hash when values differ by at most "threshold" (presumably with some probability).
+Currently, I'm focused only on the small number of use cases - namely: statistical models parametrized by a collection of real numbers. Only there I am able to do the "rounding" described here.
+But, in the general case, I would like to use some hash function with a "threshold" parameter, which would assign the same hash when values differ by at most "threshold" (presumably with some probability).
 Then, it would be possible to use this idea in general setting.
