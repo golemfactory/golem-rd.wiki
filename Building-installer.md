@@ -3,7 +3,7 @@
 To build Linux release you need to:
 1. Build UI
    * `npm install`
-   * `npm tun compile`
+   * `npm run compile`
    * `npm run dist`
    * `cd dist`
    * `tar -zcvf linux-unpacked.tar.gz linux-unpacked`
