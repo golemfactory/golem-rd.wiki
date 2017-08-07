@@ -135,6 +135,10 @@ libraries as a source of entropy.
 
 ### Floating point computation
 
+There are multiple settings affecting how the hardware performs the floating
+point operations. Besides, there's much freedom on the side of the compiler:
+[link](https://randomascii.wordpress.com/2013/07/16/floating-point-determinism/)
+
 Excellent summary from gamedev industry - [Is it possible to make floating point calculations completely deterministic?](https://gafferongames.com/post/floating_point_determinism/)
 
 From BOINC:
