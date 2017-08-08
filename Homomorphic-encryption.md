@@ -3,5 +3,6 @@
 ## Current state of art
 20ms per logical gate per bit.  
 Implementation (library): https://tfhe.github.io/tfhe/tuto-cloud.html  
+Easy introduction: https://crypto.stanford.edu/craig/easy-fhe.pdf
 Paper: https://eprint.iacr.org/2013/340  
 Discussion: https://news.ycombinator.com/item?id=14947768  
