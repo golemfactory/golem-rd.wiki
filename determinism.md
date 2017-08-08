@@ -139,6 +139,26 @@ There are multiple settings affecting how the hardware performs the floating
 point operations. Besides, there's much freedom on the side of the compiler:
 [link](https://randomascii.wordpress.com/2013/07/16/floating-point-determinism/)
 
+A couple of highlights. On the Windows platform there's an intrinsic function
+`_mm_rcp_ps` calculating approximate reciprocals of 4 floats. And it's how
+a Microsoft employee managed to make a CPUID function out of it:
+```
+// CPUID is for wimps:
+__m128 input = { -997.0f };
+input = _mm_rcp_ps(input);
+int platform = (input.m128_u32[0] >> 8) & 0xf;
+switch (platform)
+{
+case 0x0: printf(“Intel.\n”); break;
+case 0x7: printf(“AMD Bulldozer.\n”); break;
+case 0x8: printf(“AMD K8, Bobcat, Jaguar.\n”); break;
+default: printf(“Dunno\n”); break;
+}
+```
+
+These instructions are not a part of IEEE standard but if they leak anywhere,
+all bets are done.
+
 Excellent summary from gamedev industry - [Is it possible to make floating point calculations completely deterministic?](https://gafferongames.com/post/floating_point_determinism/)
 
 From BOINC:
