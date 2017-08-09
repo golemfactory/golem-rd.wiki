@@ -22,18 +22,17 @@ Number 2 can be solved by running verification method on user machine. It can be
 
 The process of rendering in Luxrender is non-deterministic. 
 To validate the results, one have to calculate a metric against a reference image (for example rendered by requestor). No matter which metric we use, there will always be some mismatch because of non-determinism.
-To overcome this issue it is required to have 2 sample images and a value of metric between them. 
+To overcome this issue, requestor's machine renders two sample images and calculates the metric between them. 
 Next, we can formulate a self-adjustable validation mechanism:
 
+```python
 
-    if Metric(sample1, providers_results) > relaxation_coeff * Metric(sample1, sample2)
-
+    if Metric(sample1, providers_results) < relaxation_coeff * Metric(sample1, sample2)
        validation success
-
     else 
-
        validation false
 
+```
 
 
 # Verification in Blender
