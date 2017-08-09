@@ -160,6 +160,8 @@ These instructions are not a part of IEEE standard but if they leak anywhere,
 all bets are done.
 
 Excellent summary from gamedev industry - [Is it possible to make floating point calculations completely deterministic?](https://gafferongames.com/post/floating_point_determinism/)
+... which is not completely true:
+* https://stackoverflow.com/questions/15147174/is-sse-floating-point-arithmetic-reproducible
 
 From BOINC:
 
