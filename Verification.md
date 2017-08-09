@@ -20,10 +20,11 @@ Number 2 can be solved by running verification method on user machine. It can be
 
 # Verification in LuxRender
 
-The process of rendering in Luxrender is non-deterministic. 
-To validate the results, one have to calculate a metric against a reference image (for example rendered by requestor). No matter which metric we use, there will always be some mismatch because of non-determinism.
+It's difficult to verify images from Luxrender because of their non-determinism.
+To validate the results, one have to calculate a metric against a reference image. 
+No matter which metric we use, there will always be some mismatch because of non-determinism.
 To overcome this issue, requestor's machine renders two sample images and calculates the metric between them. 
-Next, we can formulate a self-adjustable validation mechanism:
+Since the result depends on image resolution and quality (sampling rate), we have to formulate a self-adjustable validation mechanism:
 
 ```python
 
