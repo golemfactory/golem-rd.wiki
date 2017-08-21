@@ -25,6 +25,8 @@ Legend:
 
 Outcomes are the outcomes of P1. It seems that cheating is in Nash equilibrium. Expected outcome of cooperating strategy is zero. See [computations](https://docs.google.com/spreadsheets/d/18A8upLsWgQKpMA156i6ofEkn-KIhWXY-U3p-8pcv9OE/edit?usp=sharing).
 
+One more note (thx to @chfast). If actual cost of computation is greater than reward, cooperation becomes prevailing strategy. This is bad since it creates new market behavior - bid below actual price and cheat next to be profitable. To combat this we may pay extra (e.g. double) for duplicated tasks (double but to only one of providers!).
+
 Problems:
-* if one provider can prove that other was cheating and punish him via smart contract, whole thing collapses. Is it possible?
+* if one provider can prove that other was cheating and punish him via smart contract, whole thing collapses. Is it possible?  
 * Game theoretical proof is just that. It does not guarantee that such behavior will not happen. It just makes it unprofitable.
