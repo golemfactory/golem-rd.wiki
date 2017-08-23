@@ -23,3 +23,7 @@ This approach places two requirements on the subtasks:
 * some of the subtasks are copies of each other  
 
 How the subtask can be a secret? Instead of dividing task in predictable pieces, do some wiggling at the borders to introduce overlapping and randomness. Some of the subtasks still need to be exact copies of each other, otherwise we can't compare binaries. Amount of randomness and number of providers should be chosen in a way that makes guessing nonprofitable.
+
+### Deadend
+
+Conspirators can actually buy and sell not whole subtasks but their components. They still get what they want - reduction in costs, but without revealing actual shape of a subtask. Basically both "assignment as toxic secret" and "subtask as a toxic secret" can be gamed in similar way. In "assignment" approach perpetrators can just hide identities to make their action indistinguishable from false flag, and in "subtask as toxic secret" external observer can't distinguish between false flag and actual trading of subset of a subtask. 
