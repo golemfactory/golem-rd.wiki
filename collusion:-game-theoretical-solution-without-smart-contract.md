@@ -28,5 +28,5 @@ Outcomes are the outcomes of P1. It seems that cheating is in Nash equilibrium. 
 One more note (thx to @chfast). If actual cost of computation is greater than reward, cooperation becomes prevailing strategy. This is bad since it creates new market behavior - bid below actual price and cooperate on black market to be profitable. To combat this we may pay extra (e.g. double) for duplicated tasks (double but to only one of providers!).
 
 Problems:
-* if one provider can prove that other was cheating and punish him via smart contract, whole thing collapses. Is it possible?  
+* What about enforcing of cooperation with smart contract? For analysis see [[collusion: game theoretical solution with smart contract]]. Short answer - no, it is not viable to enforce cooperation with smart contract here.
 * Game theoretical proof is just that. It does not guarantee that such behavior will not happen. It just makes it unprofitable.
