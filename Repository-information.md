@@ -1,3 +1,9 @@
+# General workflow
+1. Create your own branch from develop / work on it
+2. When it's ready create a PR & mark it with label "needs review" 
+3. PR can be merged if it passes tests on three CI systems and 2 people give approval
+
+
 # Github labels
 
 ## Active
