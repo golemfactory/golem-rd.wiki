@@ -174,6 +174,8 @@ Note that presented numbers serve for guidance purposes only.
 
 3. IMUNES
 
+## Reliability issues
+https://github.com/imapp-pl/golem_rd/issues/80#issuecomment-321543083
 
 ## References
 
