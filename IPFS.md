@@ -1,6 +1,6 @@
 # IPFS
 
-"The InterPlanetary File System (IPFS) is a new hypermedia distribution protocol, addressed by content and identities" [http://ipfs.io]. In Golem IPFS may be used primarily as a data transfer protocol, for sending task input data and results. 
+"The InterPlanetary File System (IPFS) is a new hypermedia distribution protocol, addressed by content and identities" [website](http://ipfs.io). In Golem IPFS may be used primarily as a data transfer protocol, for sending task input data and results. 
 
 ## Overview of task data transfer using IPFS:
 
