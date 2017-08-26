@@ -31,6 +31,7 @@
 * [[Skype]]
 * [[Streamr]]
 * [[Storj]]
+* [[Swarm]]
 * [[synereo]]
 * [[Tau-chain]]
 * [[Torrents]]
