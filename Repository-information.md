@@ -28,6 +28,7 @@
     * Monitor
     * Network
     * Optimization - stuff that will speed up things, reduce resource usage, etc. 
+    * Resources
 * OS
     * Windows
     * Linux 
