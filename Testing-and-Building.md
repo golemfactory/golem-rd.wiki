@@ -8,13 +8,13 @@ We test different sides of the application for their own goals.
 - Code Unit Tests - Checks if the components of the code work together as intended
 - Binary Integration Tests - Checks if the output binary shows the intended behaviour to the user and other binaries.
 
-Currently we run all types one after the other on each build agent.
+Currently we run unit tests `py.test` on all agents and linters `pylint` and `mypy` on circleci.
 
-I propose to split out all intergration tests to a less frequent schedule, to lower commit based build times.
-This can be done implementing the `--slow-test` mechanism.
-The build can remain the same at first, but a new status (thus merge condition) is added to github.
-Before the test runs, an ENV variable is set by asking githb API how many aprovals it has.
+We split out all integration tests to a less frequent schedule, to lower commit based build times.
+This is done implementing the `--slow-test` [mechanism](https://docs.pytest.org/en/latest/example/simple.html#control-skipping-of-tests-according-to-command-line-option).
+Before the test runs, an ENV variable is set by asking github API how many approvals it has.
 If the threshold is met `--slow-test` is triggered and on success the new status is set.
+When `--slow-test` is not triggered the build will fail reporting not enough approvals.
 
 # Building
 
@@ -27,3 +27,40 @@ A full build consists of:
 
 To reduce build times some steps only trigger when previous build succeeded.
 When a test ( like full regression ) starts taking very long we can split it out to a daily or weekly build.
+
+## Build schedule
+
+### commit
+On commit the quick and easy tests run to confirm the contributing guidelines are followed.
+Tests that kick of at this point are:
+- compile `setup.py develop` > build source artifact
+- pylint ( diff ) < build source artifact
+- pytest ( fast ) < build source artifact
+
+When the PR is approved enough times the slower tests get added:
+- pytest ( slow ) < build source artifact
+
+### nightly
+The nightly build can do a more extensive check on develop
+- build `setup.py pyinstaller` < build source artifact > build executable artifact
+- integration test < build executable artifact
+- nightly release feed < build executable artifact
+
+### Growing the suites
+When the suites grow we can move the most important integration test back to each PR
+Then the nightly build can run full regression test instead
+
+### Worker setup
+Currently there are 3 workers used:
+- Windows server 2012-R2
+- Ubuntu server 14.04
+- Mac OSX ?.?.?
+
+When adding more worker types we have to pick what is important to run where.
+To pick the proper balance we can think of:
+- Speed of running
+- Coverage of sibling OS-es
+- User base
+ - Developers
+ - Testers
+ - Prospects
