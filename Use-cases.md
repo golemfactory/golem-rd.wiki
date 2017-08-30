@@ -11,6 +11,7 @@
     - [[Frameworks: Tensorflow vs PyTorch]]
     - [[PaddlePaddle]]
     - [[Federate learning]]
+    - [Model optimization](https://github.com/imapp-pl/golem_rd/wiki/Model-optmization---hyperparameters-search)
 * [[Microservices]]
 * [[Finance]]
 * Optimization
