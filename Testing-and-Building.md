@@ -29,10 +29,11 @@ Arguments you can use are:
 
 |argument|function|options|sample|dependencies|
 |--------|--------|-------|------|------------|
-| `-x`     | stop at failure | | `pytest -x` | |
-| `--maxfail=X`     | stop at X failures | | `pytest --maxfail=3` | |
+| `-x`     | stop on failure | | `pytest -x` | |
+| `--maxfail=X`     | stop on X failures | | `pytest --maxfail=3` | |
 | `-k <Keywords>`     | run only test containing keywords | | `pytest -k "blender and not docker"` | |
 | `-n <Threads>`    | run tests multithreaded | N, auto | `pytest -n auto` | pytest-xdist |
+| `--diff`    | run tests that changed in git |  | `pytest --diff=HEAD..develop` | pytest-cagoule |
 
 # Building
 
