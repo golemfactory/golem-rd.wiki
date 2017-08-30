@@ -1,3 +1,5 @@
+_This page is a work in progress, you can send any comments to @maaktweluit on rocket or slack_
+
 # Testing
 Our test stack is there to help us keep the code clean and working.
 Is should accelarate our development and give insight no human can.
@@ -15,6 +17,22 @@ This is done implementing the `--slow-test` [mechanism](https://docs.pytest.org/
 Before the test runs, an ENV variable is set by asking github API how many approvals it has.
 If the threshold is met `--slow-test` is triggered and on success the new status is set.
 When `--slow-test` is not triggered the build will fail reporting not enough approvals.
+
+## pylint
+
+## pytest
+Pytest is running our unit tests.
+
+To run the tests use `python3 setup.py test` or `pytest`. ( TODO: difference? )
+
+Arguments you can use are:
+
+|argument|function|options|sample|dependencies|
+|--------|--------|-------|------|------------|
+| `-x`     | stop at failure | | `pytest -x` | |
+| `--maxfail=X`     | stop at X failures | | `pytest --maxfail=3` | |
+| `-k <Keywords>`     | run only test containing keywords | | `pytest -k "blender and not docker"` | |
+| `-n <Threads>`    | run tests multithreaded | N, auto | `pytest -n auto` | pytest-xdist |
 
 # Building
 
