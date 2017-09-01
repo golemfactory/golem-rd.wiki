@@ -1,4 +1,4 @@
-# Iterative task verification ideas
+# Sequential task verification ideas
 	
 ## Basic idea
 	
