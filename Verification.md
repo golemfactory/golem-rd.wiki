@@ -1,3 +1,6 @@
+# Drafts and open proposals
+* A probabilistic algorithm: https://github.com/imapp-pl/golem_rd/tree/master/lottery-distributed-verification
+
 # Basics
 
 Currently subtasks are verified by called after subtask results is send back to the requester. It may be modified in the future, when we add different verification method in which each subtask will be computed by few computing nodes and their results will be compared. 
