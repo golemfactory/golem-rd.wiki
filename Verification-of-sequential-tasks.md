@@ -158,4 +158,4 @@ Some very speculative thoughts:
  ## Other
 	
  Any feedback on the ideas presented here (eg. there is an attack which invalidates scheme) or comments on accessibility of the writing (eg. it is not understandable at some point) is very welcome. 
- Please send it to Jacek Karwowski <jacek@golem.network>.
+ Please send it to <jacek@golem.network>.
