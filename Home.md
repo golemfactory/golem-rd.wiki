@@ -19,7 +19,7 @@ Welcome to the Golem R+D wiki!
 * [[Payments]]
 * [[Resource distribution]]
 * [[Verification]]
-    - [[(non)determinism|deterministic-vs-non-deterministic-computation]]
+    - [[determinism]]
 * [[Environment]]
 * [[VM]]
 * [[RPC|Remote-Procedure-Call]]
