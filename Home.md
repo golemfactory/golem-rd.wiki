@@ -20,7 +20,7 @@ Welcome to the Golem R+D wiki!
 * [[Resource distribution]]
 * [[Verification]]
     - [[determinism]]
-    - lottery-distributed-verification directory in the repo
+    - `lottery-distributed-verification` directory in the repo
 * [[Environment]]
 * [[VM]]
 * [[RPC|Remote-Procedure-Call]]
