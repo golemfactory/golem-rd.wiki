@@ -63,3 +63,6 @@ Welcome to the Golem R+D wiki!
 
 ### Archive:
 * [[Old roadmaps]]
+
+### Off-topic (we have to need a places for offtopic notes! :) )
+* [[Funniest coins]] 
