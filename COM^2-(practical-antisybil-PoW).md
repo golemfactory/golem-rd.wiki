@@ -9,17 +9,26 @@ COM^2 assumptions:
 * sybil node is defined as a node that does no possess particular amount of CPU power (parameter)  
 * attacker possesses less than 1/5 of computational power of network (this is a parameter)  
 
+### Algorithm and notation
+![alt text](https://latex.codecogs.com/gif.latex?S_{old}) - set nodes at the beginning of current epoch  
+![alt text](https://latex.codecogs.com/gif.latex?S_{t}) - set of nodes at present time *t*  
+![alt text](https://latex.codecogs.com/gif.latex?R) - seed of crypto puzzle  
+![alt text](https://latex.codecogs.com/gif.latex?T) - target, difficulty of crypto puzzle  
+![alt text](https://latex.codecogs.com/gif.latex?\beta) - scaling factor of crypto puzzle for entrance fee  
+![alt text](https://latex.codecogs.com/gif.latex?pk) - public key  
+![alt text](https://latex.codecogs.com/gif.latex?sk) - private key  
+
 #### Entrance fee
-Node connects to committee members, delivers PoW where difficulty is equal to T/B. Committee signs this PoW for current round. B is a parameter that allow to determine how much CPU time attacker needs to spend to trigger new Round.
+Node connects to committee members, delivers PoW where difficulty is equal to ![alt text](https://latex.codecogs.com/gif.latex?T/\beta). Committee signs this PoW for current round. Value of ![alt text](https://latex.codecogs.com/gif.latex?\beta) determines how much CPU time attacker needs to spend to trigger new Round.
 
 #### Single Round Puzzle
-Committee counts arrivals of all nodes and departures of honest nodes. If |new nodes| > |old nodes| / 3 than new round is started. Committee agrees upon and broadcasts random number R. All nodes are expected to generate Hash(R, pub_key) < T within the timeout and deliver it to committee members. Committee signs, confirming that message was delivered on time and replies with signature. Nodes use this signature to proof that they are valid. Nodes that does not own such signature are considered untrusted by the algorithm.
+Committee counts arrivals of all nodes and departures of honest nodes. If ![alt text](https://latex.codecogs.com/gif.latex?|(S_{t}&space;\cup&space;S_{old})-(S_{t}&space;\cap&space;S_{old})|>=|S_{old}/3|), committee agrees upon and broadcasts random number ![alt text](https://latex.codecogs.com/gif.latex?R). All nodes are expected to generate ![alt text](https://latex.codecogs.com/gif.latex?hash(R,&space;pk,&space;nonce)&space;<&space;T) and deliver it within the timeout to committee members. Committee signs, confirming that message was delivered on time and replies with signature of proof. Nodes use this signature to proof that they are valid. Nodes that does not own such signature are considered untrusted by the algorithm.
 
 #### Deciding on new elections
 Committee as a group broadcasts signed (group signature of quorum) heartbeats. If committee membership is dwindling, c.m-s agree upon random number and publish it via broadcast, thus starting election. In a case when c.m-s can't form a quorum, external observer can publish a challenge on blockchain for c. to demonstrate ability to achieve consensus. If c. fails to do so during n blocks after challenge, than (n+1)th block hash is new R, and election is started.
 
 #### Committee election
-Network agrees on new R (see above). During election all nodes generate proofs (hash(pub_key, R)) and broadcast it. Every node evaluates incoming proofs and does not forward inferior ones. If target number of committee members is set to K, hashing function codomain is [0, 1) than scoring function is (1/k)\*(i+1) - hash(pub_key, R) for i in [0..k) such that (1/k)\*i < hash(pub_key, R) < (1/k)\*(i+1). If node observes that it's proof is best for some value of i, it publishes this proof on the blockchain. Contract accepts if new value of proof for i is better than one seen before for this round. At some block number, election is considered finished and nodes elected form a new committee. Old committee is considered disbanded.
+Network agrees on new ![alt text](https://latex.codecogs.com/gif.latex?R) (see above). During election all nodes generate proofs ![alt text](https://latex.codecogs.com/gif.latex?hash(R,&space;pk,&space;nonce)) and broadcast it. Every node evaluates incoming proofs and does not forward inferior ones. If target number of committee members is set to K, hashing function codomain is [0, 1) than scoring function is (1/k)\*(i+1) - hash(pub_key, R) for i in [0..k) such that (1/k)\*i < hash(pub_key, R) < (1/k)\*(i+1). If node observes that it's proof is best for some value of i, it publishes this proof on the blockchain. Contract accepts if new value of proof for i is better than one seen before for this round. At some block number, election is considered finished and nodes elected form a new committee. Old committee is considered disbanded.
 
 #### Committee coordination
 Committee should agree on how many nodes are in network. Some c.m-s might be controlled by attacker (=> be byzantine). Those members might try to sign sybil node's entrance fees without notifying rest of committee about new arrival, thus never triggering round puzzle and violating system properties. Since number members is known (we should make it constant) we can use Tendermint to coordinate members counting and election triggering. 
