@@ -165,7 +165,10 @@ Different nodes can have different opinion about another node and it's completel
 
 If node has its own stats about a node it uses only them. 
 
-For unknown nodes, node uses combination of its neighoburs opinion about this node and global rank collected so far. 
+For unknown nodes, node uses combination of its neighoburs opinion about this node and global rank collected so far.
+
+### Notes on possible flaws
+The whole idea, the big picture is clear, the details are not. For instance, it is unclear how exactly a node takes his own opinion into account. Another threat is that when a node is surrounded by malicious nodes, it can be convinced to drop his opinion entirely. Some parameter indicating a certainty of the node's own judgments should be introduced.
 
 ## Power Trust
 http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.106.6004&rep=rep1&type=pdf
