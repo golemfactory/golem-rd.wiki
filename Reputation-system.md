@@ -1,4 +1,4 @@
-#General description
+# General description
 ## Motivation
 
 Golem is decentralized, there's no supervising institution, so we need  a mechanism that monitors nodes behaviours in the network and broadcast information about negative and positive collaborations. Trust in P2P network was a topic of many scientific publications, but only a small part of them can be directly applied to our model. Typical solution are used in networks that have DHT and with an assumption that at the beginning there are well-known supernodes with a default high trust level. 
@@ -141,7 +141,10 @@ Additional ideas:
 ## EigenTrust 
 [Wikipedia](http://en.wikipedia.org/wiki/EigenTrust) - requires stable network with large number of nodes with good reputation at the beginning. New nodes start with distrust. Main assumptions: distributed computation of eigenvectors for trust matrix
 
-[EigenTrust++ paper)(http://www.cc.gatech.edu/~lingliu/papers/2012/XinxinFan-EigenTrust++.pdf) - EigenTrust++ is Eigen Trust modification that claims to be more attack resistant and better in sparse network model.
+[EigenTrust++ paper](http://www.cc.gatech.edu/~lingliu/papers/2012/XinxinFan-EigenTrust++.pdf) - EigenTrust++ is Eigen Trust modification that claims to be more attack resistant and better in sparse network model.
+
+### Notes on possible flaws in EigenTrust
+TODO
 
 ## Peer Trust
 [PeerTrust paper](http://www.cc.gatech.edu/projects/disl/PeerTrust/pub/xiong03peertrust.pdf) - requires pre-trust peers (set of peers with high reputation at the beginning), global rank saved in DHT
