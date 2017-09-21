@@ -146,7 +146,7 @@ Additional ideas:
 ### Possible flaws in EigenTrust
 The value of ![c_ii], i.e. how much the peer trusts itself is not determined in the paper. It is a really important assumption - with ![c_ii_zero] and two peers fully trusting the other peer the computation doesn't converge at all. 
 
-With the assumption ![c_ii_gtzero] the computation seems to always converge, even without pre-trusted peers. Sketch of the proof: we use the fact that all (complex) eigenvalues have to be ![ltz] and the equality may only appear for eigenvalue 1. This is shown using the Jordan basis (generalized eigenvectors). The absence of complex eigenvalues of modulus 1 different than 1 is shown by using the triangle inequality.
+With the assumption ![c_ii_gtzero] the computation seems to always converge, even without pre-trusted peers. Sketch of the proof: we use the fact that all (complex) eigenvalues need to have their modulus not greater than 1 and the equality may only appear for eigenvalue 1. This is shown using the Jordan basis (generalized eigenvectors). The absence of complex eigenvalues of modulus 1 different than 1 is shown by using the triangle inequality.
 
 [c_ii]: http://chart.apis.google.com/chart?cht=tx&chl=c_{ii}
 [c_ii_zero]: http://chart.apis.google.com/chart?cht=tx&chl=c_{ii}=0
