@@ -1,5 +1,8 @@
 https://arxiv.org/abs/1708.01285
 
+### Why is this any good?
+This approach allows nodes to generate PoW only when network goes though changes - which is different from other PoW approaches. In situation where nodes last long, rounds of PoW generation happen very seldom. This is a good match for Golem, after all we don't want to waste CPU time on stupid stuff.
+
 ### Overview
 COM^2 assumptions:
 * broadcasts work (since they work in both Bitcoin and Ethereum)  
@@ -37,7 +40,7 @@ If honest node detects problems it should stop taking part in process of signing
 * Q: Limits of scalability of this PoW network?
   A: Network size is limited by throughput of committee during single round puzzle. It is tunable by actual complexity of puzzle (more complicated puzzle requires larger time window which means that committee will be able to process more messages).
 * Q: How expensive is this network in terms of handling it's writes to Ethereum (gas)?
-  A: Not really. Elections are triggered only when too much of committee members goes down (or gets corrupted). Each election should cost below USD0.2 (15 * [50k](https://docs.google.com/spreadsheets/d/1n6mRqkBz3iWcOlRem_mO09GtSKEKrAsfO7Frgx18pNU/edit#gid=0) at 1GW; people who want to race others may pay extra). If we will add reimbursement for those nodes, we should add 15 GNT transfer costs (around USD0.3 at current prices).
+  A: Quite cheap actually. Elections are triggered only when too much of committee members goes down (or gets corrupted). Each election should cost below USD0.2 (15 * [50k](https://docs.google.com/spreadsheets/d/1n6mRqkBz3iWcOlRem_mO09GtSKEKrAsfO7Frgx18pNU/edit#gid=0) at 1GW; people who want to race others may pay extra). If we will add reimbursement for those nodes, we should add 15 GNT transfer costs (around USD0.3 at current prices).
 
 ### Notes on paper
 * Math proofs in paper are complicated. There is a lot of free variables. At least one variable was not defined.
