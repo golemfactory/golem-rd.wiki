@@ -143,8 +143,14 @@ Additional ideas:
 
 [EigenTrust++ paper](http://www.cc.gatech.edu/~lingliu/papers/2012/XinxinFan-EigenTrust++.pdf) - EigenTrust++ is Eigen Trust modification that claims to be more attack resistant and better in sparse network model.
 
-### Notes on possible flaws in EigenTrust
-TODO
+### Possible flaws in EigenTrust
+The value of ![c_ii], i.e. how much the peer trusts itself is not determined in the paper. It is a really important assumption - with ![c_ii_zero] and two peers fully trusting the other peer the computation doesn't converge at all. 
+
+With the assumption ![c_ii_gtzero] the computation seems to always converge, even without pre-trusted peers. Sketch of the proof: we use the fact that all (complex) eigenvalues have to be ![ltz] and the equality may only appear for eigenvalue 1. This is shown using the Jordan basis (generalized eigenvectors). The absence of complex eigenvalues of modulus 1 different than 1 is shown by using the triangle inequality.
+
+[c_ii]: http://chart.apis.google.com/chart?cht=tx&chl=c_{ii}
+[c_ii_zero]: http://chart.apis.google.com/chart?cht=tx&chl=c_{ii} = 0
+[c_ii_gtzero]: http://chart.apis.google.com/chart?cht=tx&chl=c_{ii} > 0
 
 ## Peer Trust
 [PeerTrust paper](http://www.cc.gatech.edu/projects/disl/PeerTrust/pub/xiong03peertrust.pdf) - requires pre-trust peers (set of peers with high reputation at the beginning), global rank saved in DHT
