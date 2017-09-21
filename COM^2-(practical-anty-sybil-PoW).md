@@ -1,26 +1,47 @@
 https://arxiv.org/abs/1708.01285
 
 ### Overview
-COM^2 works assuming following:
+COM^2 assumptions:
 * broadcasts work (since they work in both Bitcoin and Ethereum)  
+* sybil node is defined as a node that does no possess particular amount of CPU power (parameter)  
 * attacker possesses less than 1/5 of computational power of network (this is a parameter)  
-
-### Analysis details
-* Math proofs are complicated. There is a lot of free variables. At least one variable was not defined.
-* Banning concept from the paper is unnecessary. All nodes that rejoin the network in new round should provide entrance fee.  
-* Because of uncertainty surrounding network time, during election nodes should rely on Ethereum to cement their committee membership.  
-* C. members might be subject to lots of additional work and network bandwidth. They might be reimbursed on Ethereum if we will use it to hold authoritative list of committee members.  
 
 #### Entrance fee
 Node connects to committee members, delivers PoW where difficulty is equal to T/B. Committee signs this PoW for current round. B is a parameter that allow to determine how much CPU time attacker needs to spend to trigger new Round.
 
 #### Single Round Puzzle
-Committee counts arrivals and departures (of honest nodes). If |new nodes| > |old nodes| / 3 then new round is started. Committee agrees upon and broadcasts random number R. All nodes are expected to generate Hash(R, pub_key) < N within the timeout and deliver it to committee members. Committee signs, confirming that message was delivered on time and replies with signature. Nodes use this signature to proof that they are valid. Nodes that does not own such signature are considered untrusted by the algorithm.
+Committee counts arrivals of all nodes and departures of honest nodes. If |new nodes| > |old nodes| / 3 than new round is started. Committee agrees upon and broadcasts random number R. All nodes are expected to generate Hash(R, pub_key) < T within the timeout and deliver it to committee members. Committee signs, confirming that message was delivered on time and replies with signature. Nodes use this signature to proof that they are valid. Nodes that does not own such signature are considered untrusted by the algorithm.
+
+#### Deciding on new elections
+Committee as a group broadcasts signed (group signature of quorum) heartbeats. If committee membership is dwindling, c.m-s agree upon random number and publish it via broadcast, thus starting election. In a case when c.m-s can't form a quorum, external observer can publish a challenge on blockchain for c. to demonstrate ability to achieve consensus. If c. fails to do so during n blocks after challenge, than (n+1)th block hash is new R, and election is started.
 
 #### Committee election
-Committee members broadcast heartbeats. If committee membership is dwindling, c.m-s agree upon random number and publish it via broadcast, thus starting election. In a case when c.m-s don't form a quorum, external observer can publish a challenge on blockchain for c. to demonstrate ability to achieve consensus. If c. fails to do so during n blocks after challenge, than n+1th block hash is new R, and election is started.
-During election all nodes generate proofs (hash(pub_key, R)) and broadcast it. Incoming proofs are evaluated 
+Network agrees on new R (see above). During election all nodes generate proofs (hash(pub_key, R)) and broadcast it. Every node evaluates incoming proofs and does not forward inferior ones. If target number of committee members is set to K, hashing function codomain is [0, 1) than scoring function is (1/k)\*(i+1) - hash(pub_key, R) for i in [0..k) such that (1/k)\*i < hash(pub_key, R) < (1/k)\*(i+1). If node observes that it's proof is best for some value of i, it publishes this proof on the blockchain. Contract accepts if new value of proof for i is better than one seen before for this round. At some block number, election is considered finished and nodes elected form a new committee. Old committee is considered disbanded.
 
-#### 
+#### Committee coordination
+Committee should agree on how many nodes are in network. Some c.m-s might be controlled by attacker (=> be byzantine). Those members might try to sign sybil node's entrance fees without notifying rest of committee about new arrival, thus never triggering round puzzle and violating system properties. Since number members is known (we should make it constant) we can use Tendermint to coordinate members counting and election triggering. 
+
+##### Tendermint
+Tendermint is [known to be quite robust](https://jepsen.io/analyses/tendermint-0-10-2). Graph of connections between validators does not need to be complete (important for nodes behind NAT).
+
+#### Codex of Honest Committee member
+If honest node detects problems it should stop taking part in process of signing of signature of a heartbeat.
 
 ### COM^2 Q&A
+* Q: What will happen if majority of committee members will go offline (get DDoSed)?
+  A: Without quorum committee is not able to sign a heartbeat. New election will be started by any of the observers.
+* Q: Can external attacker achieve quorum in committee by attacking its members?
+  A: No, this is not possible. Quorum size is hard-coded and does not depend on number of members being online.
+* Q: Throughput of committee during single round puzzle?
+  A: Yes, this is a major factor that limits scaling in terms of network size. Fortunately we do not care about latency of proof -> proof reception -> signature generation -> signature delivery process. We can optimize heavily in the direction of throughput.
+* Q: Limits of scalability of this PoW network?
+  A: Network size is limited by throughput of committee during single round puzzle. It is tunable by actual complexity of puzzle (more complicated puzzle requires larger time window which means that committee will be able to process more messages).
+* Q: How expensive is this network in terms of handling it's writes to Ethereum (gas)?
+  A: Not really. Elections are triggered only when too much of committee members goes down (or gets corrupted). Each election should cost below USD0.2 (15 * [50k](https://docs.google.com/spreadsheets/d/1n6mRqkBz3iWcOlRem_mO09GtSKEKrAsfO7Frgx18pNU/edit#gid=0) at 1GW; people who want to race others may pay extra). If we will add reimbursement for those nodes, we should add 15 GNT transfer costs (around USD0.3 at current prices).
+
+### Notes on paper
+* Math proofs in paper are complicated. There is a lot of free variables. At least one variable was not defined.
+* With growth of committee size we don't actually gain anything since coordination cost grows with size. Elect fixed size committee instead of logarithmic sized one.
+* Banning concept from the paper is unnecessary. All nodes that rejoin the network in new round should provide entrance fee.  
+* Because of uncertainty surrounding network time, during election nodes should rely on Ethereum to cement their committee membership.  
+* C. members might be subject to lots of additional CPU work and network bandwidth. They might be reimbursed on Ethereum if we will use it to hold authoritative list of committee members.  
