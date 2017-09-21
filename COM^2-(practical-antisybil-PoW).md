@@ -13,13 +13,13 @@ COM^2 assumptions:
 ![alt text](https://latex.codecogs.com/gif.latex?S_{old}) - set nodes at the beginning of current epoch  
 ![alt text](https://latex.codecogs.com/gif.latex?S_{t}) - set of nodes at present time *t*  
 ![alt text](https://latex.codecogs.com/gif.latex?R) - seed of crypto puzzle  
-![alt text](https://latex.codecogs.com/gif.latex?T) - target, difficulty of crypto puzzle  
+![alt text](https://latex.codecogs.com/gif.latex?T) - target of a crypto puzzle  
 ![alt text](https://latex.codecogs.com/gif.latex?\beta) - scaling factor of crypto puzzle for entrance fee  
 ![alt text](https://latex.codecogs.com/gif.latex?pk) - public key  
 ![alt text](https://latex.codecogs.com/gif.latex?sk) - private key  
 
 #### Entrance fee
-Node connects to committee members, delivers PoW where difficulty is equal to ![alt text](https://latex.codecogs.com/gif.latex?T/\beta). Committee signs this PoW for current round. Since public keys of committee members are known, nodes use this signature to proof that they are valid. Nodes that does not own such signature are considered untrusted by the algorithm. Value of ![alt text](https://latex.codecogs.com/gif.latex?\beta) determines how much CPU time attacker needs to spend to trigger new Round.
+Node connects to committee members, delivers PoW where target is set to ![alt text](https://latex.codecogs.com/gif.latex?T/\beta). Committee signs this PoW for current round. Since public keys of committee members are known, nodes use this signature to proof that they are valid. Nodes that does not own such signature are considered untrusted by the algorithm. Value of ![alt text](https://latex.codecogs.com/gif.latex?\beta) determines how much CPU time attacker needs to spend to trigger new Round.
 
 #### Single Round Puzzle
 Committee counts arrivals of all nodes and departures of honest nodes. If ![alt text](https://latex.codecogs.com/gif.latex?|(S_{t}&space;\cup&space;S_{old})-(S_{t}&space;\cap&space;S_{old})|>=|S_{old}/3|), committee agrees upon and broadcasts random number ![alt text](https://latex.codecogs.com/gif.latex?R). All nodes are expected to generate ![alt text](https://latex.codecogs.com/gif.latex?hash(R,&space;pk,&space;nonce)&space;<&space;T) and deliver it within the timeout to committee members. Committee signs, confirming that message was delivered on time and replies with signature of proof.
@@ -32,7 +32,7 @@ Network agrees on new ![alt text](https://latex.codecogs.com/gif.latex?R) (see a
 election all nodes generate proofs
 ![alt text](https://latex.codecogs.com/gif.latex?Candidate=hash(R,&space;pk,&space;nonce))
 and broadcast it. Every node evaluates incoming proofs and does not forward inferior ones.
-If target number of committee members is set to K, hashing function codomain is [0, 1)
+If target number of committee members is set to k, hashing function codomain is [0, 1)
 than scoring function is
 ![alt text](https://latex.codecogs.com/gif.latex?Score(Candidate)=\frac{i+1}{k}&space;-&space;Candidate) for i in [0..k)
 such that ![alt text](https://latex.codecogs.com/gif.latex?\frac{i}{k}=<Candidate<\frac{i+1}{k}).
