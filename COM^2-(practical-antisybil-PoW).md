@@ -64,8 +64,8 @@ If honest node detects problems it should stop taking part in process of signing
   A: Quite cheap actually. Elections are triggered only when too much of committee members goes down (or gets corrupted). Each election should cost below USD0.2 (15 * [50k](https://docs.google.com/spreadsheets/d/1n6mRqkBz3iWcOlRem_mO09GtSKEKrAsfO7Frgx18pNU/edit#gid=0) at 1GW; people who want to race others may pay extra). If we will add reimbursement for those nodes, we should add 15 GNT transfer costs (around USD0.3 at current prices).
 
 ### Notes on paper
-* Math proofs in paper are complicated. There is a lot of free variables. At least one variable was not defined.
-* With growth of committee size we don't actually gain anything since coordination cost grows with size. Elect fixed size committee instead of logarithmic sized one.
+* Math proofs in paper are complicated. There is a lot of free variables. At least one variable was not defined.  
+* With growth of committee size we gain some resilience but we will also lose some throughput since coordination cost grows with size. Elect fixed size committee instead of logarithmic sized one.  
 * Banning concept from the paper is unnecessary. All nodes that rejoin the network in new round should provide entrance fee.  
 * Because of uncertainty surrounding network time, during election nodes should rely on Ethereum to cement their committee membership.  
 * C. members might be subject to lots of additional CPU work and network bandwidth. They might be reimbursed on Ethereum if we will use it to hold authoritative list of committee members.  
