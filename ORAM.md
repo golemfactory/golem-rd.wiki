@@ -1,4 +1,6 @@
-##ORAM
+<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML'></script>
+
+## ORAM
 
 Encryption is not always enough to ensure privacy. 
 Considering that an adversary can observe an access 
@@ -34,3 +36,4 @@ There are other research proposals cutting down
 on computational complexity, however, the work 
 is still in progress.
 
+![alt text](https://github.com/imapp-pl/golem_rd/wiki/ORAM-complexity.png)
