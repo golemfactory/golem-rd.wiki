@@ -1,5 +1,3 @@
-<script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
-
 ## ORAM
 
 Encryption is not always enough to ensure privacy. 
@@ -37,3 +35,5 @@ on computational complexity, however, the work
 is still in progress.
 
 ![alt text](https://github.com/imapp-pl/golem_rd/wiki/ORAM-complexity.png)
+
+<script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
