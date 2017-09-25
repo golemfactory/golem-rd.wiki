@@ -51,7 +51,7 @@ This approach requires committee to sign group messages for the rest of the netw
 Committee should agree on how many nodes are in network. Some c.m-s might be controlled by attacker (=> be byzantine). Those members might try to sign sybil node's entrance fees without notifying rest of committee about new arrival, thus never triggering round puzzle and violating system properties. Since number members is known (we should make it constant) we can use Tendermint to coordinate members counting and election triggering. 
 
 ##### Tendermint
-Tendermint is [known to be quite robust](https://jepsen.io/analyses/tendermint-0-10-2). Graph of connections between validators does not need to be complete (important for nodes behind NAT).
+Tendermint is [known to be quite robust](https://jepsen.io/analyses/tendermint-0-10-2). Graph of connections between validators does not need to be complete (important for nodes behind NAT). Tendermint does not handle validator (aka committee member) departure by itself. This should be done by application (COM2 implementation).
 
 #### Codex of Honest Committee member
 If honest node detects problems it should stop taking part in process of signing of signature of a heartbeat.
