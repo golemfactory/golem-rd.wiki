@@ -43,9 +43,11 @@ round. At some block number, election is considered finished and nodes elected f
 new committee. Old committee is considered disbanded.
 
 #### Committee signatures
-This approach requires committee to sign group messages for the rest of the network. This should be done via Tendermint (so all of c.m-s see the process). As for crypto itself I propose two ways.
-* collection of K signatures attached to message
+This approach requires committee to sign group messages for the rest of the network. This should be done via Tendermint (so all of c.m-s see the process). As for crypto itself I propose three possibilities.
+* collection of K signatures attached to message (simple and dumb)
 * BLS signatures (they are robust, which is very important here)
+* CoSi (Schnorr multisignatures) (they require additional protocol, which is a minus)
+
 
 #### Committee coordination
 Committee should agree on how many nodes are in network. Some c.m-s might be controlled by attacker (=> be byzantine). Those members might try to sign sybil node's entrance fees without notifying rest of committee about new arrival, thus never triggering round puzzle and violating system properties. Since number members is known (we should make it constant) we can use Tendermint to coordinate members counting and election triggering. 
