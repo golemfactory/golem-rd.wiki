@@ -42,6 +42,9 @@ it publishes this proof on the blockchain. Contract accepts if new value of proo
 round. At some block number, election is considered finished and nodes elected form a
 new committee. Old committee is considered disbanded.
 
+#### Committee signatures
+This approach requires committee to sign group messages for the rest of the network.
+
 #### Committee coordination
 Committee should agree on how many nodes are in network. Some c.m-s might be controlled by attacker (=> be byzantine). Those members might try to sign sybil node's entrance fees without notifying rest of committee about new arrival, thus never triggering round puzzle and violating system properties. Since number members is known (we should make it constant) we can use Tendermint to coordinate members counting and election triggering. 
 
@@ -50,6 +53,29 @@ Tendermint is [known to be quite robust](https://jepsen.io/analyses/tendermint-0
 
 #### Codex of Honest Committee member
 If honest node detects problems it should stop taking part in process of signing of signature of a heartbeat.
+
+### Protocol messages
+P2P messages:
+* new round (R, t)
+* round pass (signed PoW valid in this round)
+* entrance fee
+* bad entrance fee
+* single round puzzle
+* bad single round puzzle
+* candidate PoW
+* committee group heartbeat
+
+Ethereum transactions:
+* new round (R, t)
+* candidate PoW
+* challenge
+* committee group heartbeat
+
+Tendermint transactions:
+* new node proposal (PoW)
+* departure
+* heartbeat proposal
+* election proposal
 
 ### COM^2 Q&A
 * Q: What will happen if majority of committee members will go offline (get DDoSed)?
