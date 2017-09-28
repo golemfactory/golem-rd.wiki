@@ -1,0 +1,1 @@
+Check this issue for description: https://github.com/imapp-pl/golem_rd/issues/27#issuecomment-262768680
