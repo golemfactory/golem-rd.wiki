@@ -24,6 +24,9 @@ Command line interface for controlling Golem Node.
 
 Graphical User Interface for controlling Golem Node.
 
+# Early API project
+https://docs.google.com/document/d/1PfyDC4cZg1wRGrnsWEWnnnKWiJxujSjYYIz_j6ShSUU/edit#heading=h.xrwlefwptj89
+
 # Old diagrams
 ![](https://cloud.githubusercontent.com/assets/483392/20361883/7c41a3ee-ac39-11e6-96f7-8d1c9d233860.png)
 ![Golem architecture](http://golemproject.net/img/golemschem.png)
