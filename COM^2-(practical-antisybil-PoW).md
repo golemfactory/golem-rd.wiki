@@ -99,3 +99,9 @@ Tendermint transactions:
 * Banning concept from the paper is unnecessary. All nodes that rejoin the network in new round should provide entrance fee.  
 * Because of uncertainty surrounding network time, during election nodes should rely on Ethereum to cement their committee membership.  
 * C. members might be subject to lots of additional CPU work and network bandwidth. They might be reimbursed on Ethereum if we will use it to hold authoritative list of committee members.  
+
+
+### Additional resources
+* https://github.com/imapp-pl/golem_rd/issues/127
+* presentation: https://docs.google.com/presentation/d/1CWqWUTwMklmKApYLqzQbUwPgE-W9ZyM0PIGtCBpnId0/edit#slide=id.p
+* implementation recommendations and rationale: https://docs.google.com/document/d/1-Oteu4smu_8wVWmLIj_RZe7xOsJA6k624zYE9aPX9N0/edit#
