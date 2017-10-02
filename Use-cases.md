@@ -8,6 +8,7 @@
 * Blockchain
     - [[Ethereum mining]]
 * Machine learning
+    - [[MLJAR]]
     - [[Frameworks: Tensorflow vs PyTorch]]
     - [[PaddlePaddle]]
     - [[Federate learning]]
