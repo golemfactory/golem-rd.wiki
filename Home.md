@@ -28,6 +28,9 @@ Welcome to the Golem R+D wiki!
 * [[Blockchain - points of interaction]]
 * [[P2P paper & scheme]]
 
+### Cooperation
+* [[Streamr]]
+* [[FriendUP]]
 
 ### Security:
 * [[General|Security]]
