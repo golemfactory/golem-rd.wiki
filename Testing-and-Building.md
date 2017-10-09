@@ -13,10 +13,10 @@ We test different sides of the application for their own goals.
 Currently we run unit tests `py.test` on all agents and linters `pylint` and `mypy` on circleci.
 
 We split out all integration tests to a less frequent schedule, to lower commit based build times.
-This is done implementing the `--slow-test` [mechanism](https://docs.pytest.org/en/latest/example/simple.html#control-skipping-of-tests-according-to-command-line-option).
+This is done implementing the `--runslow` [mechanism](https://docs.pytest.org/en/latest/example/simple.html#control-skipping-of-tests-according-to-command-line-option).
 Before the test runs, an ENV variable is set by asking github API how many approvals it has.
-If the threshold is met `--slow-test` is triggered and on success the new status is set.
-When `--slow-test` is not triggered the build will fail reporting not enough approvals.
+If the threshold is met `--runslow` is triggered and on success the new status is set.
+When `--runslow` is not triggered the build will fail reporting not enough approvals.
 
 ## pylint
 
