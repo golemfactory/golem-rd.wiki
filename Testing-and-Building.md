@@ -83,3 +83,22 @@ To pick the proper balance we can think of:
  - Developers
  - Testers
  - Prospects
+
+## Buildbot ideas
+For the current buildbot configuration a minimum set of builders is:
+- Master + worker => Ubuntu 16.04
+- Worker => MacOS 10.10
+- Worker => Windows server 2016
+
+A more optimal set of builders would be:
+- Master => Ubuntu 16.04
+- 2x Worker => Ubuntu 16.04
+- 2x Worker => MacOS 10.10
+- 2x Worker => Windows Server 2016
+
+Ideas for the final setup / goals
+- High availability masters
+- More worker OS coverage ( at least all desktops )
+- Elastic workers, to lower costs and waste
+  - On golem ;)
+
