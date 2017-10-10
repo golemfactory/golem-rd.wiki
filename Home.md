@@ -63,7 +63,6 @@ Welcome to the Golem R+D wiki!
 * [[Kademlia]]
 * [[Monitor app]]
 * [[NAT Traversal]]
-* [[Python 3]]
 * [[Zero Knowledge]]
 
 ### Archive:
