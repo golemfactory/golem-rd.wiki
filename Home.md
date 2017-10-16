@@ -64,7 +64,7 @@ Welcome to the Golem R+D wiki!
 * [[Monitor app]]
 * [[NAT Traversal]]
 * [[Zero Knowledge]]
-* [[Proffiling]]
+* [[Profiling]]
 
 ### Archive:
 * [[Old roadmaps]]
