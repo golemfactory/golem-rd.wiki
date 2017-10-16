@@ -22,7 +22,8 @@ In it's advantages it has:
 * easy distinctions of different threads
 * works on all platforms
 
-## Short instruction how work around current bugs on Linux (it has been reported maybe they will be solved soon)
+##Installation
+Short instruction how work around current bugs on Linux (it has been reported maybe they will be solved soon)
 
 * VBoxOGLcrutil.so problem
 
