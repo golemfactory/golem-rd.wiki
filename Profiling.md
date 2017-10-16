@@ -23,14 +23,18 @@ In it's advantages it has:
 * works on all platforms
 
 Short instruction how work around current bugs on Linux (it has been reported maybe they will be solved soon)
+
 * VBoxOGLcrutil.so problem
-    Pyvmmonitor depends on this library, however currently it is not distributed with software, moreover on Ubuntu platform there is only one package which provide this, virtualbox-guest-x11. Despite this i would not recommend to install this, as its dependency may mess up your video drivers and you sent some times fixing this. Would i recommend is to download this package, simply extract this, grab VBoxOGLcrutil.so and copy it to pyvmmonitor directory.
+
+Pyvmmonitor depends on this library, however currently it is not distributed with software, moreover on Ubuntu platform there is only one package which provide this, virtualbox-guest-x11. Despite this i would not recommend to install this, as its dependency may mess up your video drivers and you sent some times fixing this. Would i recommend is to download this package, simply extract this, grab VBoxOGLcrutil.so and copy it to pyvmmonitor directory.
 
 * privileges
-    Run pyvmmonitor with sudo, because otherwise it will not have privileges to attach to different process.
+
+Run pyvmmonitor with sudo, because otherwise it will not have privileges to attach to different process.
 
 * MKL
-    Download intel MKL free library from https://software.intel.com/en-us/mkl. This will require to pass e-mail address but it's not checked so can be anything ;). Run installator, with default installation this will copy MKL library here: /opt/intel/compilers_and_libraries_2018.0.128/linux/mkl/lib/intel64.
+
+Download intel MKL free library from https://software.intel.com/en-us/mkl. This will require to pass e-mail address but it's not checked so can be anything ;). Run installator, with default installation this will copy MKL library here: /opt/intel/compilers_and_libraries_2018.0.128/linux/mkl/lib/intel64.
 Copy libraries from here to pyvmmonitor directory.
 
 Pyvmmonitor should now successfully attach to golem process. Don't forget to install yappi:
