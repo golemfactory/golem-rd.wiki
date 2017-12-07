@@ -154,8 +154,3 @@ Some very speculative thoughts:
  3. Maybe a machine learning model learning to differentiate between honestly-cyclic and dishonestly-cyclic solutions?  
  4. Maybe someone else thought about it?
 	
-
- ## Other
-	
- Any feedback on the ideas presented here (eg. there is an attack which invalidates scheme) or comments on accessibility of the writing (eg. it is not understandable at some point) is very welcome. 
- Please send it to <jacek@golem.network>.
