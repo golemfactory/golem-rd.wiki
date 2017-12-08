@@ -53,7 +53,6 @@ If A and B are behind different NATs then private connection will end up with fa
 
 To keep UDP session active, nodes have to send "keep alive" message from time to time (a dozen or so seconds)
 
-[How to Establish a P2P Connection](http://vilkeliskis.com/blog/2010/12/08/how_to_establish_a_p2p_connection.html)
 [Proof of Concept: UDP Hole Punching](https://gist.github.com/koenbollen/464613)
 
 ## TCP Hole punching
