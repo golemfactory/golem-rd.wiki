@@ -1,3 +1,5 @@
+_Warning: some parts may be deprecated_
+
 # Golem High Level Design
 
 ![](https://cloud.githubusercontent.com/assets/483392/20756697/f2965be0-b713-11e6-8fdf-ffd1ae69f65f.png)
