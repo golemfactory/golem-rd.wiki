@@ -1,3 +1,5 @@
+_Warning: Many parts may be deprecated_
+
 What type of tasks can be supported by Golem? 
 
 The basic computational tasks should fulfil a few requirements: 
