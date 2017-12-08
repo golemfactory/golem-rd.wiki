@@ -1,7 +1,7 @@
-##Geth
+## Geth
 Currently used.
 
-##Parity
+## Parity
 Fully featured Ethereum full node, written in Rust. **Migration to Parity is viable TODAY**.
 
 Pros:  
@@ -18,6 +18,3 @@ Migration from geth is rather easy.
 2. use `parity --chain spec.json` instead of `geth init genesis.json`
 
 Note that [chain spec](https://github.com/ethcore/parity/wiki/Private%20Chains) format is [different](https://github.com/ethereum/wiki/wiki/Ethereum-Chain-Spec-Format).
-
-##Light clients
-Bright future?
