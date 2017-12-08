@@ -1,3 +1,5 @@
+_Warning: many parts may be deprecated_
+
 # Golem Network
 
 Golem is using TCP/IP. For making and keeping connections it uses [twisted.internet](http://twistedmatrix.com/documents/current/api/twisted.internet.html). 
