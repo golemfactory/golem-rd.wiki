@@ -1,8 +1,8 @@
 Links to documents that should be translated: 
 
-* [client messages - proposal (PL)](https://docs.google.com/document/d/1lI9ycurvy-hNm02JqDjVRZfD9-aeiIjNLXNRRqZDJMI/edit)
-* [dynamic data - proposal (PL)](https://docs.google.com/document/d/1PINRr6Agq78U537hsG68kiwZQPidgt84flBzLawyK9A/edit)
-* [main stats - proposal (PL)](https://docs.google.com/document/d/1LzyQ8dd6bcDHBXBgZoEd0BP0FTXlrw-TfdOuey_RBMA/edit)
+* [client messages - proposal (PL)](https://docs.google.com/document/d/1lI9ycurvy-hNm02JqDjVRZfD9-aeiIjNLXNRRqZDJMI/edit) - internal document
+* [dynamic data - proposal (PL)](https://docs.google.com/document/d/1PINRr6Agq78U537hsG68kiwZQPidgt84flBzLawyK9A/edit) - internal document
+* [main stats - proposal (PL)](https://docs.google.com/document/d/1LzyQ8dd6bcDHBXBgZoEd0BP0FTXlrw-TfdOuey_RBMA/edit) - internal document
 
 Eddy's ideas:
 
