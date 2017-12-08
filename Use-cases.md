@@ -9,7 +9,7 @@
     - [[Ethereum mining]]
 * Machine learning
     - [[MLJAR]]
-    - [[Frameworks: Tensorflow vs PyTorch]]
+    - [[Tensorflow vs PyTorch]]
     - [[PaddlePaddle]]
     - [[Federate learning]]
     - [Model optimization](https://github.com/imapp-pl/golem_rd/wiki/Model-optmization---hyperparameters-search)
