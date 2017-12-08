@@ -9,7 +9,7 @@ Welcome to the Golem R+D wiki!
 ### System elements
 
 * [[High Level Design]]
-* [[Golem Task]]
+* [[Task]]
     - [[Formalization of Task|Towards-a-Formalization-of-Tasks,-Offers,-etc.]]
 * [[Task Definition Framework]]
 * [[Golem Network]]
