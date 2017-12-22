@@ -44,8 +44,6 @@ Welcome to the Golem R+D wiki!
 * [[TrueBit]]
 
 ### Interesting projects
-* [[Comparison|Comparison of other technologies to Golem]] of other technologies to Golem
-* Golem [[competition]] comparison
 * List of [[interesting projects]]
 * List of [[dead projects]]
 
