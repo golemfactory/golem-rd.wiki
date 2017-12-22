@@ -62,8 +62,5 @@ Welcome to the Golem R+D wiki!
 * [[Zero Knowledge]]
 * [[Profiling]]
 
-### Archive:
-* [[Old roadmaps]]
-
 ### Off-topic (we have to need a places for offtopic notes! :) )
 * [[Funniest coins]] 
