@@ -21,8 +21,6 @@ Welcome to the Golem R+D wiki!
 * [[VM]]
 * [[RPC|Remote-Procedure-Call]]
 * [[GUI]]
-* [[Blockchain - points of interaction]]
-* [[P2P paper & scheme]]
 
 ### Cooperation
 * [[Streamr]]
