@@ -24,8 +24,6 @@
 * [[Skype]]
 * [[Storj]]
 * [[Swarm]]
-* [[synereo]]
-* [[Tau-chain]]
 * [[Torrents]]
 * [[WebAssembly]]
 
