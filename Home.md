@@ -22,10 +22,6 @@ Welcome to the Golem R+D wiki!
 * [[RPC|Remote-Procedure-Call]]
 * [[GUI]]
 
-### Cooperation
-* [[Streamr]]
-* [[FriendUP]]
-
 ### Security:
 * [[General|Security]]
 * [[Docker|Docker security]]
