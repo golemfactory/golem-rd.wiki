@@ -1,4 +1,3 @@
-* [[21.co]]
 * [[BigchainDB]]
 * [[Bitcoin]]
 * [[BitWrk]]
