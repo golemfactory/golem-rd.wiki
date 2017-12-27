@@ -15,7 +15,7 @@
 
 ### English
 * [Official Blender](https://www.blender.org/)
-* [Official Forum] (https://www.blender.org/forum/)
+* [Official Forum](https://www.blender.org/forum/)
 * [Blenderartist Forum](http://blenderartists.org/forum/index.php)
 * [Blender Cloud](https://cloud.blender.org/)
 * [Blendswap](http://blendswap.com) - forum with many models and scens
