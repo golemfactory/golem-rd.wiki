@@ -8,7 +8,6 @@
 * Blockchain
     - [[Ethereum mining]]
 * Machine learning
-    - [[MLJAR]]
     - [[Tensorflow vs PyTorch]]
     - [[PaddlePaddle]]
     - [[Federate learning]]
@@ -18,5 +17,4 @@
 * Optimization
 * Geo
    - Map rendering
-   - [[Decentralized Earth Observation Service]]
 
