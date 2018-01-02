@@ -17,4 +17,5 @@
 * Optimization
 * Geo
    - Map rendering
+   - Satellite data analysis
 
