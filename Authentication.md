@@ -10,7 +10,7 @@ Additional modifications that can make [Sybil attack](https://github.com/imapp-p
 4. Locking some GNT on additional contract is required. Those tokens are going to be locked for specific period of time. 
 5. Hashcash-like difficulty. Hash of id should have `x`-zeros at the beginning. `x` = difficulty of the key. Nodes with better ids may be prioritzed. 
 6. Sometimes additional human effort (like captcha) is required, but we don't know to how to implement this in our use case. 
-7. uPort or othe Ethereum based identity scheme. The problem is that uPort right now supports only OS users. 
+7. uPort or other Ethereum based identity scheme. The problem is that uPort right now supports only OS users. 
 
 These methods will not be necessary during first milestones. With properly constructed Kademlia, connecting to the network takes some time, so creating too many identities that are able to connect to the network effectively won't be possible. We may also add some proof-of-work during first connection with new node. 
 
