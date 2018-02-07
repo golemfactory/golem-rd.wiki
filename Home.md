@@ -7,6 +7,7 @@ Welcome to the Golem R+D wiki!
 * [[High Level Design]]
 * [[Task]]
     - [[Formalization of Task|Towards-a-Formalization-of-Tasks,-Offers,-etc.]]
+    - [[Task Timeouts]]
 * [[Task Definition Framework]]
 * [[Golem Network]]
 * [[Authentication]]
